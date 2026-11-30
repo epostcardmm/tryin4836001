@@ -1,1900 +1,1547 @@
 <!DOCTYPE html>
-<html lang="my" data-self-editable="true">
+<html lang="en" data-self-editable="true">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liquid Glass Social Card Studio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary</title>
 
-  <meta property="og:title" content="My Website" />
-<meta property="og:description" content="Website အကြောင်းအရာ အတိုချုပ်" />
-<meta property="og:image" content="https://s0.wp.com/mshots/v1/https://username.github.io/repo-name/?w=1200&h=630" />
+    <!-- Open Graph / Telegram Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="epost.cards" />
+    <meta property="og:title" content="Happy Anniversary ✨" />
+    <meta property="og:description" content="သင့်အတွက် အထူးဖန်တီးထားသော လျှို့ဝှက်စာအိတ်လေးကို ဖွင့်ကြည့်လိုက်ပါ 💜" />
+    <meta property="og:image" content="https://epost.cards/preview.jpg" />
+    <meta name="twitter:card" content="summary" />
 
-  <!-- Google Fonts: Plus Jakarta Sans (English) & Noto Sans Myanmar (Burmese) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Times New Roman globally */
+        * {
+            font-family: 'Times New Roman', Times, 'Padauk', serif !important;
+        }
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+        body {
+            background-color: #f6efff;
+            /* Aesthetic Double-Line Windowpane + Cross-Stitch Grid Design */
+            background-image: 
+                radial-gradient(circle at 0 0, rgba(147, 51, 234, 0.28) 1.5px, transparent 1.5px),
+                linear-gradient(to right, rgba(168, 85, 247, 0.16) 1px, transparent 1px, transparent 6px, rgba(168, 85, 247, 0.08) 6px, rgba(168, 85, 247, 0.08) 7px, transparent 7px),
+                linear-gradient(to bottom, rgba(168, 85, 247, 0.16) 1px, transparent 1px, transparent 6px, rgba(168, 85, 247, 0.08) 6px, rgba(168, 85, 247, 0.08) 7px, transparent 7px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
+                radial-gradient(circle at 20% 20%, rgba(233, 213, 255, 0.7) 0%, transparent 50%),
+                linear-gradient(135deg, #fdfbff 0%, #f3e8ff 50%, #ead6ff 100%);
+            background-size: 
+                64px 64px,
+                64px 64px,
+                64px 64px,
+                128px 128px,
+                128px 128px,
+                100% 100%,
+                100% 100%;
+            background-position: center center;
+            overflow: hidden;
+            height: 100vh;
+            touch-action: manipulation;
+        }
 
-  <!-- html2canvas for 2x High-Resolution PNG Export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        /* Subtle decorative floating background frame */
+        .bg-ornament-frame {
+            position: fixed;
+            inset: 14px;
+            border: 1.5px dashed rgba(168, 85, 247, 0.32);
+            border-radius: 24px;
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.6);
+        }
 
-  <style>
-    /* ==========================================================================
-       1. BASE TYPOGRAPHY & CSS CUSTOM PROPERTIES
-       ========================================================================== */
-    :root {
-      --font-sans: 'Plus Jakarta Sans', 'Noto Sans Myanmar', -apple-system, BlinkMacSystemFont, sans-serif;
-      --accent: #f43f5e;
-      --accent-soft: rgba(244, 63, 94, 0.14);
-      --accent-border: rgba(244, 63, 94, 0.35);
-      --accent-glow: rgba(244, 63, 94, 0.28);
-    }
+        .font-cursive, .font-serif-custom, .font-padauk { 
+            font-family: 'Times New Roman', Times, 'Padauk', serif !important; 
+        }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+        /* NEW ENVELOPE REVEAL: 3D Spiral Magic Bloom & Orbit Glow */
+        @keyframes magicEnvelopeBloom {
+            0% { 
+                transform: translate(-50%, 60%) scale(0.05) rotate(-540deg); 
+                opacity: 0; 
+                filter: blur(12px) brightness(1.6);
+            }
+            55% { 
+                transform: translate(-50%, -46%) scale(1.14) rotate(10deg); 
+                opacity: 1; 
+                filter: blur(0px) brightness(1.1);
+            }
+            75% { 
+                transform: translate(-50%, -40%) scale(0.95) rotate(-4deg); 
+            }
+            100% { 
+                transform: translate(-50%, -42%) scale(1) rotate(0deg); 
+                opacity: 1; 
+                filter: blur(0px) brightness(1);
+            }
+        }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: var(--font-sans);
-      min-height: 100vh;
-      overflow-x: hidden;
-      transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
-    }
+        @keyframes magicHoverLevitate {
+            0%, 100% { transform: translate(-50%, -42%) translateY(0px) rotate(-1.5deg); }
+            50% { transform: translate(-50%, -42%) translateY(-12px) rotate(2deg); }
+        }
 
-    /* ==========================================================================
-       2. FOUR CURATED LIQUID GLASS & EDITORIAL THEMES
-       ========================================================================== */
+        @keyframes auraHaloSpin {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(0.95); }
+            50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.06); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(0.95); }
+        }
 
-    /* Theme 1: Pastel Grid (Default) */
-    body[data-theme="pastel-grid"] {
-      background-color: #f6f7fb;
-      background-image:
-        linear-gradient(to right, rgba(99, 102, 241, 0.065) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(99, 102, 241, 0.065) 1px, transparent 1px);
-      background-size: 28px 28px;
-      color: #18181b;
-    }
-    body[data-theme="pastel-grid"] .ambient-orb-1 {
-      background: radial-gradient(circle, rgba(244, 114, 182, 0.34) 0%, rgba(244, 114, 182, 0) 70%);
-    }
-    body[data-theme="pastel-grid"] .ambient-orb-2 {
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(56, 189, 248, 0) 70%);
-    }
-    body[data-theme="pastel-grid"] .ambient-orb-3 {
-      background: radial-gradient(circle, rgba(167, 139, 250, 0.30) 0%, rgba(167, 139, 250, 0) 70%);
-    }
-    body[data-theme="pastel-grid"] .glass-card {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        0 24px 60px -15px rgba(30, 27, 75, 0.12),
-        0 4px 16px -2px rgba(30, 27, 75, 0.05),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
-    }
-    body[data-theme="pastel-grid"] .glass-pill {
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-    body[data-theme="pastel-grid"] .glass-pill:hover {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: var(--accent-border);
-    }
-    body[data-theme="pastel-grid"] .muted-text {
-      color: #52525b;
-    }
-    body[data-theme="pastel-grid"] .subtle-badge {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(24, 24, 27, 0.08);
-      color: #3f3f46;
-    }
+        /* Main Butterfly Idle Hover & Flutter */
+        @keyframes butterflyGentleSway {
+            0%, 100% { transform: translateY(0) rotate(-2deg) scale(1); }
+            50% { transform: translateY(-9px) rotate(2.5deg) scale(1.04); }
+        }
 
-    /* Theme 2: Liquid Dark */
-    body[data-theme="liquid-dark"] {
-      background-color: #07090f;
-      background-image:
-        radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
-        radial-gradient(at 85% 80%, rgba(99, 102, 241, 0.16) 0px, transparent 50%);
-      color: #f4f4f5;
-    }
-    body[data-theme="liquid-dark"] .ambient-orb-1 {
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, rgba(6, 182, 212, 0) 70%);
-    }
-    body[data-theme="liquid-dark"] .ambient-orb-2 {
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.30) 0%, rgba(99, 102, 241, 0) 70%);
-    }
-    body[data-theme="liquid-dark"] .ambient-orb-3 {
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, rgba(168, 85, 247, 0) 70%);
-    }
-    body[data-theme="liquid-dark"] .glass-card {
-      background: rgba(17, 21, 34, 0.78);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow:
-        0 28px 65px -12px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
-    }
-    body[data-theme="liquid-dark"] .glass-pill {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    body[data-theme="liquid-dark"] .glass-pill:hover {
-      background: rgba(255, 255, 255, 0.10);
-      border-color: var(--accent-border);
-    }
-    body[data-theme="liquid-dark"] .muted-text {
-      color: #a1a1aa;
-    }
-    body[data-theme="liquid-dark"] .subtle-badge {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      color: #e4e4e7;
-    }
+        .butterfly-idle {
+            animation: butterflyGentleSway 3.2s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
 
-    /* Theme 3: Sunset Aura */
-    body[data-theme="sunset-aura"] {
-      background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 48%, #fef3c7 100%);
-      color: #27171a;
-    }
-    body[data-theme="sunset-aura"] .ambient-orb-1 {
-      background: radial-gradient(circle, rgba(251, 113, 133, 0.36) 0%, rgba(251, 113, 133, 0) 70%);
-    }
-    body[data-theme="sunset-aura"] .ambient-orb-2 {
-      background: radial-gradient(circle, rgba(251, 146, 60, 0.34) 0%, rgba(251, 146, 60, 0) 70%);
-    }
-    body[data-theme="sunset-aura"] .ambient-orb-3 {
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.28) 0%, rgba(250, 204, 21, 0) 70%);
-    }
-    body[data-theme="sunset-aura"] .glass-card {
-      background: rgba(255, 250, 247, 0.74);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      box-shadow:
-        0 24px 55px -12px rgba(159, 18, 57, 0.13),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
-    }
-    body[data-theme="sunset-aura"] .glass-pill {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      box-shadow: 0 4px 14px rgba(159, 18, 57, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.88);
-    }
-    body[data-theme="sunset-aura"] .glass-pill:hover {
-      background: rgba(255, 255, 255, 0.90);
-      border-color: var(--accent-border);
-    }
-    body[data-theme="sunset-aura"] .muted-text {
-      color: #6b4c52;
-    }
-    body[data-theme="sunset-aura"] .subtle-badge {
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(136, 19, 55, 0.10);
-      color: #4c1d24;
-    }
+        .butterfly-idle:hover {
+            transform: scale(1.08);
+        }
 
-    /* Theme 4: Clean Minimal (Editorial Warm Off-White) */
-    body[data-theme="clean-minimal"] {
-      background-color: #f6f4ef;
-      color: #141413;
-    }
-    body[data-theme="clean-minimal"] .ambient-orb-1,
-    body[data-theme="clean-minimal"] .ambient-orb-2,
-    body[data-theme="clean-minimal"] .ambient-orb-3 {
-      opacity: 0;
-    }
-    body[data-theme="clean-minimal"] .glass-card {
-      background: #ffffff;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1.5px solid #18181b;
-      box-shadow: 6px 6px 0px #18181b;
-    }
-    body[data-theme="clean-minimal"] .glass-pill {
-      background: #faf9f6;
-      border: 1.25px solid #27272a;
-      box-shadow: 2px 2px 0px rgba(24, 24, 27, 0.85);
-    }
-    body[data-theme="clean-minimal"] .glass-pill:hover {
-      background: #ffffff;
-      border-color: var(--accent);
-      box-shadow: 3px 3px 0px var(--accent);
-    }
-    body[data-theme="clean-minimal"] .muted-text {
-      color: #52525b;
-    }
-    body[data-theme="clean-minimal"] .subtle-badge {
-      background: #f4f2ed;
-      border: 1px solid #27272a;
-      color: #18181b;
-    }
+        /* Main Butterfly Slow Gentle Fly Away Animation */
+        @keyframes mainButterflyFlyAway {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            25% {
+                transform: translate(-18px, 10px) scale(1.06) rotate(-10deg);
+                opacity: 1;
+            }
+            65% {
+                transform: translate(65px, -180px) scale(0.75) rotate(14deg);
+                opacity: 0.85;
+            }
+            100% {
+                transform: translate(150px, -420px) scale(0.3) rotate(28deg);
+                opacity: 0;
+            }
+        }
 
-    /* ==========================================================================
-       3. CAPTURE STAGE (ENSURES PNG EXPORT INCLUDES THEME BACKDROP)
-       ========================================================================== */
-    #capture-stage {
-      border-radius: 34px;
-      padding: 18px;
-      transition: background 0.35s ease, padding 0.25s ease;
-    }
+        .butterfly-fly-away {
+            animation: mainButterflyFlyAway 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards !important;
+            pointer-events: none;
+        }
 
-    body.exporting-png #capture-stage {
-      border-radius: 0px;
-      padding: 28px 22px;
-    }
-    body.exporting-png[data-theme="pastel-grid"] #capture-stage {
-      background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 50%, #ede9fe 100%);
-    }
-    body.exporting-png[data-theme="liquid-dark"] #capture-stage {
-      background: linear-gradient(135deg, #090d16 0%, #111827 50%, #0f172a 100%);
-    }
-    body.exporting-png[data-theme="sunset-aura"] #capture-stage {
-      background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 50%, #fef3c7 100%);
-    }
-    body.exporting-png[data-theme="clean-minimal"] #capture-stage {
-      background: #f6f4ef;
-    }
-    body.exporting-png .glass-card {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
-    body.exporting-png[data-theme="pastel-grid"] .glass-card {
-      background: rgba(255, 255, 255, 0.92) !important;
-    }
-    body.exporting-png[data-theme="liquid-dark"] .glass-card {
-      background: rgba(17, 21, 34, 0.94) !important;
-    }
-    body.exporting-png[data-theme="sunset-aura"] .glass-card {
-      background: rgba(255, 250, 247, 0.92) !important;
-    }
+        /* Mini Flying Butterflies Slow Particle Styles */
+        .flying-butterfly {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: miniButterflyScatter var(--fly-dur, 3.2s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            filter: drop-shadow(0 4px 8px rgba(147, 51, 234, 0.32));
+        }
 
-    /* ==========================================================================
-       4. INLINE EDITABLE & MODE STATES
-       ========================================================================== */
-    .glass-pill {
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                  background 0.2s ease,
-                  border-color 0.2s ease,
-                  box-shadow 0.2s ease;
-    }
+        .flying-butterfly-inner {
+            display: block;
+            animation: wingFlap 0.24s ease-in-out infinite alternate;
+        }
 
-    body.mode-preview .glass-pill:hover {
-      transform: translateY(-2px);
-    }
-    body.mode-preview .glass-pill:active {
-      transform: translateY(0px) scale(0.99);
-    }
+        @keyframes wingFlap {
+            0% { transform: scaleX(1) scaleY(1); }
+            100% { transform: scaleX(0.38) scaleY(1.05); }
+        }
 
-    body.mode-edit [contenteditable="true"] {
-      outline: 1.5px dashed transparent;
-      border-radius: 8px;
-      transition: outline-color 0.18s ease, background-color 0.18s ease;
-      cursor: text;
-    }
-    body.mode-edit [contenteditable="true"]:hover {
-      outline-color: var(--accent-border);
-      background-color: var(--accent-soft);
-    }
-    body.mode-edit [contenteditable="true"]:focus {
-      outline: 1.5px solid var(--accent);
-      background-color: var(--accent-soft);
-    }
+        @keyframes miniButterflyScatter {
+            0% {
+                transform: translate(0, 0) scale(0.25) rotate(0deg);
+                opacity: 0;
+            }
+            18% {
+                opacity: 1;
+                transform: translate(calc(var(--tx) * 0.18), calc(var(--ty) * 0.18)) scale(1) rotate(calc(var(--rot) * 0.5));
+            }
+            65% {
+                opacity: 0.95;
+                transform: translate(calc(var(--tx) * 0.68), calc(var(--ty) * 0.68)) scale(0.85) rotate(var(--rot));
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0.45) rotate(calc(var(--rot) * 1.3));
+                opacity: 0;
+            }
+        }
 
-    body.mode-preview .edit-only,
-    body.exporting-png .edit-only {
-      display: none !important;
-    }
+        .magic-envelope-stage {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            animation: magicEnvelopeBloom 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                       magicHoverLevitate 3.6s ease-in-out infinite 1.5s;
+            cursor: pointer;
+            transition: filter 0.3s ease;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
 
-    body.mode-edit .preview-only {
-      display: none !important;
-    }
+        .envelope-halo-ring {
+            position: absolute;
+            top: 44%;
+            left: 50%;
+            width: 215px;
+            height: 215px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(168, 85, 247, 0.45);
+            background: radial-gradient(circle, rgba(233, 213, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%);
+            animation: auraHaloSpin 14s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(14px, -18px, 0) scale(1.05); }
-    }
-    .ambient-orb {
-      animation: floatSlow 12s ease-in-out infinite;
-      pointer-events: none;
-    }
-    .ambient-orb-2 {
-      animation-delay: -4s;
-    }
-    .ambient-orb-3 {
-      animation-delay: -8s;
-    }
+        .envelope-halo-ring::before {
+            content: '✦';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9333ea;
+            font-size: 13px;
+        }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95) translateY(6px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .animate-pop {
-      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+        .envelope-halo-ring::after {
+            content: '♥';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #c084fc;
+            font-size: 11px;
+        }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+        .magic-envelope-stage img {
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            width: 165px !important;
+            filter: drop-shadow(0 12px 22px rgba(126, 34, 206, 0.28));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .magic-envelope-stage:hover img {
+            transform: scale(1.06);
+            filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.65));
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.92; transform: scale(0.97); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+
+        .click-hint { animation: pulseGlow 1.8s infinite; }
+
+        /* Passcode Shake Animation on Wrong Entry */
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake-box {
+            animation: shakeError 0.4s ease-in-out;
+        }
+
+        /* Liquid Glass Passcode Card */
+        .glass-lock-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(245, 235, 255, 0.78) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(216, 180, 254, 0.85);
+            box-shadow: 
+                0 25px 50px -12px rgba(88, 28, 135, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+
+        .keypad-btn {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(216, 180, 254, 0.75);
+            transition: all 0.15s ease;
+        }
+        .keypad-btn:hover {
+            background: #f3e8ff;
+            border-color: #c084fc;
+            transform: translateY(-1px);
+        }
+        .keypad-btn:active {
+            transform: scale(0.92);
+            background: #e9d5ff;
+        }
+
+        /* Romantic Lavender Stationery Paper Design */
+        .paper-stationery {
+            background: linear-gradient(165deg, #ffffff 0%, #fcf8ff 50%, #f5edff 100%);
+            color: #3b2854;
+            border: 2px solid #d8b4fe;
+            box-shadow: 
+                0 20px 45px rgba(88, 28, 135, 0.22),
+                0 4px 12px rgba(168, 85, 247, 0.12),
+                inset 0 0 0 6px #ffffff,
+                inset 0 0 0 7.5px #e9d5ff;
+            position: relative;
+        }
+
+        .paper-stationery::before {
+            content: '✿';
+            position: absolute;
+            top: 14px;
+            left: 18px;
+            font-size: 14px;
+            color: #c084fc;
+            opacity: 0.7;
+        }
+
+        .ruled-paper-area {
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 31px,
+                rgba(192, 132, 252, 0.22) 32px
+            );
+            line-height: 32px;
+            padding-top: 2px;
+        }
+
+        .paper-stationery .title-text { color: #6b21a8; }
+        .paper-stationery .heading-text { color: #7e22ce; }
+
+        .sparkle {
+            position: absolute;
+            background: radial-gradient(circle, #c084fc 15%, rgba(216, 180, 254, 0.85) 60%, transparent 100%);
+            border-radius: 50%; pointer-events: none;
+            animation: floatUp var(--duration) linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.75; }
+            80% { opacity: 0.75; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        .blurred-content { filter: blur(6px); pointer-events: none; transition: filter 0.5s ease; }
+
+        /* Typing cursor effect */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+            color: #9333ea;
+            font-weight: bold;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ======================================================================
+           EDITOR STUDIO MODE STYLES (Like ZZ.html)
+           ====================================================================== */
+        body.mode-preview .edit-only {
+            display: none !important;
+        }
+        body.mode-edit .preview-only {
+            display: none !important;
+        }
+
+        body.mode-edit [contenteditable="true"] {
+            outline: 1.5px dashed rgba(147, 51, 234, 0.45);
+            background: rgba(243, 232, 255, 0.45);
+            border-radius: 8px;
+            padding: 2px 6px;
+            cursor: text;
+            transition: all 0.2s ease;
+        }
+        body.mode-edit [contenteditable="true"]:focus {
+            outline: 2px solid #9333ea;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .studio-glass-bar {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(216, 180, 254, 0.85);
+            box-shadow: 0 12px 32px -6px rgba(88, 28, 135, 0.18);
+        }
+    </style>
 </head>
-<body data-theme="pastel-grid" class="mode-edit relative flex flex-col items-center justify-start py-4 sm:py-7 px-2 sm:px-4 selection:bg-rose-500/20">
+<body class="mode-edit relative flex items-center justify-center min-h-screen select-none overflow-hidden">
 
-  <!-- Ambient Liquid Background Orbs -->
-  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-    <div class="ambient-orb ambient-orb-1 absolute -top-24 -left-24 w-80 h-80 sm:w-[440px] sm:h-[440px] rounded-full blur-3xl"></div>
-    <div class="ambient-orb ambient-orb-2 absolute top-1/3 -right-28 w-80 h-80 sm:w-[420px] sm:h-[420px] rounded-full blur-3xl"></div>
-    <div class="ambient-orb ambient-orb-3 absolute -bottom-24 left-1/4 w-72 h-72 sm:w-[400px] sm:h-[400px] rounded-full blur-3xl"></div>
-  </div>
+    <div class="bg-ornament-frame"></div>
 
-  <!-- ========================================================================
-       TOP FLOATING GLASS TOOLBAR (HTML DOWNLOAD REMOVED)
-       ======================================================================== -->
-  <header class="relative z-30 w-full max-w-[460px] mb-3 sm:mb-4">
-    <div class="glass-card rounded-2xl p-2.5 sm:p-3 flex flex-col gap-2.5">
+    <!-- Hidden File Inputs for Customizing Images & Music -->
+    <input type="file" id="photoFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'corner')">
+    <input type="file" id="butterflyFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'butterfly')">
+    <input type="file" id="envelopeFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'envelope')">
+    <input type="file" id="musicFileInput" accept="audio/*" class="hidden" onchange="handleMusicUpload(event)">
 
-      <!-- Row 1: Edit/Preview Toggle + Save PNG & Reset -->
-      <div class="flex items-center justify-between gap-2">
-        <!-- Mode Segmented Control -->
-        <div class="inline-flex items-center p-1 rounded-xl bg-black/5 dark:bg-white/10 border border-black/5" role="group" aria-label="Editor Mode">
-          <button
-            id="btn-mode-edit"
-            type="button"
-            onclick="setMode('edit')"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"></path>
-              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-            </svg>
-            <span>Edit</span>
-          </button>
-          <button
-            id="btn-mode-preview"
-            type="button"
-            onclick="setMode('preview')"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-            <span>Preview</span>
-          </button>
-        </div>
+    <audio id="bgMusic" loop src="https://www.image2url.com/r2/default/audio/1789288232634-9a89e91e-e43f-4d68-b101-bf9b607f0f76.m4a"></audio>
 
-        <!-- Save PNG & Reset Buttons Only -->
-        <div class="flex items-center gap-1.5">
-          <button
-            id="btn-save-png"
-            type="button"
-            onclick="exportPNG()"
-            title="Save High-Res PNG"
-            class="subtle-badge hover:opacity-90 active:scale-95 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            <span>Save PNG</span>
-          </button>
+    <!-- ========================================================================
+         FLOATING GLASS EDITOR STUDIO BAR (No HTML Download - Link Ready)
+         ======================================================================== -->
+    <div id="studioToolbar" class="fixed top-3 left-1/2 -translate-x-1/2 z-[90] w-[94%] max-w-[460px]">
+        <div class="studio-glass-bar rounded-2xl p-2 flex flex-col gap-2">
+            <!-- Top Row: Edit/Preview Switch + Quick Stage Jump + Reset -->
+            <div class="flex items-center justify-between gap-1.5">
+                <!-- Edit / Preview Segmented Toggle -->
+                <div class="inline-flex items-center p-1 rounded-xl bg-purple-100/80 border border-purple-200">
+                    <button id="btnModeEdit" type="button" onclick="setStudioMode('edit')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-purple-600 text-white shadow-sm">
+                        ✎ Edit
+                    </button>
+                    <button id="btnModePreview" type="button" onclick="setStudioMode('preview')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-purple-800">
+                        👁 Preview
+                    </button>
+                </div>
 
-          <button
-            type="button"
-            onclick="openResetModal()"
-            title="Reset Card to Default"
-            class="subtle-badge hover:text-rose-500 active:scale-95 p-1.5 rounded-xl transition cursor-pointer"
-            aria-label="Reset Card"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
+                <!-- Quick Stage Switcher (Edit Mode Only) -->
+                <div class="edit-only flex items-center gap-1">
+                    <button type="button" onclick="jumpToStage('butterfly')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white border border-purple-200 text-purple-800 hover:bg-purple-50 transition cursor-pointer" title="Edit Butterfly Screen">
+                        🦋 1
+                    </button>
+                    <button type="button" onclick="jumpToStage('envelope')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white border border-purple-200 text-purple-800 hover:bg-purple-50 transition cursor-pointer" title="Edit Envelope Screen">
+                        ✉️ 2
+                    </button>
+                    <button type="button" onclick="jumpToStage('letter')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-purple-600 text-white hover:bg-purple-700 transition cursor-pointer" title="Edit Love Letter">
+                        💌 3
+                    </button>
+                </div>
 
-      <!-- Row 2: 4 Theme Swatches + Accent Color Dots -->
-      <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-current/10 overflow-x-auto no-scrollbar">
-        <!-- 4 Theme Swatches -->
-        <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Card Themes">
-          <button
-            type="button"
-            onclick="setTheme('pastel-grid')"
-            data-theme-btn="pastel-grid"
-            title="Pastel Grid"
-            class="theme-swatch group flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-medium border border-transparent transition cursor-pointer"
-          >
-            <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background: linear-gradient(135deg, #fbcfe8, #bae6fd);"></span>
-            <span>Pastel</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="setTheme('liquid-dark')"
-            data-theme-btn="liquid-dark"
-            title="Liquid Dark"
-            class="theme-swatch group flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-medium border border-transparent transition cursor-pointer"
-          >
-            <span class="w-3.5 h-3.5 rounded-full border border-white/25 shrink-0" style="background: linear-gradient(135deg, #090d16, #38bdf8);"></span>
-            <span>Dark</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="setTheme('sunset-aura')"
-            data-theme-btn="sunset-aura"
-            title="Sunset Aura"
-            class="theme-swatch group flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-medium border border-transparent transition cursor-pointer"
-          >
-            <span class="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0" style="background: linear-gradient(135deg, #fda4af, #fed7aa);"></span>
-            <span>Sunset</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="setTheme('clean-minimal')"
-            data-theme-btn="clean-minimal"
-            title="Clean Minimal"
-            class="theme-swatch group flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-medium border border-transparent transition cursor-pointer"
-          >
-            <span class="w-3.5 h-3.5 rounded-full border border-zinc-800 shrink-0" style="background: #faf8f5;"></span>
-            <span>Minimal</span>
-          </button>
-        </div>
-
-        <!-- Divider -->
-        <div class="h-4 w-[1px] bg-current/15 shrink-0"></div>
-
-        <!-- 5 Curated Accent Dots + Custom Color Input -->
-        <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Accent Color">
-          <button type="button" onclick="setAccent('#f43f5e')" data-accent-dot="#f43f5e" title="Rose" class="accent-dot w-4 h-4 rounded-full transition-transform hover:scale-110 cursor-pointer" style="background-color: #f43f5e;"></button>
-          <button type="button" onclick="setAccent('#0ea5e9')" data-accent-dot="#0ea5e9" title="Sky Blue" class="accent-dot w-4 h-4 rounded-full transition-transform hover:scale-110 cursor-pointer" style="background-color: #0ea5e9;"></button>
-          <button type="button" onclick="setAccent('#10b981')" data-accent-dot="#10b981" title="Emerald" class="accent-dot w-4 h-4 rounded-full transition-transform hover:scale-110 cursor-pointer" style="background-color: #10b981;"></button>
-          <button type="button" onclick="setAccent('#8b5cf6')" data-accent-dot="#8b5cf6" title="Violet" class="accent-dot w-4 h-4 rounded-full transition-transform hover:scale-110 cursor-pointer" style="background-color: #8b5cf6;"></button>
-          <button type="button" onclick="setAccent('#f59e0b')" data-accent-dot="#f59e0b" title="Amber" class="accent-dot w-4 h-4 rounded-full transition-transform hover:scale-110 cursor-pointer" style="background-color: #f59e0b;"></button>
-
-          <!-- Custom Color Picker -->
-          <label title="Custom Accent Color" class="relative w-4 h-4 rounded-full overflow-hidden border border-current/25 cursor-pointer hover:scale-110 transition-transform flex items-center justify-center" style="background: conic-gradient(from 0deg, #f43f5e, #f59e0b, #10b981, #0ea5e9, #8b5cf6, #f43f5e);">
-            <input
-              id="custom-accent-input"
-              type="color"
-              value="#f43f5e"
-              oninput="setAccent(this.value)"
-              class="opacity-0 absolute inset-0 w-full h-full cursor-pointer"
-              aria-label="Custom Accent Color"
-            />
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <!-- Subtle Edit Helper Hint -->
-    <div id="edit-helper-bar" class="edit-only flex items-center justify-between px-3 pt-1.5 text-[11px] muted-text">
-      <span>✎ စာသား၊ ပုံ နှင့် Link များကို တိုက်ရိုက်နှိပ်ပြီး ပြင်ဆင်နိုင်ပါသည်</span>
-      <span id="autosave-indicator" class="opacity-75 font-medium">Saved ✓</span>
-    </div>
-  </header>
-
-  <!-- ========================================================================
-       MAIN SOCIAL CARD CAPTURE STAGE (MAX-WIDTH 420PX CARD)
-       ======================================================================== -->
-  <main class="relative z-10 w-full flex justify-center">
-    <div id="capture-stage" class="w-full max-w-[456px] flex justify-center">
-      <article id="social-card" class="glass-card relative w-full max-w-[420px] rounded-[28px] overflow-hidden transition-all duration-300">
-
-        <!-- Hidden File Inputs for Avatar & Cover Photo Upload -->
-        <input id="avatar-file-input" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'avatar')" />
-        <input id="cover-file-input" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'cover')" />
-
-        <!-- Optional Header Cover Banner -->
-        <div id="cover-section" class="relative w-full h-28 sm:h-32 overflow-hidden transition-all">
-          <div id="cover-display" onclick="triggerCoverUpload()" class="w-full h-full relative group">
-            <!-- Cover Image or Default Gradient Mesh rendered via JS -->
-          </div>
-          <!-- Cover Controls (Edit Mode Only) -->
-          <div class="edit-only absolute top-2.5 right-2.5 flex items-center gap-1.5 z-10">
-            <button
-              type="button"
-              onclick="triggerCoverUpload()"
-              class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/55 text-white backdrop-blur-md hover:bg-black/75 transition cursor-pointer flex items-center gap-1"
-            >
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                <circle cx="12" cy="13" r="4"></circle>
-              </svg>
-              <span>Cover</span>
-            </button>
-            <button
-              type="button"
-              onclick="toggleCoverBanner(false)"
-              title="Hide Cover Banner"
-              class="w-6 h-6 rounded-full text-xs font-bold bg-black/55 text-white backdrop-blur-md hover:bg-rose-500 transition cursor-pointer flex items-center justify-center"
-            >
-              ×
-            </button>
-          </div>
-        </div>
-
-        <!-- Button to Enable Cover Banner when Hidden (Edit Mode Only) -->
-        <div id="enable-cover-bar" class="edit-only hidden px-5 pt-4 flex justify-end">
-          <button
-            type="button"
-            onclick="toggleCoverBanner(true)"
-            class="subtle-badge px-2.5 py-1 rounded-full text-[11px] font-semibold hover:opacity-85 transition cursor-pointer flex items-center gap-1"
-          >
-            <span>+ Cover Banner</span>
-          </button>
-        </div>
-
-        <!-- Card Inner Body -->
-        <div id="card-body" class="px-5 sm:px-6 pb-7 pt-6 flex flex-col items-center text-center">
-
-          <!-- Circular Profile Photo (Avatar) -->
-          <div id="avatar-wrapper" class="relative mb-3.5 group">
-            <div
-              id="avatar-ring"
-              onclick="triggerAvatarUpload()"
-              class="w-24 h-24 rounded-full p-[3px] transition-all duration-300"
-              style="background: linear-gradient(135deg, var(--accent), #ffffff); box-shadow: 0 10px 26px -6px var(--accent-glow);"
-            >
-              <div id="avatar-container" class="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center relative">
-                <!-- Avatar Image or Crisp Illustrated Default SVG rendered via JS -->
-              </div>
+                <!-- Reset Button -->
+                <button type="button" onclick="openResetModal()" title="Reset to Default" class="p-1.5 rounded-xl bg-white/90 border border-purple-200 text-purple-700 hover:text-rose-600 transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"></path></svg>
+                </button>
             </div>
 
-            <!-- Camera Badge in Edit Mode -->
-            <button
-              type="button"
-              onclick="triggerAvatarUpload()"
-              title="Change Profile Photo"
-              class="edit-only absolute bottom-0 right-0 w-7 h-7 rounded-full text-white shadow-md flex items-center justify-center transition-transform group-hover:scale-110 cursor-pointer border-2 border-white"
-              style="background-color: var(--accent);"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                <circle cx="12" cy="13" r="4"></circle>
-              </svg>
-            </button>
-          </div>
+            <!-- Second Row: Passcode, Photo, Music & Icons Controls (Edit Mode Only) -->
+            <div class="edit-only flex items-center justify-between gap-1.5 pt-1.5 border-t border-purple-200/70 overflow-x-auto">
+                <!-- Passcode Input -->
+                <div class="flex items-center gap-1 bg-white/90 border border-purple-200 rounded-lg px-2 py-1 shrink-0">
+                    <span class="text-[11px] font-bold text-purple-700">🔐 PIN:</span>
+                    <input id="passcodeSettingInput" type="text" maxlength="4" inputmode="numeric" value="0000" oninput="updatePasscodeSetting(this.value)" class="w-10 text-center text-xs font-bold text-purple-950 bg-purple-50 rounded border border-purple-200 focus:outline-none focus:border-purple-500" />
+                </div>
 
-          <!-- Display Name + Toggleable Verified Checkmark -->
-          <div class="flex items-center justify-center gap-1.5 max-w-full">
-            <h1
-              id="field-name"
-              contenteditable="true"
-              spellcheck="false"
-              data-field="name"
-              class="text-xl sm:text-[22px] font-bold tracking-tight leading-snug px-1.5 py-0.5"
-            ></h1>
+                <!-- Change Corner Photo -->
+                <button type="button" onclick="document.getElementById('photoFileInput').click()" class="px-2 py-1 rounded-lg bg-white/90 border border-purple-200 text-[11px] font-bold text-purple-800 hover:bg-purple-50 transition cursor-pointer shrink-0">
+                    🖼️ Photo
+                </button>
 
-            <button
-              id="btn-verified-toggle"
-              type="button"
-              onclick="toggleVerified()"
-              title="Toggle Verified Checkmark"
-              class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-full transition-all cursor-pointer"
-              aria-label="Verified Badge"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2L14.4 4.1L17.6 3.7L18.8 6.7L21.7 8.1L21.1 11.3L22.8 14L20.6 16.3L20.7 19.5L17.6 20.4L15.9 23.1L12.8 22.1L9.8 23.4L7.8 20.9L4.6 20.3L4.4 17.1L2 15L3.4 12.1L2.5 9L5.3 7.3L6.2 4.2L9.4 4.3L12 2Z"></path>
-                <path d="M9.5 12.2L11.2 13.9L14.8 10.3" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
-              </svg>
-            </button>
-          </div>
+                <!-- Change Music -->
+                <button type="button" onclick="openMusicDrawer()" class="px-2 py-1 rounded-lg bg-white/90 border border-purple-200 text-[11px] font-bold text-purple-800 hover:bg-purple-50 transition cursor-pointer shrink-0">
+                    🎵 Song
+                </button>
 
-          <!-- Handle / Subtitle -->
-          <p
-            id="field-handle"
-            contenteditable="true"
-            spellcheck="false"
-            data-field="handle"
-            class="muted-text text-xs sm:text-[13px] font-medium mt-0.5 px-2 py-0.5"
-          ></p>
-
-          <!-- Status / Location Pill -->
-          <div id="status-wrapper" class="mt-3 flex items-center justify-center gap-1.5">
-            <div id="status-pill" class="subtle-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium">
-              <span class="w-2 h-2 rounded-full shrink-0" style="background-color: var(--accent);"></span>
-              <span
-                id="field-status"
-                contenteditable="true"
-                spellcheck="false"
-                data-field="statusText"
-                class="px-1"
-              ></span>
+                <!-- Change Butterfly / Envelope Icons -->
+                <button type="button" onclick="openStickersDrawer()" class="px-2 py-1 rounded-lg bg-white/90 border border-purple-200 text-[11px] font-bold text-purple-800 hover:bg-purple-50 transition cursor-pointer shrink-0">
+                    ✨ Icons
+                </button>
             </div>
 
-            <button
-              id="btn-toggle-status"
-              type="button"
-              onclick="toggleStatusVisibility()"
-              title="Show/Hide Status Pill in Preview"
-              class="edit-only subtle-badge w-6 h-6 rounded-full text-[11px] flex items-center justify-center hover:opacity-80 transition cursor-pointer"
-            >
-              <svg id="status-eye-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
-          </div>
+            <!-- Expandable Music Drawer -->
+            <div id="musicDrawer" class="edit-only hidden pt-1.5 border-t border-purple-200/70 flex flex-col gap-1.5">
+                <div class="flex items-center gap-1.5">
+                    <input id="musicUrlInput" type="text" placeholder="Paste MP3/M4A audio link..." oninput="updateMusicUrl(this.value)" class="flex-1 text-xs px-2.5 py-1.5 rounded-lg bg-white border border-purple-200 text-purple-950 focus:outline-none focus:border-purple-500" />
+                    <button type="button" onclick="document.getElementById('musicFileInput').click()" class="px-2.5 py-1.5 rounded-lg bg-purple-600 text-white text-[11px] font-bold hover:bg-purple-700 cursor-pointer shrink-0">
+                        Upload MP3
+                    </button>
+                    <button type="button" onclick="toggleTestAudio()" id="btnTestAudio" class="px-2 py-1.5 rounded-lg bg-purple-100 text-purple-800 text-[11px] font-bold cursor-pointer shrink-0">
+                        ▶
+                    </button>
+                </div>
+            </div>
 
-          <!-- Multi-line Bio / Intro Paragraph -->
-          <p
-            id="field-bio"
-            contenteditable="true"
-            spellcheck="false"
-            data-field="bio"
-            class="mt-3.5 text-[13.5px] sm:text-sm leading-relaxed whitespace-pre-wrap max-w-[350px] px-2 py-1 opacity-90"
-          ></p>
-
-          <!-- Divider -->
-          <div class="w-full h-[1px] bg-current/10 my-4"></div>
-
-          <!-- Social Links & Contact Pills List -->
-          <div id="links-list" class="w-full flex flex-col gap-2.5 text-left">
-            <!-- Rendered dynamically via JS -->
-          </div>
-
-          <!-- Add Social Link Button (Edit Mode Only) -->
-          <button
-            type="button"
-            onclick="addSocialLink()"
-            class="edit-only mt-3 w-full py-2.5 px-4 rounded-2xl border border-dashed text-xs font-semibold flex items-center justify-center gap-1.5 transition hover:opacity-90 active:scale-[0.99] cursor-pointer"
-            style="border-color: var(--accent-border); color: var(--accent); background-color: var(--accent-soft);"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            <span>Add Social Link</span>
-          </button>
-
+            <!-- Expandable Stickers/Icons Drawer -->
+            <div id="stickersDrawer" class="edit-only hidden pt-1.5 border-t border-purple-200/70 flex items-center justify-between gap-2">
+                <button type="button" onclick="document.getElementById('butterflyFileInput').click()" class="flex-1 py-1.5 px-2 rounded-lg bg-white border border-purple-200 text-[11px] font-bold text-purple-800 hover:bg-purple-50 cursor-pointer">
+                    🦋 Change Butterfly Image
+                </button>
+                <button type="button" onclick="document.getElementById('envelopeFileInput').click()" class="flex-1 py-1.5 px-2 rounded-lg bg-white border border-purple-200 text-[11px] font-bold text-purple-800 hover:bg-purple-50 cursor-pointer">
+                    ✉️ Change Envelope Image
+                </button>
+            </div>
         </div>
-      </article>
+        <div class="edit-only flex items-center justify-between px-2 pt-1 text-[11px] text-purple-800/80 font-semibold">
+            <span>✎ စာသားနှင့် ပုံများကို တိုက်ရိုက်နှိပ်ပြီး ပြင်နိုင်ပါသည်</span>
+            <span id="autosaveBadge">Saved ✓</span>
+        </div>
     </div>
-  </main>
 
-  <!-- ========================================================================
-       FLOATING PLATFORM ICON PICKER POPOVER
-       ======================================================================== -->
-  <div
-    id="icon-picker-popover"
-    class="hidden fixed z-50 glass-card rounded-2xl p-3 w-64 shadow-2xl animate-pop"
-    role="dialog"
-    aria-label="Choose Platform Icon"
-  >
-    <div class="flex items-center justify-between pb-2 mb-2 border-b border-current/10">
-      <span class="text-xs font-bold">Choose Platform</span>
-      <button type="button" onclick="closeIconPicker()" class="w-5 h-5 rounded-full text-xs flex items-center justify-center hover:bg-black/10 cursor-pointer">×</button>
+    <!-- 1. Start Screen with Larger Interactive Butterfly -->
+    <div id="startScreen" class="absolute inset-0 z-40 flex flex-col items-center justify-center cursor-pointer transition-opacity duration-700" onclick="triggerButterflyFlight(event)">
+        <div id="butterflyHintBadge" class="px-6 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-purple-200 shadow-sm mb-5 click-hint transition-opacity duration-500" onclick="stopEditClick(event)">
+            <h1 id="editButterflyHint" contenteditable="true" spellcheck="false" data-key="butterflyHint" class="text-purple-900 text-lg md:text-xl font-bold tracking-wide text-center">
+                ✨ Click the Butterfly ✨
+            </h1>
+        </div>
+        <img id="mainButterflyImg" src="https://i.ibb.co/r2RHJNg3/68ggg.png" alt="Butterfly" class="h-auto object-contain butterfly-idle drop-shadow-xl" style="width: 260px; max-width: 72vw;">
     </div>
-    <div id="icon-picker-grid" class="grid grid-cols-4 gap-1.5">
-      <!-- 12 Platform Buttons populated via JS -->
-    </div>
-  </div>
 
-  <!-- ========================================================================
-       CUSTOM CONFIRMATION MODAL FOR RESET
-       ======================================================================== -->
-  <div
-    id="reset-modal"
-    class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="glass-card rounded-3xl p-5 max-w-xs w-full text-center animate-pop">
-      <div class="w-11 h-11 rounded-2xl mx-auto mb-3 flex items-center justify-center bg-rose-500/15 text-rose-500">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-          <path d="M3 3v5h5"></path>
-        </svg>
-      </div>
-      <h3 class="text-base font-bold">Reset Social Card?</h3>
-      <p class="muted-text text-xs mt-1.5 leading-relaxed">
-        ပြင်ဆင်ထားသမျှ စာသား၊ ပုံနှင့် Link များအားလုံး မူလအတိုင်း ပြန်ဖြစ်သွားပါမည်။
-      </p>
-      <div class="grid grid-cols-2 gap-2 mt-4">
-        <button
-          type="button"
-          onclick="closeResetModal()"
-          class="subtle-badge py-2 px-3 rounded-xl text-xs font-semibold hover:opacity-85 transition cursor-pointer"
-        >
-          Cancel
-        </button>
-        <button
-          type="button"
-          onclick="confirmReset()"
-          class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-500 text-white hover:bg-rose-600 transition cursor-pointer"
-        >
-          Reset Card
-        </button>
-      </div>
-    </div>
-  </div>
+    <!-- 2. Passcode Lock Modal -->
+    <div id="passwordModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/35 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-700" onclick="closePasswordModalOnBg(event)">
+        <div id="passwordBox" class="glass-lock-card w-full max-w-xs p-6 rounded-3xl text-center relative transform scale-95 transition-transform duration-500" onclick="event.stopPropagation()">
+            
+            <button onclick="closePasswordModal()" class="absolute top-3.5 right-3.5 text-purple-500 hover:text-purple-800 bg-white/80 rounded-full p-1.5 shadow-sm transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
 
-  <!-- ========================================================================
-       SLEEK TOAST NOTIFICATION
-       ======================================================================== -->
-  <div
-    id="toast"
-    class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300"
-  >
-    <div class="px-4 py-2.5 rounded-full bg-zinc-900/90 text-white text-xs font-semibold shadow-xl backdrop-blur-md flex items-center gap-2 border border-white/15">
-      <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
-      <span id="toast-message">Copied to clipboard!</span>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       APPLICATION LOGIC
-       ======================================================================== -->
-  <script>
-    const STORAGE_KEY = 'liquid_glass_social_card_v1';
-
-    /* ------------------------------------------------------------------------
-       12 CRISP VECTOR PLATFORM SVG ICONS
-       ------------------------------------------------------------------------ */
-    const PLATFORMS = {
-      tiktok: {
-        name: 'TikTok',
-        placeholderUrl: 'https://www.tiktok.com/@username',
-        svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`
-      },
-      facebook: {
-        name: 'Facebook',
-        placeholderUrl: 'https://www.facebook.com/username',
-        svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>`
-      },
-      telegram: {
-        name: 'Telegram',
-        placeholderUrl: 'https://t.me/username',
-        svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`
-      },
-      instagram: {
-        name: 'Instagram',
-        placeholderUrl: 'https://www.instagram.com/username',
-        svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`
-      },
-      youtube: {
-        name: 'YouTube',
-        placeholderUrl: 'https://www.youtube.com/@channel',
-        svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`
-      },
-      twitter: {
-        name: 'X / Twitter',
-        placeholderUrl: 'https://x.com/username',
-        svg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`
-      },
-      github: {
-        name: 'GitHub',
-        placeholderUrl: 'https://github.com/username',
-        svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`
-      },
-      viber: {
-        name: 'Viber',
-        placeholderUrl: '09 790 000 000',
-        svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><path d="M10.5 8.5c.3 1.2 1.3 2.5 2.8 3.2l1.2-.9c.3-.2.7-.2 1 0l1.5 1c.3.2.4.7.2 1-.6.9-1.6 1.4-2.7 1.2-2.8-.5-5.3-2.9-5.9-5.7-.2-1.1.3-2.1 1.2-2.7.3-.2.8-.1 1 .2l.9 1.5c.2.3.2.7 0 1l-.9 1.2z" fill="currentColor" stroke="none"></path></svg>`
-      },
-      whatsapp: {
-        name: 'WhatsApp',
-        placeholderUrl: 'https://wa.me/959790000000',
-        svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.262h.004c5.515 0 9.969-4.454 9.969-9.969A9.975 9.975 0 0 0 12.031 2zm5.816 14.273c-.246.692-1.43 1.324-1.977 1.406-.508.076-1.152.108-1.859-.117-.43-.137-.98-.32-1.688-.625-2.968-1.281-4.906-4.27-5.054-4.469-.149-.199-1.207-1.605-1.207-3.062 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.196 0 .391.002.563.01.18.009.422-.068.66.504.246.59.836 2.039.91 2.188.074.148.123.32.025.519-.099.199-.149.32-.297.496-.148.176-.312.393-.445.527-.149.149-.304.31-.13.609.173.297.77 1.27 1.653 2.058 1.137 1.014 2.095 1.328 2.392 1.477.297.148.47.123.644-.074.173-.199.742-.867.94-1.164.199-.297.396-.248.668-.149.273.099 1.734.818 2.031.967.297.148.496.223.57.347.074.124.074.718-.172 1.41z"/></svg>`
-      },
-      phone: {
-        name: 'Phone',
-        placeholderUrl: '09 795 420 810',
-        svg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`
-      },
-      email: {
-        name: 'Email',
-        placeholderUrl: 'hello@yourdomain.com',
-        svg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>`
-      },
-      website: {
-        name: 'Website',
-        placeholderUrl: 'https://yourportfolio.com',
-        svg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`
-      }
-    };
-
-    /* ------------------------------------------------------------------------
-       DEFAULT STATE
-       ------------------------------------------------------------------------ */
-    function getDefaultState() {
-      return {
-        theme: 'pastel-grid',
-        accent: '#f43f5e',
-        showCover: false,
-        coverImage: '',
-        avatarImage: '',
-        name: 'မေမြတ်နိုး • May Myat Noe',
-        verified: true,
-        handle: '@maymyatnoe • Creative Designer',
-        statusText: '📍 Yangon • Available for projects',
-        showStatus: true,
-        bio: 'Crafting thoughtful digital experiences & visual stories.\nဒီဇိုင်းနှင့် ဖန်တီးမှုအသစ်များကို မျှဝေပေးနေပါတယ်။ ✨',
-        links: [
-          {
-            id: 'lnk-1',
-            platform: 'tiktok',
-            label: 'TikTok',
-            subtext: '@maymyatnoe.studio',
-            url: 'https://www.tiktok.com'
-          },
-          {
-            id: 'lnk-2',
-            platform: 'telegram',
-            label: 'Telegram Channel',
-            subtext: 't.me/maymyatnoe',
-            url: 'https://t.me'
-          },
-          {
-            id: 'lnk-3',
-            platform: 'instagram',
-            label: 'Instagram',
-            subtext: '@may.creates',
-            url: 'https://www.instagram.com'
-          },
-          {
-            id: 'lnk-4',
-            platform: 'phone',
-            label: 'Direct Contact',
-            subtext: '09 795 420 810',
-            url: '09 795 420 810'
-          }
-        ]
-      };
-    }
-
-    let state = loadState();
-    let currentMode = 'edit';
-    let activeIconPickerLinkId = null;
-    let expandedUrlEditorId = null;
-    let toastTimeout = null;
-
-    /* ------------------------------------------------------------------------
-       PERSISTENCE (LOCALSTORAGE)
-       ------------------------------------------------------------------------ */
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getDefaultState();
-        const parsed = JSON.parse(raw);
-        return { ...getDefaultState(), ...parsed };
-      } catch (err) {
-        return getDefaultState();
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        const indicator = document.getElementById('autosave-indicator');
-        if (indicator) {
-          indicator.textContent = 'Saving...';
-          clearTimeout(indicator._timer);
-          indicator._timer = setTimeout(() => {
-            indicator.textContent = 'Saved ✓';
-          }, 450);
-        }
-      } catch (err) {
-        showToast('Storage quota reached — try a smaller image.');
-      }
-    }
-
-    /* ------------------------------------------------------------------------
-       DEFAULT ILLUSTRATED SVG AVATAR
-       ------------------------------------------------------------------------ */
-    function getDefaultAvatarSVG() {
-      return `
-        <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="avatarBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFE4E6"/>
-              <stop offset="50%" stop-color="#E0E7FF"/>
-              <stop offset="100%" stop-color="#CCFBF1"/>
-            </linearGradient>
-          </defs>
-          <rect width="120" height="120" fill="url(#avatarBg)"/>
-          <circle cx="92" cy="28" r="22" fill="#FFFFFF" fill-opacity="0.55"/>
-          <path d="M22 118C24 96 40 86 60 86C80 86 96 96 98 118" fill="#1E1B4B"/>
-          <path d="M46 87L60 98L74 87" stroke="#F43F5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="52" y="70" width="16" height="20" rx="8" fill="#FDBA74"/>
-          <path d="M34 56C34 36 45 24 60 24C75 24 86 36 86 56V78C86 82 82 85 78 85H42C38 85 34 82 34 78V56Z" fill="#18181B"/>
-          <path d="M41 52C41 40 49 32 60 32C71 32 79 40 79 52V58C79 69.5 70.5 78 60 78C49.5 78 41 69.5 41 58V52Z" fill="#FED7AA"/>
-          <path d="M40 50C41 37 49 30 60 30C71 30 79 37 80 50C75 43 68 40 60 40C52 40 45 43 40 50Z" fill="#18181B"/>
-          <circle cx="52" cy="55" r="2.4" fill="#18181B"/>
-          <circle cx="68" cy="55" r="2.4" fill="#18181B"/>
-          <ellipse cx="47.5" cy="60.5" rx="3.5" ry="2" fill="#FB7185" fill-opacity="0.45"/>
-          <ellipse cx="72.5" cy="60.5" rx="3.5" ry="2" fill="#FB7185" fill-opacity="0.45"/>
-          <path d="M55.5 64C57 66 63 66 64.5 64" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      `;
-    }
-
-    /* ------------------------------------------------------------------------
-       RENDERING & UI SYNCHRONIZATION
-       ------------------------------------------------------------------------ */
-    function renderAll() {
-      applyTheme(state.theme, false);
-      applyAccent(state.accent, false);
-      renderCover();
-      renderAvatar();
-      renderIdentityFields();
-      renderLinks();
-      updateModeButtons();
-    }
-
-    function setMode(mode) {
-      currentMode = mode;
-      document.body.classList.remove('mode-edit', 'mode-preview');
-      document.body.classList.add(mode === 'edit' ? 'mode-edit' : 'mode-preview');
-
-      const isEditable = mode === 'edit';
-      document.querySelectorAll('[data-field]').forEach(el => {
-        el.setAttribute('contenteditable', isEditable ? 'true' : 'false');
-      });
-
-      if (!isEditable) {
-        closeIconPicker();
-        expandedUrlEditorId = null;
-      }
-
-      renderIdentityFields();
-      renderLinks();
-      updateModeButtons();
-    }
-
-    function updateModeButtons() {
-      const btnEdit = document.getElementById('btn-mode-edit');
-      const btnPreview = document.getElementById('btn-mode-preview');
-
-      if (currentMode === 'edit') {
-        btnEdit.style.backgroundColor = 'var(--accent)';
-        btnEdit.style.color = '#ffffff';
-        btnEdit.style.boxShadow = '0 4px 12px var(--accent-glow)';
-        btnPreview.style.backgroundColor = 'transparent';
-        btnPreview.style.color = 'inherit';
-        btnPreview.style.boxShadow = 'none';
-      } else {
-        btnPreview.style.backgroundColor = 'var(--accent)';
-        btnPreview.style.color = '#ffffff';
-        btnPreview.style.boxShadow = '0 4px 12px var(--accent-glow)';
-        btnEdit.style.backgroundColor = 'transparent';
-        btnEdit.style.color = 'inherit';
-        btnEdit.style.boxShadow = 'none';
-      }
-    }
-
-    function setTheme(themeName) {
-      state.theme = themeName;
-      applyTheme(themeName, true);
-    }
-
-    function applyTheme(themeName, shouldSave = true) {
-      document.body.setAttribute('data-theme', themeName);
-      document.querySelectorAll('.theme-swatch').forEach(btn => {
-        const isSelected = btn.getAttribute('data-theme-btn') === themeName;
-        if (isSelected) {
-          btn.style.borderColor = 'var(--accent)';
-          btn.style.backgroundColor = 'var(--accent-soft)';
-          btn.style.fontWeight = '700';
-        } else {
-          btn.style.borderColor = 'transparent';
-          btn.style.backgroundColor = 'transparent';
-          btn.style.fontWeight = '500';
-        }
-      });
-      if (shouldSave) saveState();
-    }
-
-    function setAccent(hexColor) {
-      state.accent = hexColor;
-      applyAccent(hexColor, true);
-    }
-
-    function applyAccent(hexColor, shouldSave = true) {
-      const root = document.documentElement;
-      root.style.setProperty('--accent', hexColor);
-      root.style.setProperty('--accent-soft', hexToRgba(hexColor, 0.14));
-      root.style.setProperty('--accent-border', hexToRgba(hexColor, 0.38));
-      root.style.setProperty('--accent-glow', hexToRgba(hexColor, 0.28));
-
-      const customInput = document.getElementById('custom-accent-input');
-      if (customInput) customInput.value = hexColor;
-
-      document.querySelectorAll('.accent-dot').forEach(dot => {
-        const isMatch = dot.getAttribute('data-accent-dot').toLowerCase() === hexColor.toLowerCase();
-        dot.style.outline = isMatch ? `2px solid ${hexColor}` : 'none';
-        dot.style.outlineOffset = '2px';
-      });
-
-      updateModeButtons();
-      renderIdentityFields();
-      renderLinks();
-      if (shouldSave) saveState();
-    }
-
-    function hexToRgba(hex, alpha) {
-      const clean = hex.replace('#', '');
-      if (clean.length !== 6) return `rgba(244, 63, 94, ${alpha})`;
-      const r = parseInt(clean.substring(0, 2), 16);
-      const g = parseInt(clean.substring(2, 4), 16);
-      const b = parseInt(clean.substring(4, 6), 16);
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-    }
-
-    /* ------------------------------------------------------------------------
-       COVER BANNER & AVATAR UPLOAD WITH AUTO-COMPRESSION (FIXES 1MB LIMIT)
-       ------------------------------------------------------------------------ */
-    function renderCover() {
-      const coverSection = document.getElementById('cover-section');
-      const coverDisplay = document.getElementById('cover-display');
-      const enableCoverBar = document.getElementById('enable-cover-bar');
-      const avatarWrapper = document.getElementById('avatar-wrapper');
-      const cardBody = document.getElementById('card-body');
-
-      if (state.showCover) {
-        coverSection.classList.remove('hidden');
-        enableCoverBar.classList.add('hidden');
-        avatarWrapper.classList.add('-mt-14');
-        cardBody.classList.remove('pt-6');
-        cardBody.classList.add('pt-0');
-
-        if (state.coverImage) {
-          coverDisplay.innerHTML = `<img src="${state.coverImage}" alt="Cover Banner" class="w-full h-full object-cover" />`;
-        } else {
-          coverDisplay.innerHTML = `
-            <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(120deg, var(--accent-soft), rgba(99, 102, 241, 0.22), var(--accent-soft));">
-              <span class="edit-only text-[11px] font-semibold opacity-70 px-3 py-1 rounded-full bg-white/40 backdrop-blur-sm">Click to upload cover image</span>
+            <div class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-purple-100 border border-purple-300 flex items-center justify-center shadow-inner">
+                <span class="text-xl">🔐</span>
             </div>
-          `;
+
+            <h2 id="editPassTitle" contenteditable="true" spellcheck="false" data-key="passTitle" class="text-purple-950 font-bold text-lg tracking-wide">Secret Passcode</h2>
+            <p id="passHintText" contenteditable="true" spellcheck="false" data-key="passHint" class="text-xs text-purple-600 mt-0.5 italic">လျှို့ဝှက်နံပါတ် ၄ လုံးရိုက်ထည့်ပါ 💜</p>
+
+            <div class="flex items-center justify-center gap-3.5 my-4" id="pinDotsContainer">
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
+            </div>
+
+            <p id="passErrorMsg" class="text-xs font-bold text-rose-500 h-4 mb-2 opacity-0 transition-opacity">Passcode မှားနေပါတယ် ပြန်စမ်းကြည့်ပါ 🥺</p>
+
+            <div class="grid grid-cols-3 gap-2.5 max-w-[220px] mx-auto">
+                <button type="button" onclick="enterDigit('1')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">1</button>
+                <button type="button" onclick="enterDigit('2')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">2</button>
+                <button type="button" onclick="enterDigit('3')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">3</button>
+                <button type="button" onclick="enterDigit('4')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">4</button>
+                <button type="button" onclick="enterDigit('5')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">5</button>
+                <button type="button" onclick="enterDigit('6')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">6</button>
+                <button type="button" onclick="enterDigit('7')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">7</button>
+                <button type="button" onclick="enterDigit('8')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">8</button>
+                <button type="button" onclick="enterDigit('9')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">9</button>
+                <button type="button" onclick="clearDigits()" class="keypad-btn py-2.5 rounded-xl text-purple-600 font-bold text-xs shadow-sm">Clear</button>
+                <button type="button" onclick="enterDigit('0')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">0</button>
+                <button type="button" onclick="deleteDigit()" class="keypad-btn py-2.5 rounded-xl text-purple-700 font-bold text-sm shadow-sm">⌫</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Main Content with Redesigned Envelope Reveal -->
+    <div id="mainContent" class="hidden w-full h-full transition-all duration-500 relative z-10">
+        <div id="sparkle-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <div class="absolute top-24 sm:top-28 text-center z-10 px-4 w-full flex flex-col items-center">
+            <div class="px-6 py-2 rounded-2xl bg-white/90 backdrop-blur-sm border border-purple-200/80 shadow-sm">
+                <h1 id="editEnvTitle" contenteditable="true" spellcheck="false" data-key="envTitle" class="text-purple-900 text-lg md:text-xl font-bold tracking-wide">✨ Tap The Envelope ✨</h1>
+                <p id="editEnvSub" contenteditable="true" spellcheck="false" data-key="envSub" class="text-xs text-purple-600 mt-0.5 italic">Tap the glowing envelope to open your letter</p>
+            </div>
+        </div>
+
+        <div id="fallingCard" class="magic-envelope-stage z-20 flex flex-col items-center justify-center" onclick="openWishCard()">
+            <div class="envelope-halo-ring"></div>
+            <img id="mainEnvelopeImg" src="https://i.ibb.co/99MHD9tV/pup5354.png" alt="Special Envelope" class="h-auto object-contain pointer-events-auto bg-transparent border-0 outline-0 shadow-none">
+            <span class="click-hint mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white font-bold text-xs tracking-wider shadow-lg border border-purple-200" onclick="stopEditClick(event)">
+                <svg class="w-3.5 h-3.5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <span id="editEnvBtnText" contenteditable="true" spellcheck="false" data-key="envBtnText">Open Letter ✨</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- 4. Love Letter Modal -->
+    <div id="wishModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-500 overflow-y-auto" onclick="closeWishCardOnBg(event)">
+        <div class="paper-stationery w-full max-w-md p-6 sm:p-8 rounded-2xl z-10 transform scale-90 transition-transform duration-500 my-auto mt-24 sm:mt-auto" id="modalCard">
+            
+            <!-- Cute Pastel Ribbon Bow Top Ornament -->
+            <div class="absolute -top-5 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center bg-purple-100 border-2 border-purple-300 rounded-full w-11 h-11 shadow-md">
+                <svg class="w-6 h-6 text-purple-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 14 C9 8 3 9.5 3 14 C3 18.5 9 18.5 14.5 15" fill="#e9d5ff"/>
+                    <path d="M17.5 14 C23 8 29 9.5 29 14 C29 18.5 23 18.5 17.5 15" fill="#e9d5ff"/>
+                    <path d="M14.5 16.5 L8.5 26"/>
+                    <path d="M17.5 16.5 L23.5 26"/>
+                    <circle cx="16" cy="14.5" r="2.3" fill="#9333ea"/>
+                </svg>
+            </div>
+
+            <!-- Postmark / Letter Header Tag -->
+            <div class="text-center mt-2 mb-3">
+                <span id="badgeText" contenteditable="true" spellcheck="false" data-key="badge" class="inline-block px-3 py-0.5 rounded-full bg-purple-100/80 border border-purple-200 text-[10px] font-bold tracking-[0.2em] text-purple-600 uppercase">
+                    Special Love Letter
+                </span>
+            </div>
+
+            <div class="text-center mb-4">
+                <span id="titleText" contenteditable="true" spellcheck="false" data-key="title" class="text-3xl sm:text-4xl title-text block font-bold italic min-h-[46px]"></span>
+                <div class="flex items-center justify-center gap-2 mt-1">
+                    <span class="w-12 h-[1px] bg-purple-300"></span>
+                    <span class="text-purple-400 text-xs">💜</span>
+                    <span class="w-12 h-[1px] bg-purple-300"></span>
+                </div>
+            </div>
+
+            <div class="space-y-3 text-center my-4">
+                <p id="headingText" contenteditable="true" spellcheck="false" data-key="heading" class="text-lg sm:text-xl font-bold heading-text min-h-[28px]"></p>
+                <div class="ruled-paper-area px-3 py-1 rounded-lg">
+                    <p id="bodyText" contenteditable="true" spellcheck="false" data-key="body" class="text-sm sm:text-base font-normal text-purple-950/90 min-h-[96px] whitespace-pre-wrap"></p>
+                </div>
+                <p id="subText" contenteditable="true" spellcheck="false" data-key="sub" class="text-xs sm:text-sm italic pt-1 text-purple-700/85 min-h-[24px]"></p>
+            </div>
+
+            <div class="mt-6 pt-3 border-t border-dashed border-purple-300 flex items-center justify-between text-xs pr-14">
+                <span id="footerLeft" contenteditable="true" spellcheck="false" data-key="footerLeft" class="italic font-bold text-base text-purple-800"></span>
+                <span id="footerRight" contenteditable="true" spellcheck="false" data-key="footerRight" class="text-purple-600 font-semibold"></span>
+            </div>
+
+            <!-- Polaroid / Stamp Corner Memory Photo -->
+            <div onclick="handleCornerPhotoClick(event)" class="absolute bottom-3.5 right-4 cursor-pointer group z-30" title="Tap to change photo in Edit mode / View in Preview">
+                <div class="relative w-12 h-14 p-1 pb-2.5 bg-white shadow-md rounded-sm border border-purple-200 transform rotate-6 group-hover:rotate-0 group-hover:scale-105 transition duration-200">
+                    <div class="w-5 h-1.5 bg-purple-200/90 absolute -top-1 left-1/2 -translate-x-1/2 -rotate-3 rounded-[1px]"></div>
+                    <img id="cornerPhotoImg" src="https://i.ibb.co/cp6WytW/download-55.jpg" class="w-full h-full object-cover rounded-[1px]">
+                    <span class="edit-only absolute -bottom-1.5 -left-1.5 w-5 h-5 rounded-full bg-purple-600 text-white text-[10px] flex items-center justify-center shadow">📷</span>
+                </div>
+            </div>
+
+            <button onclick="closeWishCard()" class="absolute top-3.5 right-3.5 z-30 bg-purple-600 text-white rounded-full p-1.5 shadow-md hover:bg-purple-700 transition-colors focus:outline-none">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Corner Memory Photo Lightbox -->
+    <div id="exportCornerModal" class="hidden fixed inset-0 z-[100] bg-purple-950/80 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer" onclick="closeExportCornerModal()">
+        <div class="bg-white p-3.5 rounded-2xl shadow-2xl max-w-xs w-full text-center relative border-2 border-purple-200" onclick="event.stopPropagation()">
+            <img id="modalCornerPreviewImg" src="https://i.ibb.co/cp6WytW/download-55.jpg" class="w-full h-auto max-h-80 object-contain rounded-xl">
+            <p class="text-xs text-purple-800 font-bold mt-2.5">💜 Corner Memory Stamp 💜</p>
+            <button onclick="closeExportCornerModal()" class="absolute -top-3 -right-3 bg-purple-600 text-white rounded-full p-1.5 shadow-lg hover:bg-purple-700 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="resetModal" class="hidden fixed inset-0 z-[110] bg-purple-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-5 max-w-xs w-full text-center border-2 border-purple-200 shadow-2xl">
+            <div class="w-11 h-11 rounded-2xl mx-auto mb-3 flex items-center justify-center bg-rose-100 text-rose-500 text-xl">↺</div>
+            <h3 class="text-base font-bold text-purple-950">Reset Envelope Card?</h3>
+            <p class="text-xs text-purple-700 mt-1.5 leading-relaxed">
+                ပြင်ဆင်ထားသမျှ စာသား၊ Passcode နှင့် ပုံများအားလုံး မူလအတိုင်း ပြန်ဖြစ်သွားပါမည်။
+            </p>
+            <div class="grid grid-cols-2 gap-2 mt-4">
+                <button type="button" onclick="closeResetModal()" class="py-2 px-3 rounded-xl text-xs font-bold bg-purple-100 text-purple-800 hover:bg-purple-200 cursor-pointer">Cancel</button>
+                <button type="button" onclick="confirmReset()" class="py-2 px-3 rounded-xl text-xs font-bold bg-rose-500 text-white hover:bg-rose-600 cursor-pointer">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="studioToast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] opacity-0 translate-y-2 transition-all duration-300">
+        <div class="px-4 py-2 rounded-full bg-purple-950/90 text-white text-xs font-bold shadow-xl backdrop-blur-md border border-purple-400/30">
+            <span id="studioToastMsg">Saved!</span>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'epost_envelope5_studio_v1';
+
+        function getDefaultState() {
+            return {
+                passcode: "0000",
+                butterflyHint: "✨ Click the Butterfly ✨",
+                passTitle: "Secret Passcode",
+                passHint: "လျှို့ဝှက်နံပါတ် ၄ လုံးရိုက်ထည့်ပါ 💜",
+                envTitle: "✨ Tap The Envelope ✨",
+                envSub: "Tap the glowing envelope to open your letter",
+                envBtnText: "Open Letter ✨",
+                badge: "Special Love Letter",
+                title: "Happy Anniversary",
+                heading: "💜 Happy Anniversary, My Love! ✨",
+                body: "ငါတို့နှစ်ယောက် အတူတူဖြတ်သန်းလာခဲ့တဲ့ အချိန်တွေအတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။ အမြဲတမ်းနားလည်ပေးပြီး ချစ်ပေးလို့လည်း ကျေးဇူးပါ။ 💖\nရှေ့လျောက်လည်း အနားမှာ အမြဲရှိပေးပါရစေနော်\nအများကြီးဆက်ချစ်ပေးမယ်လို့ ကတိပေးပါတယ်နော်",
+                sub: "May our love continue to grow stronger with each passing day! ✨",
+                footerLeft: "With All My Love 💜",
+                footerRight: "✨ Forever & Always ✨",
+                cornerPhoto: "https://i.ibb.co/cp6WytW/download-55.jpg",
+                butterflyImg: "https://i.ibb.co/r2RHJNg3/68ggg.png",
+                envelopeImg: "https://i.ibb.co/99MHD9tV/pup5354.png",
+                musicUrl: "https://www.image2url.com/r2/default/audio/1789288232634-9a89e91e-e43f-4d68-b101-bf9b607f0f76.m4a"
+            };
         }
-        coverDisplay.style.cursor = currentMode === 'edit' ? 'pointer' : 'default';
-      } else {
-        coverSection.classList.add('hidden');
-        enableCoverBar.classList.remove('hidden');
-        avatarWrapper.classList.remove('-mt-14');
-        cardBody.classList.add('pt-6');
-        cardBody.classList.remove('pt-0');
-      }
-    }
 
-    function toggleCoverBanner(show) {
-      state.showCover = show;
-      renderCover();
-      saveState();
-    }
+        let cardState = loadState();
+        let studioMode = 'edit';
+        let currentInput = "";
+        let isButterflyFlying = false;
+        let typingTimeouts = [];
+        let toastTimer = null;
 
-    function triggerCoverUpload() {
-      if (currentMode !== 'edit') return;
-      document.getElementById('cover-file-input').click();
-    }
-
-    function renderAvatar() {
-      const container = document.getElementById('avatar-container');
-      const ring = document.getElementById('avatar-ring');
-      ring.style.cursor = currentMode === 'edit' ? 'pointer' : 'default';
-
-      if (state.avatarImage) {
-        container.innerHTML = `<img src="${state.avatarImage}" alt="Profile Photo" class="w-full h-full object-cover" />`;
-      } else {
-        container.innerHTML = getDefaultAvatarSVG();
-      }
-    }
-
-    function triggerAvatarUpload() {
-      if (currentMode !== 'edit') return;
-      document.getElementById('avatar-file-input').click();
-    }
-
-    function compressImageFile(file, maxWidth, quality) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const img = new Image();
-          img.onload = function () {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return getDefaultState();
+                return { ...getDefaultState(), ...JSON.parse(raw) };
+            } catch (e) {
+                return getDefaultState();
             }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handleImageUpload(event, target) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      try {
-        // Compress Avatar to 400px and Cover to 900px so Firestore 1MB limit is never exceeded
-        const maxWidth = target === 'avatar' ? 400 : 900;
-        const compressedDataUrl = await compressImageFile(file, maxWidth, 0.8);
-
-        if (target === 'avatar') {
-          state.avatarImage = compressedDataUrl;
-          renderAvatar();
-          showToast('Profile photo updated!');
-        } else if (target === 'cover') {
-          state.coverImage = compressedDataUrl;
-          state.showCover = true;
-          renderCover();
-          showToast('Cover banner updated!');
-        }
-        saveState();
-      } catch (err) {
-        showToast('ပုံထည့်သွင်းရာတွင် အမှားဖြစ်နေပါသည်');
-      } finally {
-        event.target.value = '';
-      }
-    }
-
-    /* ------------------------------------------------------------------------
-       INLINE TEXT FIELDS, VERIFIED BADGE & STATUS PILL
-       ------------------------------------------------------------------------ */
-    function renderIdentityFields() {
-      const nameEl = document.getElementById('field-name');
-      const handleEl = document.getElementById('field-handle');
-      const statusEl = document.getElementById('field-status');
-      const bioEl = document.getElementById('field-bio');
-
-      if (document.activeElement !== nameEl) nameEl.textContent = state.name;
-      if (document.activeElement !== handleEl) handleEl.textContent = state.handle;
-      if (document.activeElement !== statusEl) statusEl.textContent = state.statusText;
-      if (document.activeElement !== bioEl) bioEl.textContent = state.bio;
-
-      const verifiedBtn = document.getElementById('btn-verified-toggle');
-      if (state.verified) {
-        verifiedBtn.classList.remove('hidden');
-        verifiedBtn.style.color = 'var(--accent)';
-        verifiedBtn.style.opacity = '1';
-      } else {
-        if (currentMode === 'edit') {
-          verifiedBtn.classList.remove('hidden');
-          verifiedBtn.style.color = 'currentColor';
-          verifiedBtn.style.opacity = '0.28';
-        } else {
-          verifiedBtn.classList.add('hidden');
-        }
-      }
-
-      const statusWrapper = document.getElementById('status-wrapper');
-      const statusPill = document.getElementById('status-pill');
-      if (state.showStatus) {
-        statusWrapper.classList.remove('hidden');
-        statusPill.style.opacity = '1';
-      } else {
-        if (currentMode === 'edit') {
-          statusWrapper.classList.remove('hidden');
-          statusPill.style.opacity = '0.42';
-        } else {
-          statusWrapper.classList.add('hidden');
-        }
-      }
-    }
-
-    function toggleVerified() {
-      if (currentMode !== 'edit') return;
-      state.verified = !state.verified;
-      renderIdentityFields();
-      saveState();
-    }
-
-    function toggleStatusVisibility() {
-      if (currentMode !== 'edit') return;
-      state.showStatus = !state.showStatus;
-      renderIdentityFields();
-      saveState();
-    }
-
-    document.querySelectorAll('[data-field]').forEach(el => {
-      el.addEventListener('input', () => {
-        const key = el.getAttribute('data-field');
-        state[key] = el.innerText;
-        saveState();
-      });
-
-      el.addEventListener('paste', (e) => {
-        e.preventDefault();
-        const text = (e.clipboardData || window.clipboardData).getData('text/plain');
-        document.execCommand('insertText', false, text);
-      });
-    });
-
-    /* ------------------------------------------------------------------------
-       SOCIAL LINKS & CONTACT PILLS
-       ------------------------------------------------------------------------ */
-    function isCopyAction(link) {
-      const target = (link.url || link.subtext || '').trim();
-      if (link.platform === 'phone') return true;
-      if (link.platform === 'email' && !target.startsWith('mailto:')) return true;
-      if (!/^https?:\/\//i.test(target) && !/^tg:\/\//i.test(target) && !/^viber:\/\//i.test(target)) {
-        return true;
-      }
-      return false;
-    }
-
-    function renderLinks() {
-      const listEl = document.getElementById('links-list');
-      listEl.innerHTML = '';
-
-      state.links.forEach((link, index) => {
-        const platformInfo = PLATFORMS[link.platform] || PLATFORMS.website;
-        const copyMode = isCopyAction(link);
-
-        const rowWrapper = document.createElement('div');
-        rowWrapper.className = 'w-full';
-
-        const pill = document.createElement('div');
-        pill.className = 'glass-pill rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-2.5 select-none';
-        if (currentMode === 'preview') {
-          pill.style.cursor = 'pointer';
-          pill.onclick = () => handlePreviewLinkClick(link);
         }
 
-        const iconBtn = document.createElement('button');
-        iconBtn.type = 'button';
-        iconBtn.className = 'w-10 h-10 rounded-xl shrink-0 flex items-center justify-center transition-transform relative';
-        iconBtn.style.backgroundColor = 'var(--accent-soft)';
-        iconBtn.style.color = 'var(--accent)';
-        iconBtn.innerHTML = platformInfo.svg;
-
-        if (currentMode === 'edit') {
-          iconBtn.title = 'Click to change platform icon';
-          iconBtn.classList.add('cursor-pointer', 'hover:scale-105');
-          iconBtn.onclick = (e) => {
-            e.stopPropagation();
-            openIconPicker(link.id, iconBtn);
-          };
-        }
-
-        const textCol = document.createElement('div');
-        textCol.className = 'flex-1 min-w-0 flex flex-col justify-center';
-
-        const labelEl = document.createElement('div');
-        labelEl.className = 'text-[14px] font-bold leading-tight truncate px-1 py-0.5';
-        labelEl.textContent = link.label;
-
-        const subEl = document.createElement('div');
-        subEl.className = 'muted-text text-xs font-medium leading-tight truncate px-1 py-0.5 mt-0.5';
-        subEl.textContent = link.subtext;
-
-        if (currentMode === 'edit') {
-          labelEl.setAttribute('contenteditable', 'true');
-          labelEl.setAttribute('spellcheck', 'false');
-          labelEl.classList.remove('truncate');
-          labelEl.addEventListener('input', () => {
-            link.label = labelEl.innerText;
-            saveState();
-          });
-          labelEl.addEventListener('paste', (e) => {
-            e.preventDefault();
-            const text = (e.clipboardData || window.clipboardData).getData('text/plain');
-            document.execCommand('insertText', false, text);
-          });
-
-          subEl.setAttribute('contenteditable', 'true');
-          subEl.setAttribute('spellcheck', 'false');
-          subEl.classList.remove('truncate');
-          subEl.addEventListener('input', () => {
-            link.subtext = subEl.innerText;
-            saveState();
-          });
-          subEl.addEventListener('paste', (e) => {
-            e.preventDefault();
-            const text = (e.clipboardData || window.clipboardData).getData('text/plain');
-            document.execCommand('insertText', false, text);
-          });
-        }
-
-        textCol.appendChild(labelEl);
-        textCol.appendChild(subEl);
-
-        const rightCol = document.createElement('div');
-        rightCol.className = 'shrink-0 flex items-center gap-1';
-
-        if (currentMode === 'preview') {
-          rightCol.innerHTML = copyMode
-            ? `<span class="muted-text opacity-70 p-1.5" title="Copy to clipboard">
-                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                 </svg>
-               </span>`
-            : `<span class="muted-text opacity-70 p-1.5" title="Open link">
-                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                   <line x1="7" y1="17" x2="17" y2="7"></line>
-                   <polyline points="7 7 17 7 17 17"></polyline>
-                 </svg>
-               </span>`;
-        } else {
-          const urlBtn = document.createElement('button');
-          urlBtn.type = 'button';
-          urlBtn.title = 'Edit URL / Phone Number';
-          urlBtn.className = 'subtle-badge w-7 h-7 rounded-lg flex items-center justify-center hover:opacity-85 transition cursor-pointer';
-          if (expandedUrlEditorId === link.id) {
-            urlBtn.style.borderColor = 'var(--accent)';
-            urlBtn.style.color = 'var(--accent)';
-          }
-          urlBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>`;
-          urlBtn.onclick = (e) => {
-            e.stopPropagation();
-            expandedUrlEditorId = expandedUrlEditorId === link.id ? null : link.id;
-            renderLinks();
-          };
-
-          const upBtn = document.createElement('button');
-          upBtn.type = 'button';
-          upBtn.title = 'Move Up';
-          upBtn.disabled = index === 0;
-          upBtn.className = 'subtle-badge w-6 h-7 rounded-lg flex items-center justify-center text-xs disabled:opacity-30 hover:opacity-85 transition cursor-pointer';
-          upBtn.innerHTML = '↑';
-          upBtn.onclick = (e) => {
-            e.stopPropagation();
-            moveLink(index, -1);
-          };
-
-          const downBtn = document.createElement('button');
-          downBtn.type = 'button';
-          downBtn.title = 'Move Down';
-          downBtn.disabled = index === state.links.length - 1;
-          downBtn.className = 'subtle-badge w-6 h-7 rounded-lg flex items-center justify-center text-xs disabled:opacity-30 hover:opacity-85 transition cursor-pointer';
-          downBtn.innerHTML = '↓';
-          downBtn.onclick = (e) => {
-            e.stopPropagation();
-            moveLink(index, 1);
-          };
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.title = 'Delete Link';
-          delBtn.className = 'subtle-badge w-6 h-7 rounded-lg flex items-center justify-center text-xs hover:text-rose-500 transition cursor-pointer';
-          delBtn.innerHTML = '×';
-          delBtn.onclick = (e) => {
-            e.stopPropagation();
-            deleteLink(link.id);
-          };
-
-          rightCol.appendChild(urlBtn);
-          rightCol.appendChild(upBtn);
-          rightCol.appendChild(downBtn);
-          rightCol.appendChild(delBtn);
-        }
-
-        pill.appendChild(iconBtn);
-        pill.appendChild(textCol);
-        pill.appendChild(rightCol);
-        rowWrapper.appendChild(pill);
-
-        if (currentMode === 'edit' && expandedUrlEditorId === link.id) {
-          const urlDrawer = document.createElement('div');
-          urlDrawer.className = 'mt-1.5 px-3 py-2 rounded-xl subtle-badge flex items-center gap-2 animate-pop';
-          urlDrawer.innerHTML = `
-            <span class="text-[11px] font-semibold opacity-70 shrink-0">URL / Copy:</span>
-            <input
-              type="text"
-              value="${escapeHtmlAttr(link.url || '')}"
-              placeholder="${escapeHtmlAttr(platformInfo.placeholderUrl)}"
-              class="w-full bg-transparent text-xs font-medium focus:outline-none"
-            />
-          `;
-          const inputEl = urlDrawer.querySelector('input');
-          inputEl.addEventListener('input', (e) => {
-            link.url = e.target.value;
-            saveState();
-          });
-          rowWrapper.appendChild(urlDrawer);
-        }
-
-        listEl.appendChild(rowWrapper);
-      });
-    }
-
-    function handlePreviewLinkClick(link) {
-      const target = (link.url || link.subtext || '').trim();
-      if (!target) return;
-
-      if (isCopyAction(link)) {
-        copyToClipboard(target);
-        showToast(`Copied "${target}" to clipboard!`);
-      } else {
-        window.open(target, '_blank', 'noopener,noreferrer');
-      }
-    }
-
-    function addSocialLink() {
-      const newLink = {
-        id: 'lnk-' + Date.now(),
-        platform: 'website',
-        label: 'New Link',
-        subtext: '@yourhandle',
-        url: 'https://example.com'
-      };
-      state.links.push(newLink);
-      expandedUrlEditorId = newLink.id;
-      renderLinks();
-      saveState();
-    }
-
-    function moveLink(index, direction) {
-      const newIndex = index + direction;
-      if (newIndex < 0 || newIndex >= state.links.length) return;
-      const temp = state.links[index];
-      state.links[index] = state.links[newIndex];
-      state.links[newIndex] = temp;
-      renderLinks();
-      saveState();
-    }
-
-    function deleteLink(id) {
-      state.links = state.links.filter(item => item.id !== id);
-      if (expandedUrlEditorId === id) expandedUrlEditorId = null;
-      renderLinks();
-      saveState();
-    }
-
-    /* ------------------------------------------------------------------------
-       PLATFORM ICON PICKER POPOVER
-       ------------------------------------------------------------------------ */
-    function buildIconPickerGrid() {
-      const grid = document.getElementById('icon-picker-grid');
-      grid.innerHTML = '';
-
-      Object.entries(PLATFORMS).forEach(([key, info]) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'flex flex-col items-center justify-center gap-1 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer';
-        btn.innerHTML = `
-          <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color: var(--accent-soft); color: var(--accent);">
-            ${info.svg}
-          </span>
-          <span class="text-[10px] font-medium truncate w-full text-center">${info.name}</span>
-        `;
-        btn.onclick = () => {
-          if (activeIconPickerLinkId) {
-            const targetLink = state.links.find(l => l.id === activeIconPickerLinkId);
-            if (targetLink) {
-              targetLink.platform = key;
-              if (targetLink.label === 'New Link') {
-                targetLink.label = info.name;
-              }
-              renderLinks();
-              saveState();
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cardState));
+                const badge = document.getElementById('autosaveBadge');
+                if (badge) {
+                    badge.textContent = 'Saving...';
+                    clearTimeout(badge._t);
+                    badge._t = setTimeout(() => { badge.textContent = 'Saved ✓'; }, 400);
+                }
+            } catch (e) {
+                showStudioToast('Storage limit reached — try a smaller photo');
             }
-          }
-          closeIconPicker();
-        };
-        grid.appendChild(btn);
-      });
-    }
+        }
 
-    function openIconPicker(linkId, anchorEl) {
-      activeIconPickerLinkId = linkId;
-      const popover = document.getElementById('icon-picker-popover');
-      popover.classList.remove('hidden');
+        function showStudioToast(msg) {
+            const el = document.getElementById('studioToast');
+            document.getElementById('studioToastMsg').textContent = msg;
+            el.classList.remove('opacity-0', 'translate-y-2');
+            el.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100', 'translate-y-0');
+                el.classList.add('opacity-0', 'translate-y-2');
+            }, 2300);
+        }
 
-      const rect = anchorEl.getBoundingClientRect();
-      const popWidth = 256;
-      const leftPos = Math.min(
-        Math.max(12, rect.left),
-        window.innerWidth - popWidth - 12
-      );
-      const topPos = Math.min(
-        rect.bottom + 8,
-        window.innerHeight - 260
-      );
+        function applyStateToDOM() {
+            document.getElementById('passcodeSettingInput').value = cardState.passcode;
+            document.getElementById('musicUrlInput').value = cardState.musicUrl.startsWith('data:') ? '(Uploaded Audio File)' : cardState.musicUrl;
 
-      popover.style.left = `${leftPos}px`;
-      popover.style.top = `${topPos}px`;
-    }
+            document.getElementById('editButterflyHint').innerText = cardState.butterflyHint;
+            document.getElementById('editPassTitle').innerText = cardState.passTitle;
+            document.getElementById('passHintText').innerText = cardState.passHint;
+            document.getElementById('editEnvTitle').innerText = cardState.envTitle;
+            document.getElementById('editEnvSub').innerText = cardState.envSub;
+            document.getElementById('editEnvBtnText').innerText = cardState.envBtnText;
+            document.getElementById('badgeText').innerText = cardState.badge;
 
-    function closeIconPicker() {
-      activeIconPickerLinkId = null;
-      document.getElementById('icon-picker-popover').classList.add('hidden');
-    }
+            document.getElementById('titleText').innerText = cardState.title;
+            document.getElementById('headingText').innerText = cardState.heading;
+            document.getElementById('bodyText').innerText = cardState.body;
+            document.getElementById('subText').innerText = cardState.sub;
+            document.getElementById('footerLeft').innerText = cardState.footerLeft;
+            document.getElementById('footerRight').innerText = cardState.footerRight;
 
-    document.addEventListener('click', (e) => {
-      const popover = document.getElementById('icon-picker-popover');
-      if (!popover.classList.contains('hidden') && !popover.contains(e.target)) {
-        closeIconPicker();
-      }
-    });
+            document.getElementById('cornerPhotoImg').src = cardState.cornerPhoto;
+            document.getElementById('modalCornerPreviewImg').src = cardState.cornerPhoto;
+            document.getElementById('mainButterflyImg').src = cardState.butterflyImg;
+            document.getElementById('mainEnvelopeImg').src = cardState.envelopeImg;
+            document.getElementById('bgMusic').src = cardState.musicUrl;
+        }
 
-    /* ------------------------------------------------------------------------
-       RESET CONFIRMATION MODAL
-       ------------------------------------------------------------------------ */
-    function openResetModal() {
-      document.getElementById('reset-modal').classList.remove('hidden');
-    }
+        function setStudioMode(mode) {
+            studioMode = mode;
+            document.body.classList.remove('mode-edit', 'mode-preview');
+            document.body.classList.add(mode === 'edit' ? 'mode-edit' : 'mode-preview');
 
-    function closeResetModal() {
-      document.getElementById('reset-modal').classList.add('hidden');
-    }
+            const isEdit = mode === 'edit';
+            document.querySelectorAll('[data-key]').forEach(el => {
+                el.setAttribute('contenteditable', isEdit ? 'true' : 'false');
+            });
 
-    function confirmReset() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = getDefaultState();
-      expandedUrlEditorId = null;
-      closeResetModal();
-      renderAll();
-      showToast('Card reset to default!');
-    }
+            const btnEdit = document.getElementById('btnModeEdit');
+            const btnPreview = document.getElementById('btnModePreview');
+            if (isEdit) {
+                btnEdit.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-purple-600 text-white shadow-sm';
+                btnPreview.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-purple-800';
+                applyStateToDOM();
+            } else {
+                btnPreview.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-purple-600 text-white shadow-sm';
+                btnEdit.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-purple-800';
+                document.getElementById('musicDrawer').classList.add('hidden');
+                document.getElementById('stickersDrawer').classList.add('hidden');
+            }
+        }
 
-    /* ------------------------------------------------------------------------
-       EXPORT PNG (FIXED: BLOB DOWNLOAD + NO UNSUPPORTED CSS FUNCTIONS)
-       ------------------------------------------------------------------------ */
-    async function exportPNG() {
-      if (typeof html2canvas === 'undefined') {
-        showToast('PNG renderer is still loading. Please try again.');
-        return;
-      }
+        function jumpToStage(stage) {
+            closePasswordModal();
+            const startScreen = document.getElementById('startScreen');
+            const mainContent = document.getElementById('mainContent');
 
-      const btn = document.getElementById('btn-save-png');
-      const originalHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<span>Rendering...</span>`;
+            if (stage === 'butterfly') {
+                closeWishCard();
+                mainContent.classList.add('hidden');
+                startScreen.style.display = 'flex';
+                startScreen.classList.remove('opacity-0');
+                resetButterflyState();
+            } else if (stage === 'envelope') {
+                closeWishCard();
+                startScreen.style.display = 'none';
+                mainContent.classList.remove('hidden');
+                mainContent.classList.remove('blurred-content');
+            } else if (stage === 'letter') {
+                startScreen.style.display = 'none';
+                mainContent.classList.remove('hidden');
+                openWishCard();
+            }
+        }
 
-      const prevMode = currentMode;
-      closeIconPicker();
-      expandedUrlEditorId = null;
+        function stopEditClick(e) {
+            if (studioMode === 'edit') {
+                e.stopPropagation();
+            }
+        }
 
-      if (prevMode === 'edit') {
-        setMode('preview');
-      }
-      document.body.classList.add('exporting-png');
-
-      await new Promise(resolve => setTimeout(resolve, 180));
-
-      try {
-        const captureEl = document.getElementById('capture-stage');
-        const canvas = await html2canvas(captureEl, {
-          scale: 2,
-          useCORS: true,
-          allowTaint: true,
-          backgroundColor: null,
-          logging: false
+        // Bind inline contenteditable changes
+        document.querySelectorAll('[data-key]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                if (studioMode === 'edit') e.stopPropagation();
+            });
+            el.addEventListener('input', () => {
+                const key = el.getAttribute('data-key');
+                cardState[key] = el.innerText;
+                saveState();
+            });
+            el.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+                document.execCommand('insertText', false, text);
+            });
         });
 
-        await new Promise((resolve, reject) => {
-          canvas.toBlob((blob) => {
-            if (!blob) {
-              reject(new Error('Blob creation failed'));
-              return;
+        function updatePasscodeSetting(val) {
+            const cleaned = val.replace(/[^0-9]/g, '').slice(0, 4);
+            document.getElementById('passcodeSettingInput').value = cleaned;
+            if (cleaned.length === 4) {
+                cardState.passcode = cleaned;
+                saveState();
+                showStudioToast(`Passcode set to ${cleaned}`);
             }
-            const blobUrl = URL.createObjectURL(blob);
-            const downloadLink = document.createElement('a');
-            downloadLink.download = 'social-card.png';
-            downloadLink.href = blobUrl;
-            downloadLink.style.display = 'none';
-            document.body.appendChild(downloadLink);
-            downloadLink.click();
+        }
+
+        function openMusicDrawer() {
+            document.getElementById('stickersDrawer').classList.add('hidden');
+            document.getElementById('musicDrawer').classList.toggle('hidden');
+        }
+
+        function openStickersDrawer() {
+            document.getElementById('musicDrawer').classList.add('hidden');
+            document.getElementById('stickersDrawer').classList.toggle('hidden');
+        }
+
+        function updateMusicUrl(url) {
+            const trimmed = url.trim();
+            if (!trimmed || trimmed === '(Uploaded Audio File)') return;
+            cardState.musicUrl = trimmed;
+            document.getElementById('bgMusic').src = trimmed;
+            saveState();
+        }
+
+        function toggleTestAudio() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('btnTestAudio');
+            if (audio.paused) {
+                audio.play().then(() => { btn.textContent = '⏸'; }).catch(() => showStudioToast('Unable to play audio link'));
+            } else {
+                audio.pause();
+                btn.textContent = '▶';
+            }
+        }
+
+        function compressImage(file, maxW, quality) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxW) {
+                            h = Math.round((h * maxW) / w);
+                            w = maxW;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/png', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleImageUpload(event, target) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImage(file, target === 'corner' ? 600 : 450, 0.85);
+                if (target === 'corner') {
+                    cardState.cornerPhoto = dataUrl;
+                    document.getElementById('cornerPhotoImg').src = dataUrl;
+                    document.getElementById('modalCornerPreviewImg').src = dataUrl;
+                    showStudioToast('Corner photo updated!');
+                } else if (target === 'butterfly') {
+                    cardState.butterflyImg = dataUrl;
+                    document.getElementById('mainButterflyImg').src = dataUrl;
+                    showStudioToast('Butterfly image updated!');
+                } else if (target === 'envelope') {
+                    cardState.envelopeImg = dataUrl;
+                    document.getElementById('mainEnvelopeImg').src = dataUrl;
+                    showStudioToast('Envelope image updated!');
+                }
+                saveState();
+            } catch (err) {
+                showStudioToast('ပုံထည့်သွင်းရာတွင် အမှားဖြစ်နေပါသည်');
+            } finally {
+                event.target.value = '';
+            }
+        }
+
+        function handleMusicUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (file.size > 900 * 1024) {
+                showStudioToast('ဖိုင်ဆိုဒ် 900KB ထက်ကြီးနေပါသဖြင့် MP3 Link ထည့်သုံးပါ');
+                event.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                cardState.musicUrl = e.target.result;
+                document.getElementById('bgMusic').src = cardState.musicUrl;
+                document.getElementById('musicUrlInput').value = '(Uploaded Audio File)';
+                saveState();
+                showStudioToast('Background music uploaded!');
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function handleCornerPhotoClick(e) {
+            if (e) e.stopPropagation();
+            if (studioMode === 'edit') {
+                document.getElementById('photoFileInput').click();
+            } else {
+                openCornerFullModal(e);
+            }
+        }
+
+        /* ======================================================================
+           INTERACTIVE BUTTERFLY, PASSCODE & LOVE LETTER LOGIC
+           ====================================================================== */
+        function triggerButterflyFlight(e) {
+            if (studioMode === 'edit' && e && e.target && e.target.getAttribute('contenteditable') === 'true') {
+                return;
+            }
+            if (isButterflyFlying) return;
+            isButterflyFlying = true;
+
+            const mainButterfly = document.getElementById('mainButterflyImg');
+            const hintBadge = document.getElementById('butterflyHintBadge');
+            const rect = mainButterfly.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+
+            mainButterfly.classList.remove('butterfly-idle');
+            mainButterfly.classList.add('butterfly-fly-away');
+            hintBadge.classList.add('opacity-0');
+
+            const butterflyCount = 18;
+            for (let i = 0; i < butterflyCount; i++) {
+                const bWrapper = document.createElement('div');
+                bWrapper.className = 'flying-butterfly';
+
+                const offsetX = (Math.random() - 0.5) * 90;
+                const offsetY = (Math.random() - 0.5) * 70;
+                bWrapper.style.left = `${originX + offsetX}px`;
+                bWrapper.style.top = `${originY + offsetY}px`;
+
+                const angle = (-Math.PI / 2) + (Math.random() - 0.5) * 2.4;
+                const distance = 220 + Math.random() * 260;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 70;
+                const rot = (Math.random() - 0.5) * 65;
+                const duration = 2.6 + Math.random() * 1.4;
+                const size = 24 + Math.random() * 22;
+
+                bWrapper.style.setProperty('--tx', `${tx}px`);
+                bWrapper.style.setProperty('--ty', `${ty}px`);
+                bWrapper.style.setProperty('--rot', `${rot}deg`);
+                bWrapper.style.setProperty('--fly-dur', `${duration}s`);
+                bWrapper.style.animationDelay = `${Math.random() * 0.35}s`;
+
+                const bInner = document.createElement('img');
+                bInner.src = cardState.butterflyImg;
+                bInner.className = 'flying-butterfly-inner';
+                bInner.style.width = `${size}px`;
+                bInner.style.height = 'auto';
+                bInner.style.animationDuration = `${0.20 + Math.random() * 0.12}s`;
+
+                bWrapper.appendChild(bInner);
+                document.body.appendChild(bWrapper);
+
+                setTimeout(() => {
+                    bWrapper.remove();
+                }, (duration + 0.5) * 1000);
+            }
+
             setTimeout(() => {
-              document.body.removeChild(downloadLink);
-              URL.revokeObjectURL(blobUrl);
-            }, 400);
-            resolve();
-          }, 'image/png');
+                openPasswordModal();
+            }, 1500);
+        }
+
+        function resetButterflyState() {
+            isButterflyFlying = false;
+            const mainButterfly = document.getElementById('mainButterflyImg');
+            const hintBadge = document.getElementById('butterflyHintBadge');
+            if (mainButterfly) {
+                mainButterfly.classList.remove('butterfly-fly-away');
+                mainButterfly.classList.add('butterfly-idle');
+            }
+            if (hintBadge) {
+                hintBadge.classList.remove('opacity-0');
+            }
+        }
+
+        function openPasswordModal() {
+            const modal = document.getElementById('passwordModal');
+            const box = document.getElementById('passwordBox');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100', 'pointer-events-auto');
+            box.classList.remove('scale-95');
+            box.classList.add('scale-100');
+            clearDigits();
+        }
+
+        function closePasswordModal() {
+            const modal = document.getElementById('passwordModal');
+            const box = document.getElementById('passwordBox');
+            modal.classList.remove('opacity-100', 'pointer-events-auto');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+            resetButterflyState();
+        }
+
+        function closePasswordModalOnBg(e) {
+            if (e.target.id === 'passwordModal') closePasswordModal();
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('.pin-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < currentInput.length) {
+                    dot.classList.remove('bg-white', 'border-purple-400');
+                    dot.classList.add('bg-purple-600', 'border-purple-600', 'scale-110');
+                } else {
+                    dot.classList.remove('bg-purple-600', 'border-purple-600', 'scale-110');
+                    dot.classList.add('bg-white', 'border-purple-400');
+                }
+            });
+        }
+
+        function enterDigit(digit) {
+            if (currentInput.length >= 4) return;
+            document.getElementById('passErrorMsg').classList.add('opacity-0');
+            currentInput += digit;
+            updatePinDots();
+
+            if (currentInput.length === 4) {
+                setTimeout(verifyPasscode, 180);
+            }
+        }
+
+        function deleteDigit() {
+            currentInput = currentInput.slice(0, -1);
+            document.getElementById('passErrorMsg').classList.add('opacity-0');
+            updatePinDots();
+        }
+
+        function clearDigits() {
+            currentInput = "";
+            document.getElementById('passErrorMsg').classList.add('opacity-0');
+            updatePinDots();
+        }
+
+        function verifyPasscode() {
+            const activePass = (cardState.passcode && cardState.passcode.length === 4) ? cardState.passcode : "0000";
+            if (currentInput === activePass) {
+                const modal = document.getElementById('passwordModal');
+                const box = document.getElementById('passwordBox');
+                modal.classList.remove('opacity-100', 'pointer-events-auto');
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                box.classList.remove('scale-100');
+                box.classList.add('scale-95');
+                startExperience();
+            } else {
+                const box = document.getElementById('passwordBox');
+                const err = document.getElementById('passErrorMsg');
+                err.classList.remove('opacity-0');
+                box.classList.remove('shake-box');
+                void box.offsetWidth;
+                box.classList.add('shake-box');
+                setTimeout(() => {
+                    currentInput = "";
+                    updatePinDots();
+                }, 450);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') return;
+            const passModal = document.getElementById('passwordModal');
+            if (passModal.classList.contains('opacity-100')) {
+                if (e.key >= '0' && e.key <= '9') enterDigit(e.key);
+                if (e.key === 'Backspace') deleteDigit();
+                if (e.key === 'Escape') closePasswordModal();
+            }
         });
 
-        showToast('Saved social-card.png!');
-      } catch (error) {
-        console.error('PNG export error:', error);
-        showToast('PNG ထုတ်ယူရာတွင် အမှားအယွင်းရှိနေပါသည်။ ထပ်မံကြိုးစားကြည့်ပါ။');
-      } finally {
-        document.body.classList.remove('exporting-png');
-        if (prevMode === 'edit') {
-          setMode('edit');
+        function clearAllTyping() {
+            typingTimeouts.forEach(t => clearTimeout(t));
+            typingTimeouts = [];
         }
-        btn.disabled = false;
-        btn.innerHTML = originalHtml;
-      }
-    }
 
-    /* ------------------------------------------------------------------------
-       INTERNAL HOSTED CARD HTML BUILDER (FOR HOSTED LINK GENERATION ONLY)
-       ------------------------------------------------------------------------ */
-    function buildHostedCardHTML() {
-      const safeTitle = escapeHtml(state.name || 'My Social Card');
-      const safeName = escapeHtml(state.name);
-      const safeHandle = escapeHtml(state.handle);
-      const safeStatus = escapeHtml(state.statusText);
-      const safeBio = escapeHtml(state.bio);
+        function typeWriter(elementId, text, speed, callback) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = "";
+            el.classList.add('typing-cursor');
+            let i = 0;
 
-      const avatarMarkup = state.avatarImage
-        ? `<img src="${state.avatarImage}" alt="${safeName}" class="avatar-img" />`
-        : getDefaultAvatarSVG();
+            function typeNextChar() {
+                if (i < text.length) {
+                    if (text.charAt(i) === '\n') {
+                        el.innerHTML += '<br>';
+                    } else {
+                        el.innerHTML += text.charAt(i);
+                    }
+                    i++;
+                    const timeout = setTimeout(typeNextChar, speed);
+                    typingTimeouts.push(timeout);
+                } else {
+                    el.classList.remove('typing-cursor');
+                    if (callback) callback();
+                }
+            }
 
-      const coverMarkup = state.showCover
-        ? `<div class="cover-banner">${
-            state.coverImage
-              ? `<img src="${state.coverImage}" alt="Cover" class="cover-img" />`
-              : `<div class="cover-fallback"></div>`
-          }</div>`
-        : '';
+            typeNextChar();
+        }
 
-      const verifiedMarkup = state.verified
-        ? `<span class="verified-badge" title="Verified">
-             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-               <path d="M12 2L14.4 4.1L17.6 3.7L18.8 6.7L21.7 8.1L21.1 11.3L22.8 14L20.6 16.3L20.7 19.5L17.6 20.4L15.9 23.1L12.8 22.1L9.8 23.4L7.8 20.9L4.6 20.3L4.4 17.1L2 15L3.4 12.1L2.5 9L5.3 7.3L6.2 4.2L9.4 4.3L12 2Z"></path>
-               <path d="M9.5 12.2L11.2 13.9L14.8 10.3" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
-             </svg>
-           </span>`
-        : '';
+        function startTypingSequence() {
+            clearAllTyping();
+            if (studioMode === 'edit') {
+                applyStateToDOM();
+                return;
+            }
 
-      const statusMarkup = state.showStatus
-        ? `<div class="status-pill"><span class="status-dot"></span><span>${safeStatus}</span></div>`
-        : '';
+            document.getElementById('titleText').innerHTML = "";
+            document.getElementById('headingText').innerHTML = "";
+            document.getElementById('bodyText').innerHTML = "";
+            document.getElementById('subText').innerHTML = "";
+            document.getElementById('footerLeft').innerHTML = "";
+            document.getElementById('footerRight').innerHTML = "";
 
-      const linksMarkup = state.links.map(link => {
-        const p = PLATFORMS[link.platform] || PLATFORMS.website;
-        const copyMode = isCopyAction(link);
-        const target = escapeHtmlAttr((link.url || link.subtext || '').trim());
-        const actionIcon = copyMode
-          ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`
-          : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>`;
+            typeWriter('titleText', cardState.title, 60, () => {
+                typeWriter('headingText', cardState.heading, 40, () => {
+                    typeWriter('bodyText', cardState.body, 35, () => {
+                        typeWriter('subText', cardState.sub, 30, () => {
+                            document.getElementById('footerLeft').innerText = cardState.footerLeft;
+                            document.getElementById('footerRight').innerText = cardState.footerRight;
+                        });
+                    });
+                });
+            });
+        }
 
-        return `
-          <div class="link-pill" data-target="${target}" data-copy="${copyMode ? '1' : '0'}" onclick="handleCardLink(this)">
-            <div class="link-icon">${p.svg}</div>
-            <div class="link-text">
-              <div class="link-label">${escapeHtml(link.label)}</div>
-              <div class="link-sub">${escapeHtml(link.subtext)}</div>
-            </div>
-            <div class="link-arrow">${actionIcon}</div>
-          </div>
-        `;
-      }).join('');
+        function startExperience() {
+            const audio = document.getElementById('bgMusic');
+            if (audio.src && audio.src !== window.location.href) {
+                audio.play().catch(() => {});
+            }
+            const startScreen = document.getElementById('startScreen');
+            const mainContent = document.getElementById('mainContent');
+            startScreen.classList.add('opacity-0');
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                mainContent.classList.remove('hidden');
+                createSparkles();
+            }, 500);
+        }
 
-      return `<!DOCTYPE html>
-<html lang="my">
+        function createSparkles() {
+            const container = document.getElementById('sparkle-container');
+            if (!container || container.children.length > 0) return;
+            for (let i = 0; i < 35; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                const size = Math.random() * 6 + 3;
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.setProperty('--duration', `${Math.random() * 6 + 6}s`);
+                sparkle.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(sparkle);
+            }
+        }
+
+        function openWishCard() {
+            const modal = document.getElementById('wishModal');
+            const modalCard = document.getElementById('modalCard');
+            const mainContent = document.getElementById('mainContent');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100', 'pointer-events-auto');
+            modalCard.classList.remove('scale-90');
+            modalCard.classList.add('scale-100');
+            mainContent.classList.add('blurred-content');
+
+            startTypingSequence();
+        }
+
+        function closeWishCard() {
+            const modal = document.getElementById('wishModal');
+            const modalCard = document.getElementById('modalCard');
+            const mainContent = document.getElementById('mainContent');
+            modal.classList.remove('opacity-100', 'pointer-events-auto');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalCard.classList.remove('scale-100');
+            modalCard.classList.add('scale-90');
+            mainContent.classList.remove('blurred-content');
+            closeExportCornerModal();
+            clearAllTyping();
+        }
+
+        function closeWishCardOnBg(e) {
+            if (e.target.id === 'wishModal') closeWishCard();
+        }
+
+        function openCornerFullModal(e) {
+            if (e) e.stopPropagation();
+            document.getElementById('exportCornerModal').classList.remove('hidden');
+        }
+
+        function closeExportCornerModal() {
+            document.getElementById('exportCornerModal').classList.add('hidden');
+        }
+
+        function openResetModal() {
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            localStorage.removeItem(STORAGE_KEY);
+            cardState = getDefaultState();
+            closeResetModal();
+            applyStateToDOM();
+            showStudioToast('Reset to default!');
+        }
+
+        /* ======================================================================
+           HOSTED LINK HTML BUILDER (Clean Standalone Viewer for epost.cards)
+           ====================================================================== */
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function buildHostedCardHTML() {
+            const safeTitle = escapeHtml(cardState.title || 'Happy Anniversary');
+            const safePasscode = JSON.stringify((cardState.passcode && cardState.passcode.length === 4) ? cardState.passcode : "0000");
+            const safeData = JSON.stringify({
+                title: cardState.title,
+                heading: cardState.heading,
+                body: cardState.body,
+                sub: cardState.sub,
+                footerLeft: cardState.footerLeft,
+                footerRight: cardState.footerRight
+            }).replace(/<\/script>/gi, '<\/script>');
+
+            return `<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${safeTitle}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --accent: ${state.accent};
-      --accent-soft: ${hexToRgba(state.accent, 0.14)};
-      --accent-border: ${hexToRgba(state.accent, 0.38)};
-      --accent-glow: ${hexToRgba(state.accent, 0.28)};
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-    body[data-theme="pastel-grid"] {
-      background-color: #f6f7fb;
-      background-image:
-        linear-gradient(to right, rgba(99, 102, 241, 0.065) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(99, 102, 241, 0.065) 1px, transparent 1px);
-      background-size: 28px 28px;
-      color: #18181b;
-    }
-    body[data-theme="liquid-dark"] {
-      background-color: #07090f;
-      background-image:
-        radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.16) 0px, transparent 50%),
-        radial-gradient(at 85% 80%, rgba(99, 102, 241, 0.18) 0px, transparent 50%);
-      color: #f4f4f5;
-    }
-    body[data-theme="sunset-aura"] {
-      background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 48%, #fef3c7 100%);
-      color: #27171a;
-    }
-    body[data-theme="clean-minimal"] {
-      background-color: #f6f4ef;
-      color: #141413;
-    }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      border-radius: 28px;
-      overflow: hidden;
-    }
-    body[data-theme="pastel-grid"] .card {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 24px 60px -15px rgba(30, 27, 75, 0.12);
-    }
-    body[data-theme="liquid-dark"] .card {
-      background: rgba(17, 21, 34, 0.78);
-      backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.65);
-    }
-    body[data-theme="sunset-aura"] .card {
-      background: rgba(255, 250, 247, 0.74);
-      backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 24px 55px -12px rgba(159, 18, 57, 0.13);
-    }
-    body[data-theme="clean-minimal"] .card {
-      background: #ffffff;
-      border: 1.5px solid #18181b;
-      box-shadow: 6px 6px 0px #18181b;
-    }
-    .cover-banner { width: 100%; height: 120px; overflow: hidden; }
-    .cover-img { width: 100%; height: 100%; object-fit: cover; }
-    .cover-fallback { width: 100%; height: 100%; background: linear-gradient(120deg, var(--accent-soft), rgba(99, 102, 241, 0.22)); }
-    .card-body { padding: ${state.showCover ? '0 24px 28px' : '28px 24px'}; text-align: center; display: flex; flex-direction: column; align-items: center; }
-    .avatar-ring {
-      width: 96px; height: 96px; border-radius: 9999px; padding: 3px;
-      margin-top: ${state.showCover ? '-48px' : '0'};
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, var(--accent), #ffffff);
-      box-shadow: 0 10px 26px -6px var(--accent-glow);
-    }
-    .avatar-inner { width: 100%; height: 100%; border-radius: 9999px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }
-    .avatar-img { width: 100%; height: 100%; object-fit: cover; }
-    .name-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
-    h1 { font-size: 21px; font-weight: 700; line-height: 1.3; }
-    .verified-badge { color: var(--accent); display: inline-flex; }
-    .handle { font-size: 13px; opacity: 0.72; margin-top: 3px; font-weight: 500; }
-    .status-pill {
-      margin-top: 12px; display: inline-flex; align-items: center; gap: 7px;
-      padding: 5px 12px; border-radius: 9999px; font-size: 12px; font-weight: 500;
-      background: rgba(128, 128, 128, 0.1); border: 1px solid rgba(128, 128, 128, 0.16);
-    }
-    .status-dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--accent); }
-    .bio { margin-top: 14px; font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; opacity: 0.9; max-width: 350px; }
-    .divider { width: 100%; height: 1px; background: currentColor; opacity: 0.1; margin: 18px 0; }
-    .links { width: 100%; display: flex; flex-direction: column; gap: 10px; text-align: left; }
-    .link-pill {
-      display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 16px;
-      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;
-      background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(128, 128, 128, 0.18);
-    }
-    body[data-theme="liquid-dark"] .link-pill { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.1); }
-    body[data-theme="clean-minimal"] .link-pill { background: #faf9f6; border: 1.25px solid #27272a; box-shadow: 2px 2px 0px #27272a; }
-    .link-pill:hover { transform: translateY(-2px); border-color: var(--accent-border); }
-    .link-icon {
-      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--accent-soft); color: var(--accent);
-    }
-    .link-text { flex: 1; min-width: 0; }
-    .link-label { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .link-sub { font-size: 12px; opacity: 0.72; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .link-arrow { opacity: 0.65; }
-    #toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(12px);
-      background: rgba(24, 24, 27, 0.92); color: #fff; padding: 10px 18px; border-radius: 9999px;
-      font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.25s ease;
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${safeTitle}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="epost.cards" />
+    <meta property="og:title" content="${safeTitle} ✨" />
+    <meta property="og:description" content="သင့်အတွက် အထူးဖန်တီးထားသော လျှို့ဝှက်စာအိတ်လေးကို ဖွင့်ကြည့်လိုက်ပါ 💜" />
+    <meta property="og:image" content="https://epost.cards/preview.jpg" />
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Times New Roman', Times, 'Padauk', serif !important; }
+        body {
+            background-color: #f6efff;
+            background-image: 
+                radial-gradient(circle at 0 0, rgba(147, 51, 234, 0.28) 1.5px, transparent 1.5px),
+                linear-gradient(to right, rgba(168, 85, 247, 0.16) 1px, transparent 1px, transparent 6px, rgba(168, 85, 247, 0.08) 6px, rgba(168, 85, 247, 0.08) 7px, transparent 7px),
+                linear-gradient(to bottom, rgba(168, 85, 247, 0.16) 1px, transparent 1px, transparent 6px, rgba(168, 85, 247, 0.08) 6px, rgba(168, 85, 247, 0.08) 7px, transparent 7px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
+                radial-gradient(circle at 20% 20%, rgba(233, 213, 255, 0.7) 0%, transparent 50%),
+                linear-gradient(135deg, #fdfbff 0%, #f3e8ff 50%, #ead6ff 100%);
+            background-size: 64px 64px, 64px 64px, 64px 64px, 128px 128px, 128px 128px, 100% 100%, 100% 100%;
+            background-position: center center;
+            overflow: hidden;
+            height: 100vh;
+            touch-action: manipulation;
+        }
+        .bg-ornament-frame { position: fixed; inset: 14px; border: 1.5px dashed rgba(168, 85, 247, 0.32); border-radius: 24px; pointer-events: none; z-index: 1; box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.6); }
+        @keyframes magicEnvelopeBloom { 0% { transform: translate(-50%, 60%) scale(0.05) rotate(-540deg); opacity: 0; filter: blur(12px) brightness(1.6); } 55% { transform: translate(-50%, -46%) scale(1.14) rotate(10deg); opacity: 1; filter: blur(0px) brightness(1.1); } 75% { transform: translate(-50%, -40%) scale(0.95) rotate(-4deg); } 100% { transform: translate(-50%, -42%) scale(1) rotate(0deg); opacity: 1; filter: blur(0px) brightness(1); } }
+        @keyframes magicHoverLevitate { 0%, 100% { transform: translate(-50%, -42%) translateY(0px) rotate(-1.5deg); } 50% { transform: translate(-50%, -42%) translateY(-12px) rotate(2deg); } }
+        @keyframes auraHaloSpin { 0% { transform: translate(-50%, -50%) rotate(0deg) scale(0.95); } 50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.06); } 100% { transform: translate(-50%, -50%) rotate(360deg) scale(0.95); } }
+        @keyframes butterflyGentleSway { 0%, 100% { transform: translateY(0) rotate(-2deg) scale(1); } 50% { transform: translateY(-9px) rotate(2.5deg) scale(1.04); } }
+        .butterfly-idle { animation: butterflyGentleSway 3.2s ease-in-out infinite; transition: transform 0.3s ease; }
+        @keyframes mainButterflyFlyAway { 0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; } 25% { transform: translate(-18px, 10px) scale(1.06) rotate(-10deg); opacity: 1; } 65% { transform: translate(65px, -180px) scale(0.75) rotate(14deg); opacity: 0.85; } 100% { transform: translate(150px, -420px) scale(0.3) rotate(28deg); opacity: 0; } }
+        .butterfly-fly-away { animation: mainButterflyFlyAway 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards !important; pointer-events: none; }
+        .flying-butterfly { position: fixed; pointer-events: none; z-index: 60; animation: miniButterflyScatter var(--fly-dur, 3.2s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards; filter: drop-shadow(0 4px 8px rgba(147, 51, 234, 0.32)); }
+        .flying-butterfly-inner { display: block; animation: wingFlap 0.24s ease-in-out infinite alternate; }
+        @keyframes wingFlap { 0% { transform: scaleX(1) scaleY(1); } 100% { transform: scaleX(0.38) scaleY(1.05); } }
+        @keyframes miniButterflyScatter { 0% { transform: translate(0, 0) scale(0.25) rotate(0deg); opacity: 0; } 18% { opacity: 1; transform: translate(calc(var(--tx) * 0.18), calc(var(--ty) * 0.18)) scale(1) rotate(calc(var(--rot) * 0.5)); } 65% { opacity: 0.95; transform: translate(calc(var(--tx) * 0.68), calc(var(--ty) * 0.68)) scale(0.85) rotate(var(--rot)); } 100% { transform: translate(var(--tx), var(--ty)) scale(0.45) rotate(calc(var(--rot) * 1.3)); opacity: 0; } }
+        .magic-envelope-stage { position: absolute; top: 52%; left: 50%; animation: magicEnvelopeBloom 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards, magicHoverLevitate 3.6s ease-in-out infinite 1.5s; cursor: pointer; user-select: none; }
+        .envelope-halo-ring { position: absolute; top: 44%; left: 50%; width: 215px; height: 215px; border-radius: 50%; border: 1.5px dashed rgba(168, 85, 247, 0.45); background: radial-gradient(circle, rgba(233, 213, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%); animation: auraHaloSpin 14s linear infinite; pointer-events: none; z-index: -1; }
+        .magic-envelope-stage img { width: 165px !important; filter: drop-shadow(0 12px 22px rgba(126, 34, 206, 0.28)); }
+        @keyframes pulseGlow { 0%, 100% { opacity: 0.92; transform: scale(0.97); } 50% { opacity: 1; transform: scale(1.03); } }
+        .click-hint { animation: pulseGlow 1.8s infinite; }
+        @keyframes shakeError { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+        .shake-box { animation: shakeError 0.4s ease-in-out; }
+        .glass-lock-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(245, 235, 255, 0.78) 100%); backdrop-filter: blur(16px); border: 1.5px solid rgba(216, 180, 254, 0.85); box-shadow: 0 25px 50px -12px rgba(88, 28, 135, 0.25); }
+        .keypad-btn { background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(216, 180, 254, 0.75); transition: all 0.15s ease; }
+        .paper-stationery { background: linear-gradient(165deg, #ffffff 0%, #fcf8ff 50%, #f5edff 100%); color: #3b2854; border: 2px solid #d8b4fe; box-shadow: 0 20px 45px rgba(88, 28, 135, 0.22), inset 0 0 0 6px #ffffff, inset 0 0 0 7.5px #e9d5ff; position: relative; }
+        .ruled-paper-area { background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(192, 132, 252, 0.22) 32px); line-height: 32px; padding-top: 2px; }
+        .paper-stationery .title-text { color: #6b21a8; }
+        .paper-stationery .heading-text { color: #7e22ce; }
+        .sparkle { position: absolute; background: radial-gradient(circle, #c084fc 15%, rgba(216, 180, 254, 0.85) 60%, transparent 100%); border-radius: 50%; pointer-events: none; animation: floatUp var(--duration) linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(105vh) scale(0) rotate(0deg); opacity: 0; } 20% { opacity: 0.75; } 80% { opacity: 0.75; } 100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; } }
+        .blurred-content { filter: blur(6px); pointer-events: none; transition: filter 0.5s ease; }
+        .typing-cursor::after { content: '|'; animation: blink 0.7s infinite; color: #9333ea; font-weight: bold; margin-left: 2px; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
 </head>
-<body data-theme="${state.theme}">
-  <article class="card">
-    ${coverMarkup}
-    <div class="card-body">
-      <div class="avatar-ring"><div class="avatar-inner">${avatarMarkup}</div></div>
-      <div class="name-row"><h1>${safeName}</h1>${verifiedMarkup}</div>
-      <div class="handle">${safeHandle}</div>
-      ${statusMarkup}
-      <p class="bio">${safeBio}</p>
-      <div class="divider"></div>
-      <div class="links">${linksMarkup}</div>
+<body class="relative flex items-center justify-center min-h-screen select-none overflow-hidden">
+    <div class="bg-ornament-frame"></div>
+    <audio id="bgMusic" loop src="${escapeHtml(cardState.musicUrl)}"></audio>
+
+    <div id="startScreen" class="absolute inset-0 z-40 flex flex-col items-center justify-center cursor-pointer transition-opacity duration-700" onclick="triggerButterflyFlight(event)">
+        <div id="butterflyHintBadge" class="px-6 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-purple-200 shadow-sm mb-5 click-hint transition-opacity duration-500">
+            <h1 class="text-purple-900 text-lg md:text-xl font-bold tracking-wide text-center">${escapeHtml(cardState.butterflyHint)}</h1>
+        </div>
+        <img id="mainButterflyImg" src="${escapeHtml(cardState.butterflyImg)}" alt="Butterfly" class="h-auto object-contain butterfly-idle drop-shadow-xl" style="width: 260px; max-width: 72vw;">
     </div>
-  </article>
-  <div id="toast">Copied to clipboard!</div>
-  <script>
-    function handleCardLink(el) {
-      var target = el.getAttribute('data-target');
-      var isCopy = el.getAttribute('data-copy') === '1';
-      if (!target) return;
-      if (isCopy) {
-        var ta = document.createElement('textarea');
-        ta.value = target;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        var t = document.getElementById('toast');
-        t.textContent = 'Copied "' + target + '"!';
-        t.classList.add('show');
-        setTimeout(function() { t.classList.remove('show'); }, 2200);
-      } else {
-        window.open(target, '_blank', 'noopener,noreferrer');
-      }
-    }
-  <\/script>
+
+    <div id="passwordModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/35 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-700" onclick="if(event.target.id==='passwordModal') closePasswordModal()">
+        <div id="passwordBox" class="glass-lock-card w-full max-w-xs p-6 rounded-3xl text-center relative transform scale-95 transition-transform duration-500" onclick="event.stopPropagation()">
+            <button onclick="closePasswordModal()" class="absolute top-3.5 right-3.5 text-purple-500 hover:text-purple-800 bg-white/80 rounded-full p-1.5 shadow-sm transition">✕</button>
+            <div class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-purple-100 border border-purple-300 flex items-center justify-center shadow-inner"><span class="text-xl">🔐</span></div>
+            <h2 class="text-purple-950 font-bold text-lg tracking-wide">${escapeHtml(cardState.passTitle)}</h2>
+            <p class="text-xs text-purple-600 mt-0.5 italic">${escapeHtml(cardState.passHint)}</p>
+            <div class="flex items-center justify-center gap-3.5 my-4">
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
+                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
+            </div>
+            <p id="passErrorMsg" class="text-xs font-bold text-rose-500 h-4 mb-2 opacity-0 transition-opacity">Passcode မှားနေပါတယ် ပြန်စမ်းကြည့်ပါ 🥺</p>
+            <div class="grid grid-cols-3 gap-2.5 max-w-[220px] mx-auto">
+                <button type="button" onclick="enterDigit('1')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">1</button>
+                <button type="button" onclick="enterDigit('2')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">2</button>
+                <button type="button" onclick="enterDigit('3')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">3</button>
+                <button type="button" onclick="enterDigit('4')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">4</button>
+                <button type="button" onclick="enterDigit('5')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">5</button>
+                <button type="button" onclick="enterDigit('6')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">6</button>
+                <button type="button" onclick="enterDigit('7')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">7</button>
+                <button type="button" onclick="enterDigit('8')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">8</button>
+                <button type="button" onclick="enterDigit('9')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">9</button>
+                <button type="button" onclick="clearDigits()" class="keypad-btn py-2.5 rounded-xl text-purple-600 font-bold text-xs shadow-sm">Clear</button>
+                <button type="button" onclick="enterDigit('0')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">0</button>
+                <button type="button" onclick="deleteDigit()" class="keypad-btn py-2.5 rounded-xl text-purple-700 font-bold text-sm shadow-sm">⌫</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainContent" class="hidden w-full h-full transition-all duration-500 relative z-10">
+        <div id="sparkle-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+        <div class="absolute top-8 text-center z-10 px-4 w-full flex flex-col items-center">
+            <div class="px-6 py-2 rounded-2xl bg-white/90 backdrop-blur-sm border border-purple-200/80 shadow-sm">
+                <h1 class="text-purple-900 text-lg md:text-xl font-bold tracking-wide">${escapeHtml(cardState.envTitle)}</h1>
+                <p class="text-xs text-purple-600 mt-0.5 italic">${escapeHtml(cardState.envSub)}</p>
+            </div>
+        </div>
+        <div id="fallingCard" class="magic-envelope-stage z-20 flex flex-col items-center justify-center" onclick="openWishCard()">
+            <div class="envelope-halo-ring"></div>
+            <img src="${escapeHtml(cardState.envelopeImg)}" alt="Special Envelope" class="h-auto object-contain">
+            <span class="click-hint mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white font-bold text-xs tracking-wider shadow-lg border border-purple-200">
+                ${escapeHtml(cardState.envBtnText)}
+            </span>
+        </div>
+    </div>
+
+    <div id="wishModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-500 overflow-y-auto" onclick="if(event.target.id==='wishModal') closeWishCard()">
+        <div class="paper-stationery w-full max-w-md p-6 sm:p-8 rounded-2xl z-10 transform scale-90 transition-transform duration-500 my-auto" id="modalCard">
+            <div class="text-center mt-2 mb-3">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-purple-100/80 border border-purple-200 text-[10px] font-bold tracking-[0.2em] text-purple-600 uppercase">${escapeHtml(cardState.badge)}</span>
+            </div>
+            <div class="text-center mb-4">
+                <span id="titleText" class="text-3xl sm:text-4xl title-text block font-bold italic min-h-[46px]"></span>
+            </div>
+            <div class="space-y-3 text-center my-4">
+                <p id="headingText" class="text-lg sm:text-xl font-bold heading-text min-h-[28px]"></p>
+                <div class="ruled-paper-area px-3 py-1 rounded-lg">
+                    <p id="bodyText" class="text-sm sm:text-base font-normal text-purple-950/90 min-h-[96px]"></p>
+                </div>
+                <p id="subText" class="text-xs sm:text-sm italic pt-1 text-purple-700/85 min-h-[24px]"></p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-dashed border-purple-300 flex items-center justify-between text-xs pr-14">
+                <span id="footerLeft" class="italic font-bold text-base text-purple-800"></span>
+                <span id="footerRight" class="text-purple-600 font-semibold"></span>
+            </div>
+            <div onclick="event.stopPropagation(); document.getElementById('exportCornerModal').classList.remove('hidden')" class="absolute bottom-3.5 right-4 cursor-pointer group z-30">
+                <div class="relative w-12 h-14 p-1 pb-2.5 bg-white shadow-md rounded-sm border border-purple-200 transform rotate-6">
+                    <img src="${escapeHtml(cardState.cornerPhoto)}" class="w-full h-full object-cover rounded-[1px]">
+                </div>
+            </div>
+            <button onclick="closeWishCard()" class="absolute top-3.5 right-3.5 z-30 bg-purple-600 text-white rounded-full p-1.5 shadow-md">✕</button>
+        </div>
+    </div>
+
+    <div id="exportCornerModal" class="hidden fixed inset-0 z-[100] bg-purple-950/80 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer" onclick="this.classList.add('hidden')">
+        <div class="bg-white p-3.5 rounded-2xl shadow-2xl max-w-xs w-full text-center relative border-2 border-purple-200" onclick="event.stopPropagation()">
+            <img src="${escapeHtml(cardState.cornerPhoto)}" class="w-full h-auto max-h-80 object-contain rounded-xl">
+            <p class="text-xs text-purple-800 font-bold mt-2.5">💜 Corner Memory Stamp 💜</p>
+        </div>
+    </div>
+
+    <script>
+        const SECRET_PASSCODE = ${safePasscode};
+        const textData = ${safeData};
+        let currentInput = "", isButterflyFlying = false, typingTimeouts = [];
+
+        function triggerButterflyFlight() {
+            if (isButterflyFlying) return;
+            isButterflyFlying = true;
+            const mainB = document.getElementById('mainButterflyImg');
+            const rect = mainB.getBoundingClientRect();
+            mainB.classList.remove('butterfly-idle');
+            mainB.classList.add('butterfly-fly-away');
+            document.getElementById('butterflyHintBadge').classList.add('opacity-0');
+            for (let i = 0; i < 18; i++) {
+                const w = document.createElement('div');
+                w.className = 'flying-butterfly';
+                w.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*90) + 'px';
+                w.style.top = (rect.top + rect.height/2 + (Math.random()-0.5)*70) + 'px';
+                const angle = (-Math.PI/2) + (Math.random()-0.5)*2.4;
+                const dist = 220 + Math.random()*260;
+                const dur = 2.6 + Math.random()*1.4;
+                w.style.setProperty('--tx', Math.cos(angle)*dist + 'px');
+                w.style.setProperty('--ty', (Math.sin(angle)*dist - 70) + 'px');
+                w.style.setProperty('--rot', ((Math.random()-0.5)*65) + 'deg');
+                w.style.setProperty('--fly-dur', dur + 's');
+                const img = document.createElement('img');
+                img.src = mainB.src;
+                img.className = 'flying-butterfly-inner';
+                img.style.width = (24 + Math.random()*22) + 'px';
+                w.appendChild(img);
+                document.body.appendChild(w);
+                setTimeout(() => w.remove(), (dur+0.5)*1000);
+            }
+            setTimeout(openPasswordModal, 1500);
+        }
+
+        function openPasswordModal() {
+            const m = document.getElementById('passwordModal');
+            m.classList.remove('opacity-0', 'pointer-events-none');
+            m.classList.add('opacity-100', 'pointer-events-auto');
+            clearDigits();
+        }
+        function closePasswordModal() {
+            const m = document.getElementById('passwordModal');
+            m.classList.remove('opacity-100', 'pointer-events-auto');
+            m.classList.add('opacity-0', 'pointer-events-none');
+            isButterflyFlying = false;
+            const mainB = document.getElementById('mainButterflyImg');
+            mainB.classList.remove('butterfly-fly-away');
+            mainB.classList.add('butterfly-idle');
+            document.getElementById('butterflyHintBadge').classList.remove('opacity-0');
+        }
+        function updatePinDots() {
+            document.querySelectorAll('.pin-dot').forEach((d, i) => {
+                d.classList.toggle('bg-purple-600', i < currentInput.length);
+                d.classList.toggle('bg-white', i >= currentInput.length);
+            });
+        }
+        function enterDigit(d) {
+            if (currentInput.length >= 4) return;
+            document.getElementById('passErrorMsg').classList.add('opacity-0');
+            currentInput += d; updatePinDots();
+            if (currentInput.length === 4) setTimeout(verifyPasscode, 180);
+        }
+        function deleteDigit() { currentInput = currentInput.slice(0, -1); updatePinDots(); }
+        function clearDigits() { currentInput = ""; updatePinDots(); }
+        function verifyPasscode() {
+            if (currentInput === SECRET_PASSCODE) {
+                closePasswordModal();
+                const a = document.getElementById('bgMusic');
+                if (a.src) a.play().catch(()=>{});
+                const s = document.getElementById('startScreen');
+                s.classList.add('opacity-0');
+                setTimeout(() => { s.style.display = 'none'; document.getElementById('mainContent').classList.remove('hidden'); }, 500);
+            } else {
+                document.getElementById('passErrorMsg').classList.remove('opacity-0');
+                setTimeout(() => { currentInput = ""; updatePinDots(); }, 450);
+            }
+        }
+        function typeWriter(id, txt, spd, cb) {
+            const el = document.getElementById(id); el.innerHTML = ""; el.classList.add('typing-cursor'); let i = 0;
+            function next() {
+                if (i < txt.length) {
+                    el.innerHTML += txt.charAt(i) === '\n' ? '<br>' : txt.charAt(i);
+                    i++; typingTimeouts.push(setTimeout(next, spd));
+                } else { el.classList.remove('typing-cursor'); if (cb) cb(); }
+            }
+            next();
+        }
+        function openWishCard() {
+            const m = document.getElementById('wishModal');
+            m.classList.remove('opacity-0', 'pointer-events-none'); m.classList.add('opacity-100', 'pointer-events-auto');
+            document.getElementById('modalCard').classList.remove('scale-90');
+            typingTimeouts.forEach(clearTimeout); typingTimeouts = [];
+            typeWriter('titleText', textData.title, 60, () => {
+                typeWriter('headingText', textData.heading, 40, () => {
+                    typeWriter('bodyText', textData.body, 35, () => {
+                        typeWriter('subText', textData.sub, 30, () => {
+                            document.getElementById('footerLeft').innerText = textData.footerLeft;
+                            document.getElementById('footerRight').innerText = textData.footerRight;
+                        });
+                    });
+                });
+            });
+        }
+        function closeWishCard() {
+            const m = document.getElementById('wishModal');
+            m.classList.remove('opacity-100', 'pointer-events-auto'); m.classList.add('opacity-0', 'pointer-events-none');
+            typingTimeouts.forEach(clearTimeout);
+        }
+    <\/script>
 </body>
 </html>`;
-    }
+        }
 
-    // Allows epost.cards host page to generate hosted web link without exposing HTML download
-    window.getSelfEditedHTML = buildHostedCardHTML;
+        window.getSelfEditedHTML = buildHostedCardHTML;
 
-    /* ------------------------------------------------------------------------
-       UTILITIES: CLIPBOARD, TOAST & HTML ESCAPING
-       ------------------------------------------------------------------------ */
-    function copyToClipboard(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-      } catch (err) {
-        // Fallback ignored
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-message');
-      msgEl.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-3');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-3');
-      }, 2400);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, '');
-    }
-
-    function escapeHtmlAttr(str) {
-      return escapeHtml(str);
-    }
-
-    /* ------------------------------------------------------------------------
-       INITIALIZE APP ON LOAD
-       ------------------------------------------------------------------------ */
-    window.addEventListener('DOMContentLoaded', () => {
-      buildIconPickerGrid();
-      renderAll();
-      setMode('edit');
-    });
-  </script>
+        window.addEventListener('DOMContentLoaded', () => {
+            applyStateToDOM();
+            setStudioMode('edit');
+        });
+    </script>
 </body>
 </html>
