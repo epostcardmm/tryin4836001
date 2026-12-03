@@ -1,1547 +1,355 @@
 <!DOCTYPE html>
-<html lang="en" data-self-editable="true">
+<html lang="my">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Anniversary</title>
-
-    <!-- Open Graph / Telegram Link Preview -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="epost.cards" />
-    <meta property="og:title" content="Happy Anniversary ✨" />
-    <meta property="og:description" content="သင့်အတွက် အထူးဖန်တီးထားသော လျှို့ဝှက်စာအိတ်လေးကို ဖွင့်ကြည့်လိုက်ပါ 💜" />
-    <meta property="og:image" content="https://epost.cards/preview.jpg" />
-    <meta name="twitter:card" content="summary" />
-
+    <title>Crush Tracker Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Firebase SDK (Compat) for Google Sign-In & Firestore -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
     <style>
-        /* Apply Times New Roman globally */
-        * {
-            font-family: 'Times New Roman', Times, 'Padauk', serif !important;
-        }
-
         body {
-            background-color: #f6efff;
-            /* Aesthetic Double-Line Windowpane + Cross-Stitch Grid Design */
-            background-image: 
-                radial-gradient(circle at 0 0, rgba(147, 51, 234, 0.28) 1.5px, transparent 1.5px),
-                linear-gradient(to right, rgba(168, 85, 247, 0.16) 1px, transparent 1px, transparent 6px, rgba(168, 85, 247, 0.08) 6px, rgba(168, 85, 247, 0.08) 7px, transparent 7px),
-                linear-gradient(to bottom, rgba(168, 85, 247, 0.16) 1px, transparent 1px, transparent 6px, rgba(168, 85, 247, 0.08) 6px, rgba(168, 85, 247, 0.08) 7px, transparent 7px),
-                linear-gradient(to right, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
-                radial-gradient(circle at 20% 20%, rgba(233, 213, 255, 0.7) 0%, transparent 50%),
-                linear-gradient(135deg, #fdfbff 0%, #f3e8ff 50%, #ead6ff 100%);
-            background-size: 
-                64px 64px,
-                64px 64px,
-                64px 64px,
-                128px 128px,
-                128px 128px,
-                100% 100%,
-                100% 100%;
-            background-position: center center;
-            overflow: hidden;
-            height: 100vh;
-            touch-action: manipulation;
+            font-family: 'Inter', 'Pyidaungsu', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
+            min-height: 100vh;
         }
-
-        /* Subtle decorative floating background frame */
-        .bg-ornament-frame {
-            position: fixed;
-            inset: 14px;
-            border: 1.5px dashed rgba(168, 85, 247, 0.32);
-            border-radius: 24px;
-            pointer-events: none;
-            z-index: 1;
-            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.6);
-        }
-
-        .font-cursive, .font-serif-custom, .font-padauk { 
-            font-family: 'Times New Roman', Times, 'Padauk', serif !important; 
-        }
-
-        /* NEW ENVELOPE REVEAL: 3D Spiral Magic Bloom & Orbit Glow */
-        @keyframes magicEnvelopeBloom {
-            0% { 
-                transform: translate(-50%, 60%) scale(0.05) rotate(-540deg); 
-                opacity: 0; 
-                filter: blur(12px) brightness(1.6);
-            }
-            55% { 
-                transform: translate(-50%, -46%) scale(1.14) rotate(10deg); 
-                opacity: 1; 
-                filter: blur(0px) brightness(1.1);
-            }
-            75% { 
-                transform: translate(-50%, -40%) scale(0.95) rotate(-4deg); 
-            }
-            100% { 
-                transform: translate(-50%, -42%) scale(1) rotate(0deg); 
-                opacity: 1; 
-                filter: blur(0px) brightness(1);
-            }
-        }
-
-        @keyframes magicHoverLevitate {
-            0%, 100% { transform: translate(-50%, -42%) translateY(0px) rotate(-1.5deg); }
-            50% { transform: translate(-50%, -42%) translateY(-12px) rotate(2deg); }
-        }
-
-        @keyframes auraHaloSpin {
-            0% { transform: translate(-50%, -50%) rotate(0deg) scale(0.95); }
-            50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.06); }
-            100% { transform: translate(-50%, -50%) rotate(360deg) scale(0.95); }
-        }
-
-        /* Main Butterfly Idle Hover & Flutter */
-        @keyframes butterflyGentleSway {
-            0%, 100% { transform: translateY(0) rotate(-2deg) scale(1); }
-            50% { transform: translateY(-9px) rotate(2.5deg) scale(1.04); }
-        }
-
-        .butterfly-idle {
-            animation: butterflyGentleSway 3.2s ease-in-out infinite;
-            transition: transform 0.3s ease;
-        }
-
-        .butterfly-idle:hover {
-            transform: scale(1.08);
-        }
-
-        /* Main Butterfly Slow Gentle Fly Away Animation */
-        @keyframes mainButterflyFlyAway {
-            0% {
-                transform: translate(0, 0) scale(1) rotate(0deg);
-                opacity: 1;
-            }
-            25% {
-                transform: translate(-18px, 10px) scale(1.06) rotate(-10deg);
-                opacity: 1;
-            }
-            65% {
-                transform: translate(65px, -180px) scale(0.75) rotate(14deg);
-                opacity: 0.85;
-            }
-            100% {
-                transform: translate(150px, -420px) scale(0.3) rotate(28deg);
-                opacity: 0;
-            }
-        }
-
-        .butterfly-fly-away {
-            animation: mainButterflyFlyAway 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards !important;
-            pointer-events: none;
-        }
-
-        /* Mini Flying Butterflies Slow Particle Styles */
-        .flying-butterfly {
-            position: fixed;
-            pointer-events: none;
-            z-index: 60;
-            animation: miniButterflyScatter var(--fly-dur, 3.2s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-            filter: drop-shadow(0 4px 8px rgba(147, 51, 234, 0.32));
-        }
-
-        .flying-butterfly-inner {
-            display: block;
-            animation: wingFlap 0.24s ease-in-out infinite alternate;
-        }
-
-        @keyframes wingFlap {
-            0% { transform: scaleX(1) scaleY(1); }
-            100% { transform: scaleX(0.38) scaleY(1.05); }
-        }
-
-        @keyframes miniButterflyScatter {
-            0% {
-                transform: translate(0, 0) scale(0.25) rotate(0deg);
-                opacity: 0;
-            }
-            18% {
-                opacity: 1;
-                transform: translate(calc(var(--tx) * 0.18), calc(var(--ty) * 0.18)) scale(1) rotate(calc(var(--rot) * 0.5));
-            }
-            65% {
-                opacity: 0.95;
-                transform: translate(calc(var(--tx) * 0.68), calc(var(--ty) * 0.68)) scale(0.85) rotate(var(--rot));
-            }
-            100% {
-                transform: translate(var(--tx), var(--ty)) scale(0.45) rotate(calc(var(--rot) * 1.3));
-                opacity: 0;
-            }
-        }
-
-        .magic-envelope-stage {
-            position: absolute;
-            top: 52%;
-            left: 50%;
-            animation: magicEnvelopeBloom 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-                       magicHoverLevitate 3.6s ease-in-out infinite 1.5s;
-            cursor: pointer;
-            transition: filter 0.3s ease;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-
-        .envelope-halo-ring {
-            position: absolute;
-            top: 44%;
-            left: 50%;
-            width: 215px;
-            height: 215px;
-            border-radius: 50%;
-            border: 1.5px dashed rgba(168, 85, 247, 0.45);
-            background: radial-gradient(circle, rgba(233, 213, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%);
-            animation: auraHaloSpin 14s linear infinite;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .envelope-halo-ring::before {
-            content: '✦';
-            position: absolute;
-            top: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #9333ea;
-            font-size: 13px;
-        }
-
-        .envelope-halo-ring::after {
-            content: '♥';
-            position: absolute;
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #c084fc;
-            font-size: 11px;
-        }
-
-        .magic-envelope-stage img {
-            border: none !important;
-            outline: none !important;
-            box-shadow: none !important;
-            background: transparent !important;
-            width: 165px !important;
-            filter: drop-shadow(0 12px 22px rgba(126, 34, 206, 0.28));
-            transition: transform 0.3s ease, filter 0.3s ease;
-        }
-
-        .magic-envelope-stage:hover img {
-            transform: scale(1.06);
-            filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.65));
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.92; transform: scale(0.97); }
-            50% { opacity: 1; transform: scale(1.03); }
-        }
-
-        .click-hint { animation: pulseGlow 1.8s infinite; }
-
-        /* Passcode Shake Animation on Wrong Entry */
-        @keyframes shakeError {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
-        }
-        .shake-box {
-            animation: shakeError 0.4s ease-in-out;
-        }
-
-        /* Liquid Glass Passcode Card */
-        .glass-lock-card {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(245, 235, 255, 0.78) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1.5px solid rgba(216, 180, 254, 0.85);
-            box-shadow: 
-                0 25px 50px -12px rgba(88, 28, 135, 0.25),
-                inset 0 1px 1px rgba(255, 255, 255, 0.9);
-        }
-
-        .keypad-btn {
-            background: rgba(255, 255, 255, 0.82);
-            border: 1px solid rgba(216, 180, 254, 0.75);
-            transition: all 0.15s ease;
-        }
-        .keypad-btn:hover {
-            background: #f3e8ff;
-            border-color: #c084fc;
-            transform: translateY(-1px);
-        }
-        .keypad-btn:active {
-            transform: scale(0.92);
-            background: #e9d5ff;
-        }
-
-        /* Romantic Lavender Stationery Paper Design */
-        .paper-stationery {
-            background: linear-gradient(165deg, #ffffff 0%, #fcf8ff 50%, #f5edff 100%);
-            color: #3b2854;
-            border: 2px solid #d8b4fe;
-            box-shadow: 
-                0 20px 45px rgba(88, 28, 135, 0.22),
-                0 4px 12px rgba(168, 85, 247, 0.12),
-                inset 0 0 0 6px #ffffff,
-                inset 0 0 0 7.5px #e9d5ff;
-            position: relative;
-        }
-
-        .paper-stationery::before {
-            content: '✿';
-            position: absolute;
-            top: 14px;
-            left: 18px;
-            font-size: 14px;
-            color: #c084fc;
-            opacity: 0.7;
-        }
-
-        .ruled-paper-area {
-            background-image: repeating-linear-gradient(
-                to bottom,
-                transparent 0px,
-                transparent 31px,
-                rgba(192, 132, 252, 0.22) 32px
-            );
-            line-height: 32px;
-            padding-top: 2px;
-        }
-
-        .paper-stationery .title-text { color: #6b21a8; }
-        .paper-stationery .heading-text { color: #7e22ce; }
-
-        .sparkle {
-            position: absolute;
-            background: radial-gradient(circle, #c084fc 15%, rgba(216, 180, 254, 0.85) 60%, transparent 100%);
-            border-radius: 50%; pointer-events: none;
-            animation: floatUp var(--duration) linear infinite;
-        }
-
-        @keyframes floatUp {
-            0% { transform: translateY(105vh) scale(0) rotate(0deg); opacity: 0; }
-            20% { opacity: 0.75; }
-            80% { opacity: 0.75; }
-            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
-        }
-
-        .blurred-content { filter: blur(6px); pointer-events: none; transition: filter 0.5s ease; }
-
-        /* Typing cursor effect */
-        .typing-cursor::after {
-            content: '|';
-            animation: blink 0.7s infinite;
-            color: #9333ea;
-            font-weight: bold;
-            margin-left: 2px;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        /* ======================================================================
-           EDITOR STUDIO MODE STYLES (Like ZZ.html)
-           ====================================================================== */
-        body.mode-preview .edit-only {
-            display: none !important;
-        }
-        body.mode-edit .preview-only {
-            display: none !important;
-        }
-
-        body.mode-edit [contenteditable="true"] {
-            outline: 1.5px dashed rgba(147, 51, 234, 0.45);
-            background: rgba(243, 232, 255, 0.45);
-            border-radius: 8px;
-            padding: 2px 6px;
-            cursor: text;
-            transition: all 0.2s ease;
-        }
-        body.mode-edit [contenteditable="true"]:focus {
-            outline: 2px solid #9333ea;
-            background: rgba(255, 255, 255, 0.9);
-        }
-
-        .studio-glass-bar {
-            background: rgba(255, 255, 255, 0.86);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1.5px solid rgba(216, 180, 254, 0.85);
-            box-shadow: 0 12px 32px -6px rgba(88, 28, 135, 0.18);
-        }
+        .hidden { display: none !important; }
     </style>
 </head>
-<body class="mode-edit relative flex items-center justify-center min-h-screen select-none overflow-hidden">
+<body class="text-slate-800 p-4 md:p-8">
 
-    <div class="bg-ornament-frame"></div>
-
-    <!-- Hidden File Inputs for Customizing Images & Music -->
-    <input type="file" id="photoFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'corner')">
-    <input type="file" id="butterflyFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'butterfly')">
-    <input type="file" id="envelopeFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'envelope')">
-    <input type="file" id="musicFileInput" accept="audio/*" class="hidden" onchange="handleMusicUpload(event)">
-
-    <audio id="bgMusic" loop src="https://www.image2url.com/r2/default/audio/1789288232634-9a89e91e-e43f-4d68-b101-bf9b607f0f76.m4a"></audio>
-
-    <!-- ========================================================================
-         FLOATING GLASS EDITOR STUDIO BAR (No HTML Download - Link Ready)
-         ======================================================================== -->
-    <div id="studioToolbar" class="fixed top-3 left-1/2 -translate-x-1/2 z-[90] w-[94%] max-w-[460px]">
-        <div class="studio-glass-bar rounded-2xl p-2 flex flex-col gap-2">
-            <!-- Top Row: Edit/Preview Switch + Quick Stage Jump + Reset -->
-            <div class="flex items-center justify-between gap-1.5">
-                <!-- Edit / Preview Segmented Toggle -->
-                <div class="inline-flex items-center p-1 rounded-xl bg-purple-100/80 border border-purple-200">
-                    <button id="btnModeEdit" type="button" onclick="setStudioMode('edit')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-purple-600 text-white shadow-sm">
-                        ✎ Edit
-                    </button>
-                    <button id="btnModePreview" type="button" onclick="setStudioMode('preview')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-purple-800">
-                        👁 Preview
-                    </button>
-                </div>
-
-                <!-- Quick Stage Switcher (Edit Mode Only) -->
-                <div class="edit-only flex items-center gap-1">
-                    <button type="button" onclick="jumpToStage('butterfly')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white border border-purple-200 text-purple-800 hover:bg-purple-50 transition cursor-pointer" title="Edit Butterfly Screen">
-                        🦋 1
-                    </button>
-                    <button type="button" onclick="jumpToStage('envelope')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white border border-purple-200 text-purple-800 hover:bg-purple-50 transition cursor-pointer" title="Edit Envelope Screen">
-                        ✉️ 2
-                    </button>
-                    <button type="button" onclick="jumpToStage('letter')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-purple-600 text-white hover:bg-purple-700 transition cursor-pointer" title="Edit Love Letter">
-                        💌 3
-                    </button>
-                </div>
-
-                <!-- Reset Button -->
-                <button type="button" onclick="openResetModal()" title="Reset to Default" class="p-1.5 rounded-xl bg-white/90 border border-purple-200 text-purple-700 hover:text-rose-600 transition cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"></path></svg>
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="flex flex-wrap items-center justify-between gap-4 bg-white/90 backdrop-blur rounded-2xl p-5 shadow-sm border border-pink-100 mb-6">
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-pink-600">💌 Crush Activity Dashboard</h1>
+                <p class="text-sm text-slate-500 mt-1">Crush File ထဲမှာ ဘယ်နှကြိမ်နှိပ်ပြီး Yes နှိပ်သွားလဲ စစ်ကြည့်ရန်</p>
+            </div>
+            <div id="auth-controls" class="flex items-center gap-3">
+                <span id="user-badge" class="hidden text-xs font-medium bg-pink-50 text-pink-700 px-3 py-1.5 rounded-full border border-pink-200"></span>
+                <button id="btn-login" onclick="signInWithGoogle()" class="bg-pink-600 hover:bg-pink-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                    Gmail ဖြင့် Login ဝင်မည်
+                </button>
+                <button id="btn-logout" onclick="signOutUser()" class="hidden bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">
+                    Logout
                 </button>
             </div>
+        </header>
 
-            <!-- Second Row: Passcode, Photo, Music & Icons Controls (Edit Mode Only) -->
-            <div class="edit-only flex items-center justify-between gap-1.5 pt-1.5 border-t border-purple-200/70 overflow-x-auto">
-                <!-- Passcode Input -->
-                <div class="flex items-center gap-1 bg-white/90 border border-purple-200 rounded-lg px-2 py-1 shrink-0">
-                    <span class="text-[11px] font-bold text-purple-700">🔐 PIN:</span>
-                    <input id="passcodeSettingInput" type="text" maxlength="4" inputmode="numeric" value="0000" oninput="updatePasscodeSetting(this.value)" class="w-10 text-center text-xs font-bold text-purple-950 bg-purple-50 rounded border border-purple-200 focus:outline-none focus:border-purple-500" />
-                </div>
-
-                <!-- Change Corner Photo -->
-                <button type="button" onclick="document.getElementById('photoFileInput').click()" class="px-2 py-1 rounded-lg bg-white/90 border border-purple-200 text-[11px] font-bold text-purple-800 hover:bg-purple-50 transition cursor-pointer shrink-0">
-                    🖼️ Photo
+        <!-- Config / Demo Notice -->
+        <div id="setup-notice" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-4 mb-6 text-sm">
+            <p class="font-semibold">⚙️ Demo Mode (Local Preview)</p>
+            <p class="mt-1">Firebase Config မထည့်ရသေးတဲ့အတွက် လက်ရှိ Browser ထဲက စမ်းသပ်ထားတဲ့ Local Data (သို့မဟုတ် Sample Data) ကို ပြပေးနေပါတယ်။ တကယ့် Link မှာ သုံးဖို့ <code>FIREBASE_CONFIG</code> နဲ့ <code>OWNER_GMAIL</code> ကို ထည့်ပေးပါ။</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+                <button onclick="loadLocalOrSample(true)" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+                    Sample Data ဖြင့် စမ်းကြည့်မည်
                 </button>
-
-                <!-- Change Music -->
-                <button type="button" onclick="openMusicDrawer()" class="px-2 py-1 rounded-lg bg-white/90 border border-purple-200 text-[11px] font-bold text-purple-800 hover:bg-purple-50 transition cursor-pointer shrink-0">
-                    🎵 Song
-                </button>
-
-                <!-- Change Butterfly / Envelope Icons -->
-                <button type="button" onclick="openStickersDrawer()" class="px-2 py-1 rounded-lg bg-white/90 border border-purple-200 text-[11px] font-bold text-purple-800 hover:bg-purple-50 transition cursor-pointer shrink-0">
-                    ✨ Icons
-                </button>
-            </div>
-
-            <!-- Expandable Music Drawer -->
-            <div id="musicDrawer" class="edit-only hidden pt-1.5 border-t border-purple-200/70 flex flex-col gap-1.5">
-                <div class="flex items-center gap-1.5">
-                    <input id="musicUrlInput" type="text" placeholder="Paste MP3/M4A audio link..." oninput="updateMusicUrl(this.value)" class="flex-1 text-xs px-2.5 py-1.5 rounded-lg bg-white border border-purple-200 text-purple-950 focus:outline-none focus:border-purple-500" />
-                    <button type="button" onclick="document.getElementById('musicFileInput').click()" class="px-2.5 py-1.5 rounded-lg bg-purple-600 text-white text-[11px] font-bold hover:bg-purple-700 cursor-pointer shrink-0">
-                        Upload MP3
-                    </button>
-                    <button type="button" onclick="toggleTestAudio()" id="btnTestAudio" class="px-2 py-1.5 rounded-lg bg-purple-100 text-purple-800 text-[11px] font-bold cursor-pointer shrink-0">
-                        ▶
-                    </button>
-                </div>
-            </div>
-
-            <!-- Expandable Stickers/Icons Drawer -->
-            <div id="stickersDrawer" class="edit-only hidden pt-1.5 border-t border-purple-200/70 flex items-center justify-between gap-2">
-                <button type="button" onclick="document.getElementById('butterflyFileInput').click()" class="flex-1 py-1.5 px-2 rounded-lg bg-white border border-purple-200 text-[11px] font-bold text-purple-800 hover:bg-purple-50 cursor-pointer">
-                    🦋 Change Butterfly Image
-                </button>
-                <button type="button" onclick="document.getElementById('envelopeFileInput').click()" class="flex-1 py-1.5 px-2 rounded-lg bg-white border border-purple-200 text-[11px] font-bold text-purple-800 hover:bg-purple-50 cursor-pointer">
-                    ✉️ Change Envelope Image
+                <button onclick="loadLocalOrSample(false)" class="bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+                    Local Storage Data ပြန်စစ်မည်
                 </button>
             </div>
         </div>
-        <div class="edit-only flex items-center justify-between px-2 pt-1 text-[11px] text-purple-800/80 font-semibold">
-            <span>✎ စာသားနှင့် ပုံများကို တိုက်ရိုက်နှိပ်ပြီး ပြင်နိုင်ပါသည်</span>
-            <span id="autosaveBadge">Saved ✓</span>
-        </div>
-    </div>
 
-    <!-- 1. Start Screen with Larger Interactive Butterfly -->
-    <div id="startScreen" class="absolute inset-0 z-40 flex flex-col items-center justify-center cursor-pointer transition-opacity duration-700" onclick="triggerButterflyFlight(event)">
-        <div id="butterflyHintBadge" class="px-6 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-purple-200 shadow-sm mb-5 click-hint transition-opacity duration-500" onclick="stopEditClick(event)">
-            <h1 id="editButterflyHint" contenteditable="true" spellcheck="false" data-key="butterflyHint" class="text-purple-900 text-lg md:text-xl font-bold tracking-wide text-center">
-                ✨ Click the Butterfly ✨
-            </h1>
-        </div>
-        <img id="mainButterflyImg" src="https://i.ibb.co/r2RHJNg3/68ggg.png" alt="Butterfly" class="h-auto object-contain butterfly-idle drop-shadow-xl" style="width: 260px; max-width: 72vw;">
-    </div>
-
-    <!-- 2. Passcode Lock Modal -->
-    <div id="passwordModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/35 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-700" onclick="closePasswordModalOnBg(event)">
-        <div id="passwordBox" class="glass-lock-card w-full max-w-xs p-6 rounded-3xl text-center relative transform scale-95 transition-transform duration-500" onclick="event.stopPropagation()">
-            
-            <button onclick="closePasswordModal()" class="absolute top-3.5 right-3.5 text-purple-500 hover:text-purple-800 bg-white/80 rounded-full p-1.5 shadow-sm transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-
-            <div class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-purple-100 border border-purple-300 flex items-center justify-center shadow-inner">
-                <span class="text-xl">🔐</span>
-            </div>
-
-            <h2 id="editPassTitle" contenteditable="true" spellcheck="false" data-key="passTitle" class="text-purple-950 font-bold text-lg tracking-wide">Secret Passcode</h2>
-            <p id="passHintText" contenteditable="true" spellcheck="false" data-key="passHint" class="text-xs text-purple-600 mt-0.5 italic">လျှို့ဝှက်နံပါတ် ၄ လုံးရိုက်ထည့်ပါ 💜</p>
-
-            <div class="flex items-center justify-center gap-3.5 my-4" id="pinDotsContainer">
-                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
-                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
-                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
-                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
-            </div>
-
-            <p id="passErrorMsg" class="text-xs font-bold text-rose-500 h-4 mb-2 opacity-0 transition-opacity">Passcode မှားနေပါတယ် ပြန်စမ်းကြည့်ပါ 🥺</p>
-
-            <div class="grid grid-cols-3 gap-2.5 max-w-[220px] mx-auto">
-                <button type="button" onclick="enterDigit('1')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">1</button>
-                <button type="button" onclick="enterDigit('2')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">2</button>
-                <button type="button" onclick="enterDigit('3')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">3</button>
-                <button type="button" onclick="enterDigit('4')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">4</button>
-                <button type="button" onclick="enterDigit('5')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">5</button>
-                <button type="button" onclick="enterDigit('6')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">6</button>
-                <button type="button" onclick="enterDigit('7')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">7</button>
-                <button type="button" onclick="enterDigit('8')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">8</button>
-                <button type="button" onclick="enterDigit('9')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">9</button>
-                <button type="button" onclick="clearDigits()" class="keypad-btn py-2.5 rounded-xl text-purple-600 font-bold text-xs shadow-sm">Clear</button>
-                <button type="button" onclick="enterDigit('0')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">0</button>
-                <button type="button" onclick="deleteDigit()" class="keypad-btn py-2.5 rounded-xl text-purple-700 font-bold text-sm shadow-sm">⌫</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 3. Main Content with Redesigned Envelope Reveal -->
-    <div id="mainContent" class="hidden w-full h-full transition-all duration-500 relative z-10">
-        <div id="sparkle-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-
-        <div class="absolute top-24 sm:top-28 text-center z-10 px-4 w-full flex flex-col items-center">
-            <div class="px-6 py-2 rounded-2xl bg-white/90 backdrop-blur-sm border border-purple-200/80 shadow-sm">
-                <h1 id="editEnvTitle" contenteditable="true" spellcheck="false" data-key="envTitle" class="text-purple-900 text-lg md:text-xl font-bold tracking-wide">✨ Tap The Envelope ✨</h1>
-                <p id="editEnvSub" contenteditable="true" spellcheck="false" data-key="envSub" class="text-xs text-purple-600 mt-0.5 italic">Tap the glowing envelope to open your letter</p>
-            </div>
-        </div>
-
-        <div id="fallingCard" class="magic-envelope-stage z-20 flex flex-col items-center justify-center" onclick="openWishCard()">
-            <div class="envelope-halo-ring"></div>
-            <img id="mainEnvelopeImg" src="https://i.ibb.co/99MHD9tV/pup5354.png" alt="Special Envelope" class="h-auto object-contain pointer-events-auto bg-transparent border-0 outline-0 shadow-none">
-            <span class="click-hint mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white font-bold text-xs tracking-wider shadow-lg border border-purple-200" onclick="stopEditClick(event)">
-                <svg class="w-3.5 h-3.5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                <span id="editEnvBtnText" contenteditable="true" spellcheck="false" data-key="envBtnText">Open Letter ✨</span>
-            </span>
-        </div>
-    </div>
-
-    <!-- 4. Love Letter Modal -->
-    <div id="wishModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-500 overflow-y-auto" onclick="closeWishCardOnBg(event)">
-        <div class="paper-stationery w-full max-w-md p-6 sm:p-8 rounded-2xl z-10 transform scale-90 transition-transform duration-500 my-auto mt-24 sm:mt-auto" id="modalCard">
-            
-            <!-- Cute Pastel Ribbon Bow Top Ornament -->
-            <div class="absolute -top-5 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center bg-purple-100 border-2 border-purple-300 rounded-full w-11 h-11 shadow-md">
-                <svg class="w-6 h-6 text-purple-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14.5 14 C9 8 3 9.5 3 14 C3 18.5 9 18.5 14.5 15" fill="#e9d5ff"/>
-                    <path d="M17.5 14 C23 8 29 9.5 29 14 C29 18.5 23 18.5 17.5 15" fill="#e9d5ff"/>
-                    <path d="M14.5 16.5 L8.5 26"/>
-                    <path d="M17.5 16.5 L23.5 26"/>
-                    <circle cx="16" cy="14.5" r="2.3" fill="#9333ea"/>
-                </svg>
-            </div>
-
-            <!-- Postmark / Letter Header Tag -->
-            <div class="text-center mt-2 mb-3">
-                <span id="badgeText" contenteditable="true" spellcheck="false" data-key="badge" class="inline-block px-3 py-0.5 rounded-full bg-purple-100/80 border border-purple-200 text-[10px] font-bold tracking-[0.2em] text-purple-600 uppercase">
-                    Special Love Letter
-                </span>
-            </div>
-
-            <div class="text-center mb-4">
-                <span id="titleText" contenteditable="true" spellcheck="false" data-key="title" class="text-3xl sm:text-4xl title-text block font-bold italic min-h-[46px]"></span>
-                <div class="flex items-center justify-center gap-2 mt-1">
-                    <span class="w-12 h-[1px] bg-purple-300"></span>
-                    <span class="text-purple-400 text-xs">💜</span>
-                    <span class="w-12 h-[1px] bg-purple-300"></span>
-                </div>
-            </div>
-
-            <div class="space-y-3 text-center my-4">
-                <p id="headingText" contenteditable="true" spellcheck="false" data-key="heading" class="text-lg sm:text-xl font-bold heading-text min-h-[28px]"></p>
-                <div class="ruled-paper-area px-3 py-1 rounded-lg">
-                    <p id="bodyText" contenteditable="true" spellcheck="false" data-key="body" class="text-sm sm:text-base font-normal text-purple-950/90 min-h-[96px] whitespace-pre-wrap"></p>
-                </div>
-                <p id="subText" contenteditable="true" spellcheck="false" data-key="sub" class="text-xs sm:text-sm italic pt-1 text-purple-700/85 min-h-[24px]"></p>
-            </div>
-
-            <div class="mt-6 pt-3 border-t border-dashed border-purple-300 flex items-center justify-between text-xs pr-14">
-                <span id="footerLeft" contenteditable="true" spellcheck="false" data-key="footerLeft" class="italic font-bold text-base text-purple-800"></span>
-                <span id="footerRight" contenteditable="true" spellcheck="false" data-key="footerRight" class="text-purple-600 font-semibold"></span>
-            </div>
-
-            <!-- Polaroid / Stamp Corner Memory Photo -->
-            <div onclick="handleCornerPhotoClick(event)" class="absolute bottom-3.5 right-4 cursor-pointer group z-30" title="Tap to change photo in Edit mode / View in Preview">
-                <div class="relative w-12 h-14 p-1 pb-2.5 bg-white shadow-md rounded-sm border border-purple-200 transform rotate-6 group-hover:rotate-0 group-hover:scale-105 transition duration-200">
-                    <div class="w-5 h-1.5 bg-purple-200/90 absolute -top-1 left-1/2 -translate-x-1/2 -rotate-3 rounded-[1px]"></div>
-                    <img id="cornerPhotoImg" src="https://i.ibb.co/cp6WytW/download-55.jpg" class="w-full h-full object-cover rounded-[1px]">
-                    <span class="edit-only absolute -bottom-1.5 -left-1.5 w-5 h-5 rounded-full bg-purple-600 text-white text-[10px] flex items-center justify-center shadow">📷</span>
-                </div>
-            </div>
-
-            <button onclick="closeWishCard()" class="absolute top-3.5 right-3.5 z-30 bg-purple-600 text-white rounded-full p-1.5 shadow-md hover:bg-purple-700 transition-colors focus:outline-none">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-        </div>
-    </div>
-
-    <!-- Corner Memory Photo Lightbox -->
-    <div id="exportCornerModal" class="hidden fixed inset-0 z-[100] bg-purple-950/80 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer" onclick="closeExportCornerModal()">
-        <div class="bg-white p-3.5 rounded-2xl shadow-2xl max-w-xs w-full text-center relative border-2 border-purple-200" onclick="event.stopPropagation()">
-            <img id="modalCornerPreviewImg" src="https://i.ibb.co/cp6WytW/download-55.jpg" class="w-full h-auto max-h-80 object-contain rounded-xl">
-            <p class="text-xs text-purple-800 font-bold mt-2.5">💜 Corner Memory Stamp 💜</p>
-            <button onclick="closeExportCornerModal()" class="absolute -top-3 -right-3 bg-purple-600 text-white rounded-full p-1.5 shadow-lg hover:bg-purple-700 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-        </div>
-    </div>
-
-    <!-- Reset Confirmation Modal -->
-    <div id="resetModal" class="hidden fixed inset-0 z-[110] bg-purple-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl p-5 max-w-xs w-full text-center border-2 border-purple-200 shadow-2xl">
-            <div class="w-11 h-11 rounded-2xl mx-auto mb-3 flex items-center justify-center bg-rose-100 text-rose-500 text-xl">↺</div>
-            <h3 class="text-base font-bold text-purple-950">Reset Envelope Card?</h3>
-            <p class="text-xs text-purple-700 mt-1.5 leading-relaxed">
-                ပြင်ဆင်ထားသမျှ စာသား၊ Passcode နှင့် ပုံများအားလုံး မူလအတိုင်း ပြန်ဖြစ်သွားပါမည်။
+        <!-- Login Gate -->
+        <div id="login-gate" class="bg-white/90 rounded-3xl p-8 md:p-12 text-center shadow-sm border border-pink-100">
+            <div class="text-4xl mb-3">🔐</div>
+            <h2 class="text-lg font-bold text-slate-800">Gmail ဖြင့် Login ဝင်ရောက်ပါ</h2>
+            <p class="text-sm text-slate-500 mt-2 max-w-md mx-auto">
+                Crush File ထဲမှာ ထည့်ထားတဲ့ <span id="expected-gmail-label" class="font-semibold text-pink-600"></span> ဖြင့် Login ဝင်မှသာ နှိပ်ထားတဲ့ မှတ်တမ်းများကို မြင်ရပါမည်။
             </p>
-            <div class="grid grid-cols-2 gap-2 mt-4">
-                <button type="button" onclick="closeResetModal()" class="py-2 px-3 rounded-xl text-xs font-bold bg-purple-100 text-purple-800 hover:bg-purple-200 cursor-pointer">Cancel</button>
-                <button type="button" onclick="confirmReset()" class="py-2 px-3 rounded-xl text-xs font-bold bg-rose-500 text-white hover:bg-rose-600 cursor-pointer">Reset</button>
-            </div>
+            <button onclick="signInWithGoogle()" class="mt-6 bg-pink-600 hover:bg-pink-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md transition cursor-pointer">
+                Sign in with Google (Gmail)
+            </button>
+            <p id="auth-error" class="hidden mt-4 text-sm text-red-600 font-medium"></p>
         </div>
-    </div>
 
-    <!-- Toast Notification -->
-    <div id="studioToast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] opacity-0 translate-y-2 transition-all duration-300">
-        <div class="px-4 py-2 rounded-full bg-purple-950/90 text-white text-xs font-bold shadow-xl backdrop-blur-md border border-purple-400/30">
-            <span id="studioToastMsg">Saved!</span>
+        <!-- Dashboard Content -->
+        <div id="dashboard-content" class="hidden space-y-6">
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
+                    <p class="text-xs text-slate-500 font-medium">စုစုပေါင်း ဝင်ကြည့်မှု</p>
+                    <p id="stat-sessions" class="text-2xl font-bold text-slate-800 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
+                    <p class="text-xs text-slate-500 font-medium">No နှိပ်/ရှောင်ခဲ့သည့်အကြိမ်</p>
+                    <p id="stat-no" class="text-2xl font-bold text-rose-500 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
+                    <p class="text-xs text-slate-500 font-medium">Yes နှိပ်ခဲ့သည့်အကြိမ်</p>
+                    <p id="stat-yes" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
+                    <p class="text-xs text-slate-500 font-medium">စာဖွင့်ဖတ်ပြီးသူ</p>
+                    <p id="stat-letter" class="text-2xl font-bold text-pink-600 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Sessions List -->
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-slate-800">📋 နှိပ်ခဲ့သည့် မှတ်တမ်းအသေးစိတ်</h2>
+                <button onclick="refreshLogs()" class="text-xs font-semibold bg-white hover:bg-pink-50 text-pink-600 border border-pink-200 px-3 py-1.5 rounded-lg cursor-pointer">
+                    🔄 Refresh
+                </button>
+            </div>
+
+            <div id="sessions-list" class="space-y-4"></div>
         </div>
     </div>
 
     <script>
-        const STORAGE_KEY = 'epost_envelope5_studio_v1';
+        // =========================================================================
+        // ၁။ Crush1.2.html ထဲကအတိုင်း Gmail နဲ့ Firebase Config ကို တူအောင်ထည့်ပါ
+        // =========================================================================
+        const OWNER_GMAIL = "yourname@gmail.com"; // <-- ကိုယ် Login ဝင်မယ့် Gmail ထည့်ပါ
 
-        function getDefaultState() {
-            return {
-                passcode: "0000",
-                butterflyHint: "✨ Click the Butterfly ✨",
-                passTitle: "Secret Passcode",
-                passHint: "လျှို့ဝှက်နံပါတ် ၄ လုံးရိုက်ထည့်ပါ 💜",
-                envTitle: "✨ Tap The Envelope ✨",
-                envSub: "Tap the glowing envelope to open your letter",
-                envBtnText: "Open Letter ✨",
-                badge: "Special Love Letter",
-                title: "Happy Anniversary",
-                heading: "💜 Happy Anniversary, My Love! ✨",
-                body: "ငါတို့နှစ်ယောက် အတူတူဖြတ်သန်းလာခဲ့တဲ့ အချိန်တွေအတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။ အမြဲတမ်းနားလည်ပေးပြီး ချစ်ပေးလို့လည်း ကျေးဇူးပါ။ 💖\nရှေ့လျောက်လည်း အနားမှာ အမြဲရှိပေးပါရစေနော်\nအများကြီးဆက်ချစ်ပေးမယ်လို့ ကတိပေးပါတယ်နော်",
-                sub: "May our love continue to grow stronger with each passing day! ✨",
-                footerLeft: "With All My Love 💜",
-                footerRight: "✨ Forever & Always ✨",
-                cornerPhoto: "https://i.ibb.co/cp6WytW/download-55.jpg",
-                butterflyImg: "https://i.ibb.co/r2RHJNg3/68ggg.png",
-                envelopeImg: "https://i.ibb.co/99MHD9tV/pup5354.png",
-                musicUrl: "https://www.image2url.com/r2/default/audio/1789288232634-9a89e91e-e43f-4d68-b101-bf9b607f0f76.m4a"
-            };
-        }
+        const FIREBASE_CONFIG = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        // =========================================================================
 
-        let cardState = loadState();
-        let studioMode = 'edit';
-        let currentInput = "";
-        let isButterflyFlying = false;
-        let typingTimeouts = [];
-        let toastTimer = null;
+        const isFirebaseConfigured = FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY" && typeof firebase !== "undefined";
+        let auth = null;
+        let db = null;
 
-        function loadState() {
+        document.getElementById("expected-gmail-label").innerText = OWNER_GMAIL;
+
+        if (isFirebaseConfigured) {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return getDefaultState();
-                return { ...getDefaultState(), ...JSON.parse(raw) };
-            } catch (e) {
-                return getDefaultState();
-            }
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(cardState));
-                const badge = document.getElementById('autosaveBadge');
-                if (badge) {
-                    badge.textContent = 'Saving...';
-                    clearTimeout(badge._t);
-                    badge._t = setTimeout(() => { badge.textContent = 'Saved ✓'; }, 400);
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(FIREBASE_CONFIG);
                 }
-            } catch (e) {
-                showStudioToast('Storage limit reached — try a smaller photo');
-            }
-        }
+                auth = firebase.auth();
+                db = firebase.firestore();
 
-        function showStudioToast(msg) {
-            const el = document.getElementById('studioToast');
-            document.getElementById('studioToastMsg').textContent = msg;
-            el.classList.remove('opacity-0', 'translate-y-2');
-            el.classList.add('opacity-100', 'translate-y-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                el.classList.remove('opacity-100', 'translate-y-0');
-                el.classList.add('opacity-0', 'translate-y-2');
-            }, 2300);
-        }
-
-        function applyStateToDOM() {
-            document.getElementById('passcodeSettingInput').value = cardState.passcode;
-            document.getElementById('musicUrlInput').value = cardState.musicUrl.startsWith('data:') ? '(Uploaded Audio File)' : cardState.musicUrl;
-
-            document.getElementById('editButterflyHint').innerText = cardState.butterflyHint;
-            document.getElementById('editPassTitle').innerText = cardState.passTitle;
-            document.getElementById('passHintText').innerText = cardState.passHint;
-            document.getElementById('editEnvTitle').innerText = cardState.envTitle;
-            document.getElementById('editEnvSub').innerText = cardState.envSub;
-            document.getElementById('editEnvBtnText').innerText = cardState.envBtnText;
-            document.getElementById('badgeText').innerText = cardState.badge;
-
-            document.getElementById('titleText').innerText = cardState.title;
-            document.getElementById('headingText').innerText = cardState.heading;
-            document.getElementById('bodyText').innerText = cardState.body;
-            document.getElementById('subText').innerText = cardState.sub;
-            document.getElementById('footerLeft').innerText = cardState.footerLeft;
-            document.getElementById('footerRight').innerText = cardState.footerRight;
-
-            document.getElementById('cornerPhotoImg').src = cardState.cornerPhoto;
-            document.getElementById('modalCornerPreviewImg').src = cardState.cornerPhoto;
-            document.getElementById('mainButterflyImg').src = cardState.butterflyImg;
-            document.getElementById('mainEnvelopeImg').src = cardState.envelopeImg;
-            document.getElementById('bgMusic').src = cardState.musicUrl;
-        }
-
-        function setStudioMode(mode) {
-            studioMode = mode;
-            document.body.classList.remove('mode-edit', 'mode-preview');
-            document.body.classList.add(mode === 'edit' ? 'mode-edit' : 'mode-preview');
-
-            const isEdit = mode === 'edit';
-            document.querySelectorAll('[data-key]').forEach(el => {
-                el.setAttribute('contenteditable', isEdit ? 'true' : 'false');
-            });
-
-            const btnEdit = document.getElementById('btnModeEdit');
-            const btnPreview = document.getElementById('btnModePreview');
-            if (isEdit) {
-                btnEdit.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-purple-600 text-white shadow-sm';
-                btnPreview.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-purple-800';
-                applyStateToDOM();
-            } else {
-                btnPreview.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-purple-600 text-white shadow-sm';
-                btnEdit.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-purple-800';
-                document.getElementById('musicDrawer').classList.add('hidden');
-                document.getElementById('stickersDrawer').classList.add('hidden');
-            }
-        }
-
-        function jumpToStage(stage) {
-            closePasswordModal();
-            const startScreen = document.getElementById('startScreen');
-            const mainContent = document.getElementById('mainContent');
-
-            if (stage === 'butterfly') {
-                closeWishCard();
-                mainContent.classList.add('hidden');
-                startScreen.style.display = 'flex';
-                startScreen.classList.remove('opacity-0');
-                resetButterflyState();
-            } else if (stage === 'envelope') {
-                closeWishCard();
-                startScreen.style.display = 'none';
-                mainContent.classList.remove('hidden');
-                mainContent.classList.remove('blurred-content');
-            } else if (stage === 'letter') {
-                startScreen.style.display = 'none';
-                mainContent.classList.remove('hidden');
-                openWishCard();
-            }
-        }
-
-        function stopEditClick(e) {
-            if (studioMode === 'edit') {
-                e.stopPropagation();
-            }
-        }
-
-        // Bind inline contenteditable changes
-        document.querySelectorAll('[data-key]').forEach(el => {
-            el.addEventListener('click', (e) => {
-                if (studioMode === 'edit') e.stopPropagation();
-            });
-            el.addEventListener('input', () => {
-                const key = el.getAttribute('data-key');
-                cardState[key] = el.innerText;
-                saveState();
-            });
-            el.addEventListener('paste', (e) => {
-                e.preventDefault();
-                const text = (e.clipboardData || window.clipboardData).getData('text/plain');
-                document.execCommand('insertText', false, text);
-            });
-        });
-
-        function updatePasscodeSetting(val) {
-            const cleaned = val.replace(/[^0-9]/g, '').slice(0, 4);
-            document.getElementById('passcodeSettingInput').value = cleaned;
-            if (cleaned.length === 4) {
-                cardState.passcode = cleaned;
-                saveState();
-                showStudioToast(`Passcode set to ${cleaned}`);
-            }
-        }
-
-        function openMusicDrawer() {
-            document.getElementById('stickersDrawer').classList.add('hidden');
-            document.getElementById('musicDrawer').classList.toggle('hidden');
-        }
-
-        function openStickersDrawer() {
-            document.getElementById('musicDrawer').classList.add('hidden');
-            document.getElementById('stickersDrawer').classList.toggle('hidden');
-        }
-
-        function updateMusicUrl(url) {
-            const trimmed = url.trim();
-            if (!trimmed || trimmed === '(Uploaded Audio File)') return;
-            cardState.musicUrl = trimmed;
-            document.getElementById('bgMusic').src = trimmed;
-            saveState();
-        }
-
-        function toggleTestAudio() {
-            const audio = document.getElementById('bgMusic');
-            const btn = document.getElementById('btnTestAudio');
-            if (audio.paused) {
-                audio.play().then(() => { btn.textContent = '⏸'; }).catch(() => showStudioToast('Unable to play audio link'));
-            } else {
-                audio.pause();
-                btn.textContent = '▶';
-            }
-        }
-
-        function compressImage(file, maxW, quality) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        let w = img.width;
-                        let h = img.height;
-                        if (w > maxW) {
-                            h = Math.round((h * maxW) / w);
-                            w = maxW;
+                auth.onAuthStateChanged(user => {
+                    if (user) {
+                        if (user.email.toLowerCase() === OWNER_GMAIL.toLowerCase().trim()) {
+                            showDashboard(user.email);
+                            loadFirestoreLogs();
+                        } else {
+                            showAuthError(`ခွင့်မပြုပါ: ${user.email} သည် သတ်မှတ်ထားသော Gmail မဟုတ်ပါ။`);
+                            auth.signOut();
                         }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = w;
-                        canvas.height = h;
-                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                        resolve(canvas.toDataURL('image/png', quality));
-                    };
-                    img.onerror = reject;
-                    img.src = e.target.result;
-                };
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
-
-        async function handleImageUpload(event, target) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            try {
-                const dataUrl = await compressImage(file, target === 'corner' ? 600 : 450, 0.85);
-                if (target === 'corner') {
-                    cardState.cornerPhoto = dataUrl;
-                    document.getElementById('cornerPhotoImg').src = dataUrl;
-                    document.getElementById('modalCornerPreviewImg').src = dataUrl;
-                    showStudioToast('Corner photo updated!');
-                } else if (target === 'butterfly') {
-                    cardState.butterflyImg = dataUrl;
-                    document.getElementById('mainButterflyImg').src = dataUrl;
-                    showStudioToast('Butterfly image updated!');
-                } else if (target === 'envelope') {
-                    cardState.envelopeImg = dataUrl;
-                    document.getElementById('mainEnvelopeImg').src = dataUrl;
-                    showStudioToast('Envelope image updated!');
-                }
-                saveState();
-            } catch (err) {
-                showStudioToast('ပုံထည့်သွင်းရာတွင် အမှားဖြစ်နေပါသည်');
-            } finally {
-                event.target.value = '';
-            }
-        }
-
-        function handleMusicUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            if (file.size > 900 * 1024) {
-                showStudioToast('ဖိုင်ဆိုဒ် 900KB ထက်ကြီးနေပါသဖြင့် MP3 Link ထည့်သုံးပါ');
-                event.target.value = '';
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                cardState.musicUrl = e.target.result;
-                document.getElementById('bgMusic').src = cardState.musicUrl;
-                document.getElementById('musicUrlInput').value = '(Uploaded Audio File)';
-                saveState();
-                showStudioToast('Background music uploaded!');
-            };
-            reader.readAsDataURL(file);
-            event.target.value = '';
-        }
-
-        function handleCornerPhotoClick(e) {
-            if (e) e.stopPropagation();
-            if (studioMode === 'edit') {
-                document.getElementById('photoFileInput').click();
-            } else {
-                openCornerFullModal(e);
-            }
-        }
-
-        /* ======================================================================
-           INTERACTIVE BUTTERFLY, PASSCODE & LOVE LETTER LOGIC
-           ====================================================================== */
-        function triggerButterflyFlight(e) {
-            if (studioMode === 'edit' && e && e.target && e.target.getAttribute('contenteditable') === 'true') {
-                return;
-            }
-            if (isButterflyFlying) return;
-            isButterflyFlying = true;
-
-            const mainButterfly = document.getElementById('mainButterflyImg');
-            const hintBadge = document.getElementById('butterflyHintBadge');
-            const rect = mainButterfly.getBoundingClientRect();
-            const originX = rect.left + rect.width / 2;
-            const originY = rect.top + rect.height / 2;
-
-            mainButterfly.classList.remove('butterfly-idle');
-            mainButterfly.classList.add('butterfly-fly-away');
-            hintBadge.classList.add('opacity-0');
-
-            const butterflyCount = 18;
-            for (let i = 0; i < butterflyCount; i++) {
-                const bWrapper = document.createElement('div');
-                bWrapper.className = 'flying-butterfly';
-
-                const offsetX = (Math.random() - 0.5) * 90;
-                const offsetY = (Math.random() - 0.5) * 70;
-                bWrapper.style.left = `${originX + offsetX}px`;
-                bWrapper.style.top = `${originY + offsetY}px`;
-
-                const angle = (-Math.PI / 2) + (Math.random() - 0.5) * 2.4;
-                const distance = 220 + Math.random() * 260;
-                const tx = Math.cos(angle) * distance;
-                const ty = Math.sin(angle) * distance - 70;
-                const rot = (Math.random() - 0.5) * 65;
-                const duration = 2.6 + Math.random() * 1.4;
-                const size = 24 + Math.random() * 22;
-
-                bWrapper.style.setProperty('--tx', `${tx}px`);
-                bWrapper.style.setProperty('--ty', `${ty}px`);
-                bWrapper.style.setProperty('--rot', `${rot}deg`);
-                bWrapper.style.setProperty('--fly-dur', `${duration}s`);
-                bWrapper.style.animationDelay = `${Math.random() * 0.35}s`;
-
-                const bInner = document.createElement('img');
-                bInner.src = cardState.butterflyImg;
-                bInner.className = 'flying-butterfly-inner';
-                bInner.style.width = `${size}px`;
-                bInner.style.height = 'auto';
-                bInner.style.animationDuration = `${0.20 + Math.random() * 0.12}s`;
-
-                bWrapper.appendChild(bInner);
-                document.body.appendChild(bWrapper);
-
-                setTimeout(() => {
-                    bWrapper.remove();
-                }, (duration + 0.5) * 1000);
-            }
-
-            setTimeout(() => {
-                openPasswordModal();
-            }, 1500);
-        }
-
-        function resetButterflyState() {
-            isButterflyFlying = false;
-            const mainButterfly = document.getElementById('mainButterflyImg');
-            const hintBadge = document.getElementById('butterflyHintBadge');
-            if (mainButterfly) {
-                mainButterfly.classList.remove('butterfly-fly-away');
-                mainButterfly.classList.add('butterfly-idle');
-            }
-            if (hintBadge) {
-                hintBadge.classList.remove('opacity-0');
-            }
-        }
-
-        function openPasswordModal() {
-            const modal = document.getElementById('passwordModal');
-            const box = document.getElementById('passwordBox');
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            modal.classList.add('opacity-100', 'pointer-events-auto');
-            box.classList.remove('scale-95');
-            box.classList.add('scale-100');
-            clearDigits();
-        }
-
-        function closePasswordModal() {
-            const modal = document.getElementById('passwordModal');
-            const box = document.getElementById('passwordBox');
-            modal.classList.remove('opacity-100', 'pointer-events-auto');
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            box.classList.remove('scale-100');
-            box.classList.add('scale-95');
-            resetButterflyState();
-        }
-
-        function closePasswordModalOnBg(e) {
-            if (e.target.id === 'passwordModal') closePasswordModal();
-        }
-
-        function updatePinDots() {
-            const dots = document.querySelectorAll('.pin-dot');
-            dots.forEach((dot, idx) => {
-                if (idx < currentInput.length) {
-                    dot.classList.remove('bg-white', 'border-purple-400');
-                    dot.classList.add('bg-purple-600', 'border-purple-600', 'scale-110');
-                } else {
-                    dot.classList.remove('bg-purple-600', 'border-purple-600', 'scale-110');
-                    dot.classList.add('bg-white', 'border-purple-400');
-                }
-            });
-        }
-
-        function enterDigit(digit) {
-            if (currentInput.length >= 4) return;
-            document.getElementById('passErrorMsg').classList.add('opacity-0');
-            currentInput += digit;
-            updatePinDots();
-
-            if (currentInput.length === 4) {
-                setTimeout(verifyPasscode, 180);
-            }
-        }
-
-        function deleteDigit() {
-            currentInput = currentInput.slice(0, -1);
-            document.getElementById('passErrorMsg').classList.add('opacity-0');
-            updatePinDots();
-        }
-
-        function clearDigits() {
-            currentInput = "";
-            document.getElementById('passErrorMsg').classList.add('opacity-0');
-            updatePinDots();
-        }
-
-        function verifyPasscode() {
-            const activePass = (cardState.passcode && cardState.passcode.length === 4) ? cardState.passcode : "0000";
-            if (currentInput === activePass) {
-                const modal = document.getElementById('passwordModal');
-                const box = document.getElementById('passwordBox');
-                modal.classList.remove('opacity-100', 'pointer-events-auto');
-                modal.classList.add('opacity-0', 'pointer-events-none');
-                box.classList.remove('scale-100');
-                box.classList.add('scale-95');
-                startExperience();
-            } else {
-                const box = document.getElementById('passwordBox');
-                const err = document.getElementById('passErrorMsg');
-                err.classList.remove('opacity-0');
-                box.classList.remove('shake-box');
-                void box.offsetWidth;
-                box.classList.add('shake-box');
-                setTimeout(() => {
-                    currentInput = "";
-                    updatePinDots();
-                }, 450);
-            }
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') return;
-            const passModal = document.getElementById('passwordModal');
-            if (passModal.classList.contains('opacity-100')) {
-                if (e.key >= '0' && e.key <= '9') enterDigit(e.key);
-                if (e.key === 'Backspace') deleteDigit();
-                if (e.key === 'Escape') closePasswordModal();
-            }
-        });
-
-        function clearAllTyping() {
-            typingTimeouts.forEach(t => clearTimeout(t));
-            typingTimeouts = [];
-        }
-
-        function typeWriter(elementId, text, speed, callback) {
-            const el = document.getElementById(elementId);
-            el.innerHTML = "";
-            el.classList.add('typing-cursor');
-            let i = 0;
-
-            function typeNextChar() {
-                if (i < text.length) {
-                    if (text.charAt(i) === '\n') {
-                        el.innerHTML += '<br>';
                     } else {
-                        el.innerHTML += text.charAt(i);
+                        showLoginGate();
                     }
-                    i++;
-                    const timeout = setTimeout(typeNextChar, speed);
-                    typingTimeouts.push(timeout);
-                } else {
-                    el.classList.remove('typing-cursor');
-                    if (callback) callback();
-                }
+                });
+            } catch (err) {
+                showAuthError("Firebase ချိတ်ဆက်မှု အဆင်မပြေပါ: " + err.message);
             }
-
-            typeNextChar();
+        } else {
+            // Demo mode when Firebase is not configured yet
+            document.getElementById("setup-notice").classList.remove("hidden");
+            document.getElementById("login-gate").classList.add("hidden");
+            document.getElementById("btn-login").classList.add("hidden");
+            document.getElementById("dashboard-content").classList.remove("hidden");
+            loadLocalOrSample(false);
         }
 
-        function startTypingSequence() {
-            clearAllTyping();
-            if (studioMode === 'edit') {
-                applyStateToDOM();
+        function signInWithGoogle() {
+            if (!auth) return;
+            const provider = new firebase.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider).catch(err => {
+                showAuthError("Login Error: " + err.message);
+            });
+        }
+
+        function signOutUser() {
+            if (auth) auth.signOut();
+        }
+
+        function showAuthError(msg) {
+            const el = document.getElementById("auth-error");
+            el.innerText = msg;
+            el.classList.remove("hidden");
+        }
+
+        function showLoginGate() {
+            document.getElementById("login-gate").classList.remove("hidden");
+            document.getElementById("dashboard-content").classList.add("hidden");
+            document.getElementById("btn-login").classList.remove("hidden");
+            document.getElementById("btn-logout").classList.add("hidden");
+            document.getElementById("user-badge").classList.add("hidden");
+        }
+
+        function showDashboard(email) {
+            document.getElementById("login-gate").classList.add("hidden");
+            document.getElementById("dashboard-content").classList.remove("hidden");
+            document.getElementById("btn-login").classList.add("hidden");
+            document.getElementById("btn-logout").classList.remove("hidden");
+            const badge = document.getElementById("user-badge");
+            badge.innerText = email;
+            badge.classList.remove("hidden");
+        }
+
+        function refreshLogs() {
+            if (isFirebaseConfigured && db) {
+                loadFirestoreLogs();
+            } else {
+                loadLocalOrSample(false);
+            }
+        }
+
+        function loadFirestoreLogs() {
+            db.collection("crush_logs")
+                .where("ownerEmail", "==", OWNER_GMAIL.toLowerCase().trim())
+                .orderBy("startedAt", "desc")
+                .limit(50)
+                .get()
+                .then(snapshot => {
+                    const sessions = [];
+                    snapshot.forEach(doc => sessions.push(doc.data()));
+                    renderSessions(sessions);
+                })
+                .catch(err => {
+                    // Fallback without orderBy if composite index not created yet
+                    db.collection("crush_logs")
+                        .where("ownerEmail", "==", OWNER_GMAIL.toLowerCase().trim())
+                        .get()
+                        .then(snapshot => {
+                            const sessions = [];
+                            snapshot.forEach(doc => sessions.push(doc.data()));
+                            sessions.sort((a, b) => new Date(b.startedAt) - new Date(a.startedAt));
+                            renderSessions(sessions);
+                        })
+                        .catch(e => {
+                            document.getElementById("sessions-list").innerHTML = `<div class="bg-red-50 text-red-700 p-4 rounded-xl text-sm">Data ဖတ်၍မရပါ: ${e.message}</div>`;
+                        });
+                });
+        }
+
+        function loadLocalOrSample(forceSample) {
+            let sessions = [];
+            if (!forceSample) {
+                try {
+                    const raw = JSON.parse(localStorage.getItem("crush_tracker_sessions") || "{}");
+                    sessions = Object.values(raw).sort((a, b) => new Date(b.startedAt) - new Date(a.startedAt));
+                } catch (e) {}
+            }
+
+            if (forceSample || sessions.length === 0) {
+                const now = Date.now();
+                sessions = [
+                    {
+                        sessionId: "sample_session_1",
+                        startedAt: new Date(now - 180000).toISOString(),
+                        noClicks: { step1: 1, step2: 4, step3: 2, total: 7 },
+                        yesClicks: { step1: 1, step2: 1, step3: 1, total: 3 },
+                        openedLetter: true,
+                        lastAction: "Step 4: Opened Love Letter",
+                        timeline: [
+                            { step: "Init", action: "Page Opened", time: new Date(now - 180000).toISOString() },
+                            { step: "Step 1", action: "Clicked No (turned into Yes)", time: new Date(now - 170000).toISOString() },
+                            { step: "Step 1", action: "Clicked Yes (after No)", time: new Date(now - 165000).toISOString() },
+                            { step: "Step 2", action: "Tried No (Button Escaped) ×4", time: new Date(now - 150000).toISOString() },
+                            { step: "Step 2", action: "Clicked Yes", time: new Date(now - 135000).toISOString() },
+                            { step: "Step 3", action: "Clicked No (Button Shrank) ×2", time: new Date(now - 120000).toISOString() },
+                            { step: "Step 3", action: "Clicked Yes", time: new Date(now - 110000).toISOString() },
+                            { step: "Step 4", action: "Opened Love Letter", time: new Date(now - 100000).toISOString() }
+                        ]
+                    }
+                ];
+            }
+            renderSessions(sessions);
+        }
+
+        function formatTime(iso) {
+            try {
+                return new Date(iso).toLocaleString();
+            } catch (e) {
+                return iso || "";
+            }
+        }
+
+        function renderSessions(sessions) {
+            let totalNo = 0;
+            let totalYes = 0;
+            let totalLetters = 0;
+
+            sessions.forEach(s => {
+                totalNo += (s.noClicks && s.noClicks.total) || 0;
+                totalYes += (s.yesClicks && s.yesClicks.total) || 0;
+                if (s.openedLetter) totalLetters += 1;
+            });
+
+            document.getElementById("stat-sessions").innerText = sessions.length;
+            document.getElementById("stat-no").innerText = totalNo;
+            document.getElementById("stat-yes").innerText = totalYes;
+            document.getElementById("stat-letter").innerText = totalLetters;
+
+            const container = document.getElementById("sessions-list");
+            if (sessions.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 text-sm border border-pink-100">မှတ်တမ်းမရှိသေးပါ။</div>`;
                 return;
             }
 
-            document.getElementById('titleText').innerHTML = "";
-            document.getElementById('headingText').innerHTML = "";
-            document.getElementById('bodyText').innerHTML = "";
-            document.getElementById('subText').innerHTML = "";
-            document.getElementById('footerLeft').innerHTML = "";
-            document.getElementById('footerRight').innerHTML = "";
+            container.innerHTML = sessions.map((s, idx) => {
+                const no = s.noClicks || { step1: 0, step2: 0, step3: 0, total: 0 };
+                const yes = s.yesClicks || { step1: 0, step2: 0, step3: 0, total: 0 };
+                const statusBadge = s.openedLetter
+                    ? `<span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-200">💌 စာဖွင့်ဖတ်ပြီး</span>`
+                    : `<span class="text-xs font-semibold bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full border border-amber-200">⏳ စာမဖွင့်ရသေး</span>`;
 
-            typeWriter('titleText', cardState.title, 60, () => {
-                typeWriter('headingText', cardState.heading, 40, () => {
-                    typeWriter('bodyText', cardState.body, 35, () => {
-                        typeWriter('subText', cardState.sub, 30, () => {
-                            document.getElementById('footerLeft').innerText = cardState.footerLeft;
-                            document.getElementById('footerRight').innerText = cardState.footerRight;
-                        });
-                    });
-                });
-            });
+                const timelineHtml = (s.timeline || []).map(item => `
+                    <div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-100 last:border-0">
+                        <div>
+                            <span class="font-semibold text-pink-600">${item.step}</span>
+                            <span class="text-slate-700 ml-1">${item.action}</span>
+                        </div>
+                        <span class="text-slate-400">${formatTime(item.time)}</span>
+                    </div>
+                `).join("");
+
+                return `
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-pink-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-sm font-bold text-slate-800">Session #${sessions.length - idx}</span>
+                                <span class="text-xs text-slate-400 ml-2">${formatTime(s.startedAt)}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 mb-4 text-center">
+                            <div class="bg-rose-50/70 rounded-xl p-2.5">
+                                <p class="text-[11px] text-slate-500">Step 1 No</p>
+                                <p class="text-lg font-bold text-rose-600">${no.step1} ကြိမ်</p>
+                            </div>
+                            <div class="bg-rose-50/70 rounded-xl p-2.5">
+                                <p class="text-[11px] text-slate-500">Step 2 No (ပြေး)</p>
+                                <p class="text-lg font-bold text-rose-600">${no.step2} ကြိမ်</p>
+                            </div>
+                            <div class="bg-rose-50/70 rounded-xl p-2.5">
+                                <p class="text-[11px] text-slate-500">Step 3 No (သေး)</p>
+                                <p class="text-lg font-bold text-rose-600">${no.step3} ကြိမ်</p>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-slate-600 mb-3">
+                            စုစုပေါင်း <strong>No ${no.total} ကြိမ်</strong> နှိပ်ပြီး <strong>Yes ${yes.total} ကြိမ်</strong> နှိပ်ခဲ့ပါသည်။
+                        </div>
+
+                        <details class="bg-slate-50 rounded-xl p-3">
+                            <summary class="text-xs font-semibold text-slate-600 cursor-pointer">အချိန်အလိုက် နှိပ်ခဲ့သည့် မှတ်တမ်း (${(s.timeline || []).length})</summary>
+                            <div class="mt-2 max-h-48 overflow-y-auto">${timelineHtml}</div>
+                        </details>
+                    </div>
+                `;
+            }).join("");
         }
-
-        function startExperience() {
-            const audio = document.getElementById('bgMusic');
-            if (audio.src && audio.src !== window.location.href) {
-                audio.play().catch(() => {});
-            }
-            const startScreen = document.getElementById('startScreen');
-            const mainContent = document.getElementById('mainContent');
-            startScreen.classList.add('opacity-0');
-            setTimeout(() => {
-                startScreen.style.display = 'none';
-                mainContent.classList.remove('hidden');
-                createSparkles();
-            }, 500);
-        }
-
-        function createSparkles() {
-            const container = document.getElementById('sparkle-container');
-            if (!container || container.children.length > 0) return;
-            for (let i = 0; i < 35; i++) {
-                const sparkle = document.createElement('div');
-                sparkle.classList.add('sparkle');
-                const size = Math.random() * 6 + 3;
-                sparkle.style.width = `${size}px`;
-                sparkle.style.height = `${size}px`;
-                sparkle.style.left = `${Math.random() * 100}%`;
-                sparkle.style.setProperty('--duration', `${Math.random() * 6 + 6}s`);
-                sparkle.style.animationDelay = `${Math.random() * 5}s`;
-                container.appendChild(sparkle);
-            }
-        }
-
-        function openWishCard() {
-            const modal = document.getElementById('wishModal');
-            const modalCard = document.getElementById('modalCard');
-            const mainContent = document.getElementById('mainContent');
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            modal.classList.add('opacity-100', 'pointer-events-auto');
-            modalCard.classList.remove('scale-90');
-            modalCard.classList.add('scale-100');
-            mainContent.classList.add('blurred-content');
-
-            startTypingSequence();
-        }
-
-        function closeWishCard() {
-            const modal = document.getElementById('wishModal');
-            const modalCard = document.getElementById('modalCard');
-            const mainContent = document.getElementById('mainContent');
-            modal.classList.remove('opacity-100', 'pointer-events-auto');
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            modalCard.classList.remove('scale-100');
-            modalCard.classList.add('scale-90');
-            mainContent.classList.remove('blurred-content');
-            closeExportCornerModal();
-            clearAllTyping();
-        }
-
-        function closeWishCardOnBg(e) {
-            if (e.target.id === 'wishModal') closeWishCard();
-        }
-
-        function openCornerFullModal(e) {
-            if (e) e.stopPropagation();
-            document.getElementById('exportCornerModal').classList.remove('hidden');
-        }
-
-        function closeExportCornerModal() {
-            document.getElementById('exportCornerModal').classList.add('hidden');
-        }
-
-        function openResetModal() {
-            document.getElementById('resetModal').classList.remove('hidden');
-        }
-
-        function closeResetModal() {
-            document.getElementById('resetModal').classList.add('hidden');
-        }
-
-        function confirmReset() {
-            localStorage.removeItem(STORAGE_KEY);
-            cardState = getDefaultState();
-            closeResetModal();
-            applyStateToDOM();
-            showStudioToast('Reset to default!');
-        }
-
-        /* ======================================================================
-           HOSTED LINK HTML BUILDER (Clean Standalone Viewer for epost.cards)
-           ====================================================================== */
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function buildHostedCardHTML() {
-            const safeTitle = escapeHtml(cardState.title || 'Happy Anniversary');
-            const safePasscode = JSON.stringify((cardState.passcode && cardState.passcode.length === 4) ? cardState.passcode : "0000");
-            const safeData = JSON.stringify({
-                title: cardState.title,
-                heading: cardState.heading,
-                body: cardState.body,
-                sub: cardState.sub,
-                footerLeft: cardState.footerLeft,
-                footerRight: cardState.footerRight
-            }).replace(/<\/script>/gi, '<\/script>');
-
-            return `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${safeTitle}</title>
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="epost.cards" />
-    <meta property="og:title" content="${safeTitle} ✨" />
-    <meta property="og:description" content="သင့်အတွက် အထူးဖန်တီးထားသော လျှို့ဝှက်စာအိတ်လေးကို ဖွင့်ကြည့်လိုက်ပါ 💜" />
-    <meta property="og:image" content="https://epost.cards/preview.jpg" />
-    <script src="https://cdn.tailwindcss.com"><\/script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        * { font-family: 'Times New Roman', Times, 'Padauk', serif !important; }
-        body {
-            background-color: #f6efff;
-            background-image: 
-                radial-gradient(circle at 0 0, rgba(147, 51, 234, 0.28) 1.5px, transparent 1.5px),
-                linear-gradient(to right, rgba(168, 85, 247, 0.16) 1px, transparent 1px, transparent 6px, rgba(168, 85, 247, 0.08) 6px, rgba(168, 85, 247, 0.08) 7px, transparent 7px),
-                linear-gradient(to bottom, rgba(168, 85, 247, 0.16) 1px, transparent 1px, transparent 6px, rgba(168, 85, 247, 0.08) 6px, rgba(168, 85, 247, 0.08) 7px, transparent 7px),
-                linear-gradient(to right, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
-                radial-gradient(circle at 20% 20%, rgba(233, 213, 255, 0.7) 0%, transparent 50%),
-                linear-gradient(135deg, #fdfbff 0%, #f3e8ff 50%, #ead6ff 100%);
-            background-size: 64px 64px, 64px 64px, 64px 64px, 128px 128px, 128px 128px, 100% 100%, 100% 100%;
-            background-position: center center;
-            overflow: hidden;
-            height: 100vh;
-            touch-action: manipulation;
-        }
-        .bg-ornament-frame { position: fixed; inset: 14px; border: 1.5px dashed rgba(168, 85, 247, 0.32); border-radius: 24px; pointer-events: none; z-index: 1; box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.6); }
-        @keyframes magicEnvelopeBloom { 0% { transform: translate(-50%, 60%) scale(0.05) rotate(-540deg); opacity: 0; filter: blur(12px) brightness(1.6); } 55% { transform: translate(-50%, -46%) scale(1.14) rotate(10deg); opacity: 1; filter: blur(0px) brightness(1.1); } 75% { transform: translate(-50%, -40%) scale(0.95) rotate(-4deg); } 100% { transform: translate(-50%, -42%) scale(1) rotate(0deg); opacity: 1; filter: blur(0px) brightness(1); } }
-        @keyframes magicHoverLevitate { 0%, 100% { transform: translate(-50%, -42%) translateY(0px) rotate(-1.5deg); } 50% { transform: translate(-50%, -42%) translateY(-12px) rotate(2deg); } }
-        @keyframes auraHaloSpin { 0% { transform: translate(-50%, -50%) rotate(0deg) scale(0.95); } 50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.06); } 100% { transform: translate(-50%, -50%) rotate(360deg) scale(0.95); } }
-        @keyframes butterflyGentleSway { 0%, 100% { transform: translateY(0) rotate(-2deg) scale(1); } 50% { transform: translateY(-9px) rotate(2.5deg) scale(1.04); } }
-        .butterfly-idle { animation: butterflyGentleSway 3.2s ease-in-out infinite; transition: transform 0.3s ease; }
-        @keyframes mainButterflyFlyAway { 0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; } 25% { transform: translate(-18px, 10px) scale(1.06) rotate(-10deg); opacity: 1; } 65% { transform: translate(65px, -180px) scale(0.75) rotate(14deg); opacity: 0.85; } 100% { transform: translate(150px, -420px) scale(0.3) rotate(28deg); opacity: 0; } }
-        .butterfly-fly-away { animation: mainButterflyFlyAway 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards !important; pointer-events: none; }
-        .flying-butterfly { position: fixed; pointer-events: none; z-index: 60; animation: miniButterflyScatter var(--fly-dur, 3.2s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards; filter: drop-shadow(0 4px 8px rgba(147, 51, 234, 0.32)); }
-        .flying-butterfly-inner { display: block; animation: wingFlap 0.24s ease-in-out infinite alternate; }
-        @keyframes wingFlap { 0% { transform: scaleX(1) scaleY(1); } 100% { transform: scaleX(0.38) scaleY(1.05); } }
-        @keyframes miniButterflyScatter { 0% { transform: translate(0, 0) scale(0.25) rotate(0deg); opacity: 0; } 18% { opacity: 1; transform: translate(calc(var(--tx) * 0.18), calc(var(--ty) * 0.18)) scale(1) rotate(calc(var(--rot) * 0.5)); } 65% { opacity: 0.95; transform: translate(calc(var(--tx) * 0.68), calc(var(--ty) * 0.68)) scale(0.85) rotate(var(--rot)); } 100% { transform: translate(var(--tx), var(--ty)) scale(0.45) rotate(calc(var(--rot) * 1.3)); opacity: 0; } }
-        .magic-envelope-stage { position: absolute; top: 52%; left: 50%; animation: magicEnvelopeBloom 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards, magicHoverLevitate 3.6s ease-in-out infinite 1.5s; cursor: pointer; user-select: none; }
-        .envelope-halo-ring { position: absolute; top: 44%; left: 50%; width: 215px; height: 215px; border-radius: 50%; border: 1.5px dashed rgba(168, 85, 247, 0.45); background: radial-gradient(circle, rgba(233, 213, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%); animation: auraHaloSpin 14s linear infinite; pointer-events: none; z-index: -1; }
-        .magic-envelope-stage img { width: 165px !important; filter: drop-shadow(0 12px 22px rgba(126, 34, 206, 0.28)); }
-        @keyframes pulseGlow { 0%, 100% { opacity: 0.92; transform: scale(0.97); } 50% { opacity: 1; transform: scale(1.03); } }
-        .click-hint { animation: pulseGlow 1.8s infinite; }
-        @keyframes shakeError { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
-        .shake-box { animation: shakeError 0.4s ease-in-out; }
-        .glass-lock-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(245, 235, 255, 0.78) 100%); backdrop-filter: blur(16px); border: 1.5px solid rgba(216, 180, 254, 0.85); box-shadow: 0 25px 50px -12px rgba(88, 28, 135, 0.25); }
-        .keypad-btn { background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(216, 180, 254, 0.75); transition: all 0.15s ease; }
-        .paper-stationery { background: linear-gradient(165deg, #ffffff 0%, #fcf8ff 50%, #f5edff 100%); color: #3b2854; border: 2px solid #d8b4fe; box-shadow: 0 20px 45px rgba(88, 28, 135, 0.22), inset 0 0 0 6px #ffffff, inset 0 0 0 7.5px #e9d5ff; position: relative; }
-        .ruled-paper-area { background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(192, 132, 252, 0.22) 32px); line-height: 32px; padding-top: 2px; }
-        .paper-stationery .title-text { color: #6b21a8; }
-        .paper-stationery .heading-text { color: #7e22ce; }
-        .sparkle { position: absolute; background: radial-gradient(circle, #c084fc 15%, rgba(216, 180, 254, 0.85) 60%, transparent 100%); border-radius: 50%; pointer-events: none; animation: floatUp var(--duration) linear infinite; }
-        @keyframes floatUp { 0% { transform: translateY(105vh) scale(0) rotate(0deg); opacity: 0; } 20% { opacity: 0.75; } 80% { opacity: 0.75; } 100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; } }
-        .blurred-content { filter: blur(6px); pointer-events: none; transition: filter 0.5s ease; }
-        .typing-cursor::after { content: '|'; animation: blink 0.7s infinite; color: #9333ea; font-weight: bold; margin-left: 2px; }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-    </style>
-</head>
-<body class="relative flex items-center justify-center min-h-screen select-none overflow-hidden">
-    <div class="bg-ornament-frame"></div>
-    <audio id="bgMusic" loop src="${escapeHtml(cardState.musicUrl)}"></audio>
-
-    <div id="startScreen" class="absolute inset-0 z-40 flex flex-col items-center justify-center cursor-pointer transition-opacity duration-700" onclick="triggerButterflyFlight(event)">
-        <div id="butterflyHintBadge" class="px-6 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-purple-200 shadow-sm mb-5 click-hint transition-opacity duration-500">
-            <h1 class="text-purple-900 text-lg md:text-xl font-bold tracking-wide text-center">${escapeHtml(cardState.butterflyHint)}</h1>
-        </div>
-        <img id="mainButterflyImg" src="${escapeHtml(cardState.butterflyImg)}" alt="Butterfly" class="h-auto object-contain butterfly-idle drop-shadow-xl" style="width: 260px; max-width: 72vw;">
-    </div>
-
-    <div id="passwordModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/35 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-700" onclick="if(event.target.id==='passwordModal') closePasswordModal()">
-        <div id="passwordBox" class="glass-lock-card w-full max-w-xs p-6 rounded-3xl text-center relative transform scale-95 transition-transform duration-500" onclick="event.stopPropagation()">
-            <button onclick="closePasswordModal()" class="absolute top-3.5 right-3.5 text-purple-500 hover:text-purple-800 bg-white/80 rounded-full p-1.5 shadow-sm transition">✕</button>
-            <div class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-purple-100 border border-purple-300 flex items-center justify-center shadow-inner"><span class="text-xl">🔐</span></div>
-            <h2 class="text-purple-950 font-bold text-lg tracking-wide">${escapeHtml(cardState.passTitle)}</h2>
-            <p class="text-xs text-purple-600 mt-0.5 italic">${escapeHtml(cardState.passHint)}</p>
-            <div class="flex items-center justify-center gap-3.5 my-4">
-                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
-                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
-                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
-                <span class="pin-dot w-4 h-4 rounded-full border-2 border-purple-400 bg-white transition-all duration-200"></span>
-            </div>
-            <p id="passErrorMsg" class="text-xs font-bold text-rose-500 h-4 mb-2 opacity-0 transition-opacity">Passcode မှားနေပါတယ် ပြန်စမ်းကြည့်ပါ 🥺</p>
-            <div class="grid grid-cols-3 gap-2.5 max-w-[220px] mx-auto">
-                <button type="button" onclick="enterDigit('1')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">1</button>
-                <button type="button" onclick="enterDigit('2')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">2</button>
-                <button type="button" onclick="enterDigit('3')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">3</button>
-                <button type="button" onclick="enterDigit('4')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">4</button>
-                <button type="button" onclick="enterDigit('5')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">5</button>
-                <button type="button" onclick="enterDigit('6')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">6</button>
-                <button type="button" onclick="enterDigit('7')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">7</button>
-                <button type="button" onclick="enterDigit('8')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">8</button>
-                <button type="button" onclick="enterDigit('9')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">9</button>
-                <button type="button" onclick="clearDigits()" class="keypad-btn py-2.5 rounded-xl text-purple-600 font-bold text-xs shadow-sm">Clear</button>
-                <button type="button" onclick="enterDigit('0')" class="keypad-btn py-2.5 rounded-xl text-purple-900 font-bold text-lg shadow-sm">0</button>
-                <button type="button" onclick="deleteDigit()" class="keypad-btn py-2.5 rounded-xl text-purple-700 font-bold text-sm shadow-sm">⌫</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="mainContent" class="hidden w-full h-full transition-all duration-500 relative z-10">
-        <div id="sparkle-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-        <div class="absolute top-8 text-center z-10 px-4 w-full flex flex-col items-center">
-            <div class="px-6 py-2 rounded-2xl bg-white/90 backdrop-blur-sm border border-purple-200/80 shadow-sm">
-                <h1 class="text-purple-900 text-lg md:text-xl font-bold tracking-wide">${escapeHtml(cardState.envTitle)}</h1>
-                <p class="text-xs text-purple-600 mt-0.5 italic">${escapeHtml(cardState.envSub)}</p>
-            </div>
-        </div>
-        <div id="fallingCard" class="magic-envelope-stage z-20 flex flex-col items-center justify-center" onclick="openWishCard()">
-            <div class="envelope-halo-ring"></div>
-            <img src="${escapeHtml(cardState.envelopeImg)}" alt="Special Envelope" class="h-auto object-contain">
-            <span class="click-hint mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white font-bold text-xs tracking-wider shadow-lg border border-purple-200">
-                ${escapeHtml(cardState.envBtnText)}
-            </span>
-        </div>
-    </div>
-
-    <div id="wishModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-purple-950/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-500 overflow-y-auto" onclick="if(event.target.id==='wishModal') closeWishCard()">
-        <div class="paper-stationery w-full max-w-md p-6 sm:p-8 rounded-2xl z-10 transform scale-90 transition-transform duration-500 my-auto" id="modalCard">
-            <div class="text-center mt-2 mb-3">
-                <span class="inline-block px-3 py-0.5 rounded-full bg-purple-100/80 border border-purple-200 text-[10px] font-bold tracking-[0.2em] text-purple-600 uppercase">${escapeHtml(cardState.badge)}</span>
-            </div>
-            <div class="text-center mb-4">
-                <span id="titleText" class="text-3xl sm:text-4xl title-text block font-bold italic min-h-[46px]"></span>
-            </div>
-            <div class="space-y-3 text-center my-4">
-                <p id="headingText" class="text-lg sm:text-xl font-bold heading-text min-h-[28px]"></p>
-                <div class="ruled-paper-area px-3 py-1 rounded-lg">
-                    <p id="bodyText" class="text-sm sm:text-base font-normal text-purple-950/90 min-h-[96px]"></p>
-                </div>
-                <p id="subText" class="text-xs sm:text-sm italic pt-1 text-purple-700/85 min-h-[24px]"></p>
-            </div>
-            <div class="mt-6 pt-3 border-t border-dashed border-purple-300 flex items-center justify-between text-xs pr-14">
-                <span id="footerLeft" class="italic font-bold text-base text-purple-800"></span>
-                <span id="footerRight" class="text-purple-600 font-semibold"></span>
-            </div>
-            <div onclick="event.stopPropagation(); document.getElementById('exportCornerModal').classList.remove('hidden')" class="absolute bottom-3.5 right-4 cursor-pointer group z-30">
-                <div class="relative w-12 h-14 p-1 pb-2.5 bg-white shadow-md rounded-sm border border-purple-200 transform rotate-6">
-                    <img src="${escapeHtml(cardState.cornerPhoto)}" class="w-full h-full object-cover rounded-[1px]">
-                </div>
-            </div>
-            <button onclick="closeWishCard()" class="absolute top-3.5 right-3.5 z-30 bg-purple-600 text-white rounded-full p-1.5 shadow-md">✕</button>
-        </div>
-    </div>
-
-    <div id="exportCornerModal" class="hidden fixed inset-0 z-[100] bg-purple-950/80 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer" onclick="this.classList.add('hidden')">
-        <div class="bg-white p-3.5 rounded-2xl shadow-2xl max-w-xs w-full text-center relative border-2 border-purple-200" onclick="event.stopPropagation()">
-            <img src="${escapeHtml(cardState.cornerPhoto)}" class="w-full h-auto max-h-80 object-contain rounded-xl">
-            <p class="text-xs text-purple-800 font-bold mt-2.5">💜 Corner Memory Stamp 💜</p>
-        </div>
-    </div>
-
-    <script>
-        const SECRET_PASSCODE = ${safePasscode};
-        const textData = ${safeData};
-        let currentInput = "", isButterflyFlying = false, typingTimeouts = [];
-
-        function triggerButterflyFlight() {
-            if (isButterflyFlying) return;
-            isButterflyFlying = true;
-            const mainB = document.getElementById('mainButterflyImg');
-            const rect = mainB.getBoundingClientRect();
-            mainB.classList.remove('butterfly-idle');
-            mainB.classList.add('butterfly-fly-away');
-            document.getElementById('butterflyHintBadge').classList.add('opacity-0');
-            for (let i = 0; i < 18; i++) {
-                const w = document.createElement('div');
-                w.className = 'flying-butterfly';
-                w.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*90) + 'px';
-                w.style.top = (rect.top + rect.height/2 + (Math.random()-0.5)*70) + 'px';
-                const angle = (-Math.PI/2) + (Math.random()-0.5)*2.4;
-                const dist = 220 + Math.random()*260;
-                const dur = 2.6 + Math.random()*1.4;
-                w.style.setProperty('--tx', Math.cos(angle)*dist + 'px');
-                w.style.setProperty('--ty', (Math.sin(angle)*dist - 70) + 'px');
-                w.style.setProperty('--rot', ((Math.random()-0.5)*65) + 'deg');
-                w.style.setProperty('--fly-dur', dur + 's');
-                const img = document.createElement('img');
-                img.src = mainB.src;
-                img.className = 'flying-butterfly-inner';
-                img.style.width = (24 + Math.random()*22) + 'px';
-                w.appendChild(img);
-                document.body.appendChild(w);
-                setTimeout(() => w.remove(), (dur+0.5)*1000);
-            }
-            setTimeout(openPasswordModal, 1500);
-        }
-
-        function openPasswordModal() {
-            const m = document.getElementById('passwordModal');
-            m.classList.remove('opacity-0', 'pointer-events-none');
-            m.classList.add('opacity-100', 'pointer-events-auto');
-            clearDigits();
-        }
-        function closePasswordModal() {
-            const m = document.getElementById('passwordModal');
-            m.classList.remove('opacity-100', 'pointer-events-auto');
-            m.classList.add('opacity-0', 'pointer-events-none');
-            isButterflyFlying = false;
-            const mainB = document.getElementById('mainButterflyImg');
-            mainB.classList.remove('butterfly-fly-away');
-            mainB.classList.add('butterfly-idle');
-            document.getElementById('butterflyHintBadge').classList.remove('opacity-0');
-        }
-        function updatePinDots() {
-            document.querySelectorAll('.pin-dot').forEach((d, i) => {
-                d.classList.toggle('bg-purple-600', i < currentInput.length);
-                d.classList.toggle('bg-white', i >= currentInput.length);
-            });
-        }
-        function enterDigit(d) {
-            if (currentInput.length >= 4) return;
-            document.getElementById('passErrorMsg').classList.add('opacity-0');
-            currentInput += d; updatePinDots();
-            if (currentInput.length === 4) setTimeout(verifyPasscode, 180);
-        }
-        function deleteDigit() { currentInput = currentInput.slice(0, -1); updatePinDots(); }
-        function clearDigits() { currentInput = ""; updatePinDots(); }
-        function verifyPasscode() {
-            if (currentInput === SECRET_PASSCODE) {
-                closePasswordModal();
-                const a = document.getElementById('bgMusic');
-                if (a.src) a.play().catch(()=>{});
-                const s = document.getElementById('startScreen');
-                s.classList.add('opacity-0');
-                setTimeout(() => { s.style.display = 'none'; document.getElementById('mainContent').classList.remove('hidden'); }, 500);
-            } else {
-                document.getElementById('passErrorMsg').classList.remove('opacity-0');
-                setTimeout(() => { currentInput = ""; updatePinDots(); }, 450);
-            }
-        }
-        function typeWriter(id, txt, spd, cb) {
-            const el = document.getElementById(id); el.innerHTML = ""; el.classList.add('typing-cursor'); let i = 0;
-            function next() {
-                if (i < txt.length) {
-                    el.innerHTML += txt.charAt(i) === '\n' ? '<br>' : txt.charAt(i);
-                    i++; typingTimeouts.push(setTimeout(next, spd));
-                } else { el.classList.remove('typing-cursor'); if (cb) cb(); }
-            }
-            next();
-        }
-        function openWishCard() {
-            const m = document.getElementById('wishModal');
-            m.classList.remove('opacity-0', 'pointer-events-none'); m.classList.add('opacity-100', 'pointer-events-auto');
-            document.getElementById('modalCard').classList.remove('scale-90');
-            typingTimeouts.forEach(clearTimeout); typingTimeouts = [];
-            typeWriter('titleText', textData.title, 60, () => {
-                typeWriter('headingText', textData.heading, 40, () => {
-                    typeWriter('bodyText', textData.body, 35, () => {
-                        typeWriter('subText', textData.sub, 30, () => {
-                            document.getElementById('footerLeft').innerText = textData.footerLeft;
-                            document.getElementById('footerRight').innerText = textData.footerRight;
-                        });
-                    });
-                });
-            });
-        }
-        function closeWishCard() {
-            const m = document.getElementById('wishModal');
-            m.classList.remove('opacity-100', 'pointer-events-auto'); m.classList.add('opacity-0', 'pointer-events-none');
-            typingTimeouts.forEach(clearTimeout);
-        }
-    <\/script>
-</body>
-</html>`;
-        }
-
-        window.getSelfEditedHTML = buildHostedCardHTML;
-
-        window.addEventListener('DOMContentLoaded', () => {
-            applyStateToDOM();
-            setStudioMode('edit');
-        });
     </script>
 </body>
 </html>
