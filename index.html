@@ -1,355 +1,1438 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="my" data-self-editable="true">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crush Tracker Dashboard</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Love Surprise Studio</title>
+
+    <!-- Open Graph / Telegram Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="epost.cards" />
+    <meta property="og:title" content="Interactive Love Surprise 💌" />
+    <meta property="og:description" content="သင့်အတွက် အထူးဖန်တီးထားသော Interactive Surprise Card လေးကို ဖွင့်ကြည့်လိုက်ပါ ✨" />
+    <meta property="og:image" content="https://epost.cards/preview.jpg" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Firebase SDK (Compat) for Google Sign-In & Firestore -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
     <style>
-        body {
-            font-family: 'Inter', 'Pyidaungsu', sans-serif;
-            background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
-            min-height: 100vh;
+        :root {
+            --font-sans: 'Plus Jakarta Sans', 'Pyidaungsu', 'Noto Sans Myanmar', sans-serif;
+            --accent: #f43f5e;
+            --accent-soft: rgba(244, 63, 94, 0.14);
+            --accent-border: rgba(244, 63, 94, 0.38);
+            --accent-glow: rgba(244, 63, 94, 0.28);
         }
-        .hidden { display: none !important; }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.35s ease, color 0.3s ease;
+            color: #18181b;
+        }
+
+        /* 5 Grid Background Color Themes */
+        body[data-theme="orange-grid"] {
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(#ffa500 1.2px, transparent 1.2px),
+                linear-gradient(90deg, #ffa500 1.2px, transparent 1.2px);
+            background-size: 32px 32px;
+        }
+
+        body[data-theme="pink-grid"] {
+            background-color: #fffbfc;
+            background-image:
+                linear-gradient(#fb7185 1.2px, transparent 1.2px),
+                linear-gradient(90deg, #fb7185 1.2px, transparent 1.2px);
+            background-size: 32px 32px;
+        }
+
+        body[data-theme="blue-grid"] {
+            background-color: #f8fcff;
+            background-image:
+                linear-gradient(#38bdf8 1.2px, transparent 1.2px),
+                linear-gradient(90deg, #38bdf8 1.2px, transparent 1.2px);
+            background-size: 32px 32px;
+        }
+
+        body[data-theme="green-grid"] {
+            background-color: #f8fdf9;
+            background-image:
+                linear-gradient(#34d399 1.2px, transparent 1.2px),
+                linear-gradient(90deg, #34d399 1.2px, transparent 1.2px);
+            background-size: 32px 32px;
+        }
+
+        body[data-theme="purple-grid"] {
+            background-color: #fbf9ff;
+            background-image:
+                linear-gradient(#a78bfa 1.2px, transparent 1.2px),
+                linear-gradient(90deg, #a78bfa 1.2px, transparent 1.2px);
+            background-size: 32px 32px;
+        }
+
+        .glass-toolbar {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 18px 45px -12px rgba(30, 27, 75, 0.14);
+            color: #18181b;
+        }
+
+        .subtle-badge {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(24, 24, 27, 0.1);
+            color: inherit;
+        }
+
+        /* Card & Crush Interactive Styling */
+        .card-container {
+            width: 100%;
+            max-width: 440px;
+            min-height: 490px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .interactive-card {
+            background: rgba(255, 245, 247, 0.92);
+            padding: 34px 22px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(244, 63, 94, 0.16);
+            text-align: center;
+            width: 100%;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            transition: all 0.4s ease;
+        }
+
+        .step {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+
+        .step.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        img.gif-box {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(244, 114, 182, 0.28);
+        }
+
+        .interactive-card h2 {
+            color: #db2777;
+            font-size: 1.45rem;
+            line-height: 1.5;
+            font-weight: 700;
+            margin: 0;
+            padding: 4px 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            min-height: 100px;
+            position: relative;
+            padding: 10px;
+        }
+
+        .action-btn {
+            padding: 16px 38px;
+            min-height: 58px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+            letter-spacing: 0.5px;
+            user-select: none;
+            touch-action: manipulation;
+            min-width: 126px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 117, 140, 0.45);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #f472b6, #fb7185);
+            color: white;
+            box-shadow: 0 8px 25px rgba(244, 114, 182, 0.4);
+        }
+
+        .btn-no-wrapper {
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-warning {
+            position: absolute;
+            bottom: 112%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 241, 242, 0.96);
+            color: #e11d48;
+            border: 2px solid #fda4af;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(225, 29, 72, 0.2);
+            z-index: 10000;
+            pointer-events: none;
+            animation: popupBounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .popup-warning::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: #fda4af transparent transparent transparent;
+        }
+
+        @keyframes popupBounce {
+            0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+
+        #btn-no-2-wrapper {
+            position: relative;
+            transition: top 0.2s ease-out, left 0.2s ease-out;
+            z-index: 9999;
+        }
+
+        #btn-no-2-wrapper.escaped {
+            position: fixed !important;
+            margin: 0 !important;
+        }
+
+        /* Falling Envelope Step */
+        .falling-envelope-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            animation: fallAndSway 2.8s cubic-bezier(0.25, 1, 0.5, 1) forwards, floatGentle 2.6s ease-in-out infinite 2.8s;
+        }
+
+        @keyframes fallAndSway {
+            0% { transform: translateY(-180px) rotate(-14deg); opacity: 0; }
+            40% { transform: translateY(12px) rotate(10deg); opacity: 1; }
+            75% { transform: translateY(-6px) rotate(-5deg); }
+            100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        .no-frame-gif {
+            width: 205px;
+            height: auto;
+            background: transparent !important;
+            filter: drop-shadow(0 12px 20px rgba(244, 114, 182, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .tap-hint-badge {
+            margin-top: 16px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #db2777;
+            font-weight: 700;
+            font-size: 1.02rem;
+            padding: 8px 20px;
+            border-radius: 30px;
+            box-shadow: 0 8px 20px rgba(244, 114, 182, 0.22);
+        }
+
+        /* Step 4 Paper Letter */
+        .paper-letter-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            margin: 0 auto;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .paper-letter-pop {
+            animation: popInLetter 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popInLetter {
+            0% { opacity: 0; transform: scale(0.4) rotate(-10deg); }
+            70% { transform: scale(1.03) rotate(-1.5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(-1.5deg); }
+        }
+
+        .paper-sheet {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 240, 243, 0.98), rgba(255, 250, 251, 0.98));
+            background-image:
+                radial-gradient(rgba(244, 114, 182, 0.12) 1.5px, transparent 0),
+                linear-gradient(to right, rgba(244, 114, 182, 0.03) 1px, transparent 1px);
+            background-size: 14px 14px, 100% 100%;
+            width: 100%;
+            padding: 36px 24px 28px 24px;
+            border-radius: 20px;
+            box-shadow: -10px 20px 40px rgba(244, 114, 182, 0.25), 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .paperclip {
+            position: absolute;
+            top: 14px;
+            right: 28px;
+            width: 18px;
+            height: 44px;
+            border: 3px solid #f472b6;
+            border-radius: 12px;
+            z-index: 6;
+            transform: rotate(8deg);
+        }
+
+        .paperclip::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 2px;
+            width: 8px;
+            height: 26px;
+            border: 2px solid #fb7185;
+            border-radius: 8px;
+        }
+
+        .letter-content {
+            font-family: 'Pyidaungsu', sans-serif;
+            color: #4b5563;
+            line-height: 1.85;
+            font-size: 0.98rem;
+            text-align: left;
+        }
+
+        .letter-title {
+            text-align: center;
+            font-size: 1.35rem;
+            color: #e11d48;
+            font-weight: 700;
+            margin-bottom: 16px;
+            border-bottom: 2px dashed #f472b6;
+            padding-bottom: 10px;
+        }
+
+        .letter-body {
+            white-space: pre-wrap;
+            padding: 4px 6px;
+        }
+
+        .letter-signature {
+            text-align: right;
+            margin-top: 20px;
+            font-weight: 700;
+            color: #be123c;
+            font-size: 1.05rem;
+            padding: 4px 6px;
+        }
+
+        /* Editable Outlines & Mode Visibility */
+        body.mode-edit [contenteditable="true"] {
+            outline: 1.5px dashed rgba(244, 63, 94, 0.45);
+            border-radius: 10px;
+            cursor: text;
+            transition: outline-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        body.mode-edit [contenteditable="true"]:hover,
+        body.mode-edit [contenteditable="true"]:focus {
+            outline: 1.5px solid var(--accent);
+            background-color: rgba(244, 63, 94, 0.08);
+        }
+
+        body.mode-preview .edit-only {
+            display: none !important;
+        }
+
+        body.mode-edit .preview-only {
+            display: none !important;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="text-slate-800 p-4 md:p-8">
+<body data-theme="orange-grid" class="mode-edit flex flex-col items-center justify-start py-4 sm:py-6 px-3">
 
-    <div class="max-w-4xl mx-auto">
-        <!-- Header -->
-        <header class="flex flex-wrap items-center justify-between gap-4 bg-white/90 backdrop-blur rounded-2xl p-5 shadow-sm border border-pink-100 mb-6">
-            <div>
-                <h1 class="text-xl md:text-2xl font-bold text-pink-600">💌 Crush Activity Dashboard</h1>
-                <p class="text-sm text-slate-500 mt-1">Crush File ထဲမှာ ဘယ်နှကြိမ်နှိပ်ပြီး Yes နှိပ်သွားလဲ စစ်ကြည့်ရန်</p>
-            </div>
-            <div id="auth-controls" class="flex items-center gap-3">
-                <span id="user-badge" class="hidden text-xs font-medium bg-pink-50 text-pink-700 px-3 py-1.5 rounded-full border border-pink-200"></span>
-                <button id="btn-login" onclick="signInWithGoogle()" class="bg-pink-600 hover:bg-pink-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
-                    Gmail ဖြင့် Login ဝင်မည်
-                </button>
-                <button id="btn-logout" onclick="signOutUser()" class="hidden bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">
-                    Logout
-                </button>
-            </div>
-        </header>
+    <!-- Hidden File Input for Custom Image/GIF Upload -->
+    <input id="image-upload-input" type="file" accept="image/*" class="hidden" onchange="handleImageFileSelected(event)" />
 
-        <!-- Config / Demo Notice -->
-        <div id="setup-notice" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-4 mb-6 text-sm">
-            <p class="font-semibold">⚙️ Demo Mode (Local Preview)</p>
-            <p class="mt-1">Firebase Config မထည့်ရသေးတဲ့အတွက် လက်ရှိ Browser ထဲက စမ်းသပ်ထားတဲ့ Local Data (သို့မဟုတ် Sample Data) ကို ပြပေးနေပါတယ်။ တကယ့် Link မှာ သုံးဖို့ <code>FIREBASE_CONFIG</code> နဲ့ <code>OWNER_GMAIL</code> ကို ထည့်ပေးပါ။</p>
-            <div class="mt-3 flex flex-wrap gap-2">
-                <button onclick="loadLocalOrSample(true)" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
-                    Sample Data ဖြင့် စမ်းကြည့်မည်
-                </button>
-                <button onclick="loadLocalOrSample(false)" class="bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
-                    Local Storage Data ပြန်စစ်မည်
-                </button>
+    <!-- ========================================================================
+         TOP FLOATING GLASS STUDIO TOOLBAR
+         ======================================================================== -->
+    <header class="w-full max-w-[460px] mb-4 z-30">
+        <div class="glass-toolbar rounded-2xl p-2.5 sm:p-3 flex flex-col gap-2.5">
+
+            <!-- Row 1: Edit / Preview Mode + Settings & Reset -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="inline-flex items-center p-1 rounded-xl bg-black/5">
+                    <button
+                        id="btn-mode-edit"
+                        type="button"
+                        onclick="setMode('edit')"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
+                    >
+                        <span>✎ Edit</span>
+                    </button>
+                    <button
+                        id="btn-mode-preview"
+                        type="button"
+                        onclick="setMode('preview')"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
+                    >
+                        <span>👁 Preview</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button
+                        type="button"
+                        onclick="toggleSettingsDrawer()"
+                        class="edit-only subtle-badge px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 hover:opacity-85 transition cursor-pointer"
+                        title="Edit Warnings"
+                    >
+                        <span>⚙ Warnings</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="restartPreviewFlow()"
+                        class="preview-only subtle-badge px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 hover:opacity-85 transition cursor-pointer"
+                        title="Restart from Step 1"
+                    >
+                        <span>↻ Replay</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openResetModal()"
+                        title="Reset to Default"
+                        class="subtle-badge hover:text-rose-500 p-1.5 rounded-xl transition cursor-pointer text-xs font-bold"
+                    >
+                        ↺
+                    </button>
+                </div>
+            </div>
+
+            <!-- Row 2: Step Switcher (Edit Mode) & 5 Grid Color Themes -->
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-black/10 overflow-x-auto no-scrollbar">
+                <!-- Quick Step Navigator in Edit Mode -->
+                <div class="edit-only flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="goToStep('1')" data-step-nav="1" class="step-nav-btn px-2 py-1 rounded-lg text-[11px] font-bold border border-transparent cursor-pointer">Step 1</button>
+                    <button type="button" onclick="goToStep('2')" data-step-nav="2" class="step-nav-btn px-2 py-1 rounded-lg text-[11px] font-bold border border-transparent cursor-pointer">Step 2</button>
+                    <button type="button" onclick="goToStep('3')" data-step-nav="3" class="step-nav-btn px-2 py-1 rounded-lg text-[11px] font-bold border border-transparent cursor-pointer">Step 3</button>
+                    <button type="button" onclick="goToStep('falling')" data-step-nav="falling" class="step-nav-btn px-2 py-1 rounded-lg text-[11px] font-bold border border-transparent cursor-pointer">Envelope</button>
+                    <button type="button" onclick="goToStep('4')" data-step-nav="4" class="step-nav-btn px-2 py-1 rounded-lg text-[11px] font-bold border border-transparent cursor-pointer">Letter</button>
+                </div>
+
+                <!-- 5 Grid Color Swatches -->
+                <div class="flex items-center gap-1.5 shrink-0 ml-auto" title="Grid Color">
+                    <span class="text-[10px] font-bold opacity-60 mr-0.5">Grid:</span>
+                    <button type="button" onclick="setTheme('orange-grid')" data-theme-btn="orange-grid" title="Orange Grid" class="theme-swatch w-5 h-5 rounded-full border-2 border-transparent flex items-center justify-center cursor-pointer transition-transform hover:scale-110">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#ffa500] block shadow-sm"></span>
+                    </button>
+                    <button type="button" onclick="setTheme('pink-grid')" data-theme-btn="pink-grid" title="Pink Grid" class="theme-swatch w-5 h-5 rounded-full border-2 border-transparent flex items-center justify-center cursor-pointer transition-transform hover:scale-110">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#fb7185] block shadow-sm"></span>
+                    </button>
+                    <button type="button" onclick="setTheme('blue-grid')" data-theme-btn="blue-grid" title="Sky Blue Grid" class="theme-swatch w-5 h-5 rounded-full border-2 border-transparent flex items-center justify-center cursor-pointer transition-transform hover:scale-110">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#38bdf8] block shadow-sm"></span>
+                    </button>
+                    <button type="button" onclick="setTheme('green-grid')" data-theme-btn="green-grid" title="Mint Green Grid" class="theme-swatch w-5 h-5 rounded-full border-2 border-transparent flex items-center justify-center cursor-pointer transition-transform hover:scale-110">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#34d399] block shadow-sm"></span>
+                    </button>
+                    <button type="button" onclick="setTheme('purple-grid')" data-theme-btn="purple-grid" title="Lavender Grid" class="theme-swatch w-5 h-5 rounded-full border-2 border-transparent flex items-center justify-center cursor-pointer transition-transform hover:scale-110">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#a78bfa] block shadow-sm"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collapsible Settings Drawer (Warnings) -->
+            <div id="settings-drawer" class="edit-only hidden pt-2.5 border-t border-black/10 flex flex-col gap-2 text-xs">
+                <div class="font-bold text-rose-500">No ခလုတ်နှိပ်လျှင် ပေါ်မည့် Popup စာသားများ:</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <input type="text" id="warn-input-0" oninput="updateWarning(0, this.value)" class="subtle-badge px-2.5 py-1.5 rounded-lg text-xs focus:outline-none" />
+                    <input type="text" id="warn-input-1" oninput="updateWarning(1, this.value)" class="subtle-badge px-2.5 py-1.5 rounded-lg text-xs focus:outline-none" />
+                    <input type="text" id="warn-input-2" oninput="updateWarning(2, this.value)" class="subtle-badge px-2.5 py-1.5 rounded-lg text-xs focus:outline-none" />
+                    <input type="text" id="warn-input-3" oninput="updateWarning(3, this.value)" class="subtle-badge px-2.5 py-1.5 rounded-lg text-xs focus:outline-none" />
+                </div>
             </div>
         </div>
 
-        <!-- Login Gate -->
-        <div id="login-gate" class="bg-white/90 rounded-3xl p-8 md:p-12 text-center shadow-sm border border-pink-100">
-            <div class="text-4xl mb-3">🔐</div>
-            <h2 class="text-lg font-bold text-slate-800">Gmail ဖြင့် Login ဝင်ရောက်ပါ</h2>
-            <p class="text-sm text-slate-500 mt-2 max-w-md mx-auto">
-                Crush File ထဲမှာ ထည့်ထားတဲ့ <span id="expected-gmail-label" class="font-semibold text-pink-600"></span> ဖြင့် Login ဝင်မှသာ နှိပ်ထားတဲ့ မှတ်တမ်းများကို မြင်ရပါမည်။
+        <!-- Helper Bar -->
+        <div class="edit-only flex items-center justify-between px-2 pt-1.5 text-[11px] font-medium opacity-80">
+            <span>✎ စာသားများကို တိုက်ရိုက်နှိပ်ပြီး ပြင်ဆင်နိုင်ပါသည်</span>
+            <span id="autosave-indicator">Saved ✓</span>
+        </div>
+    </header>
+
+    <!-- ========================================================================
+         MAIN INTERACTIVE CRUSH CARD STAGE
+         ======================================================================== -->
+    <div class="card-container">
+
+        <!-- STEP 1 -->
+        <div class="interactive-card step active" id="step-1">
+            <div class="flex flex-col items-center gap-2">
+                <img id="img-step1" class="gif-box" src="" alt="Cute Gif 1" />
+                <div class="edit-only flex items-center gap-1.5">
+                    <button type="button" onclick="triggerImageUpload('gif1')" class="subtle-badge px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">📁 ပုံရွေးမည်</button>
+                    <button type="button" onclick="promptImageUrl('gif1')" class="subtle-badge px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">🔗 GIF Link</button>
+                </div>
+            </div>
+
+            <h2 id="field-q1" contenteditable="true" spellcheck="false" data-field="q1"></h2>
+
+            <div class="btn-group">
+                <button class="action-btn btn-yes" id="btn-yes-1" onclick="handleYes1()">Yes</button>
+                <div class="btn-no-wrapper" id="btn-no-1-wrapper">
+                    <button class="action-btn btn-no" id="btn-no-1" onclick="handleNo1()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="interactive-card step" id="step-2">
+            <div class="flex flex-col items-center gap-2">
+                <img id="img-step2" class="gif-box" src="" alt="Cute Gif 2" />
+                <div class="edit-only flex items-center gap-1.5">
+                    <button type="button" onclick="triggerImageUpload('gif2')" class="subtle-badge px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">📁 ပုံရွေးမည်</button>
+                    <button type="button" onclick="promptImageUrl('gif2')" class="subtle-badge px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">🔗 GIF Link</button>
+                </div>
+            </div>
+
+            <h2 id="field-q2" contenteditable="true" spellcheck="false" data-field="q2"></h2>
+
+            <div class="btn-group" id="btn-container-2">
+                <button class="action-btn btn-yes" onclick="handleYes2()">Yes</button>
+                <div class="btn-no-wrapper" id="btn-no-2-wrapper" onmouseover="moveNoButton(event)" onclick="moveNoButton(event)" ontouchstart="moveNoButton(event)">
+                    <button class="action-btn btn-no" id="btn-no-2">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="interactive-card step" id="step-3">
+            <div class="flex flex-col items-center gap-2">
+                <img id="img-step3" class="gif-box" src="" alt="Cute Gif 3" />
+                <div class="edit-only flex items-center gap-1.5">
+                    <button type="button" onclick="triggerImageUpload('gif3')" class="subtle-badge px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">📁 ပုံရွေးမည်</button>
+                    <button type="button" onclick="promptImageUrl('gif3')" class="subtle-badge px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">🔗 GIF Link</button>
+                </div>
+            </div>
+
+            <h2 id="field-q3" contenteditable="true" spellcheck="false" data-field="q3"></h2>
+
+            <div class="btn-group">
+                <button class="action-btn btn-yes" id="btn-yes-3" onclick="handleYes3()">Yes</button>
+                <div class="btn-no-wrapper" id="btn-no-3-wrapper">
+                    <button class="action-btn btn-no" id="btn-no-3" onclick="handleNo3()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3.5: FALLING ENVELOPE -->
+        <div class="step" id="step-falling" style="width: 100%;">
+            <div class="edit-only flex items-center gap-1.5 mb-2">
+                <button type="button" onclick="triggerImageUpload('envelopeGif')" class="subtle-badge px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">📁 စာအိတ်ပုံရွေးမည်</button>
+                <button type="button" onclick="promptImageUrl('envelopeGif')" class="subtle-badge px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">🔗 Envelope Link</button>
+            </div>
+            <div class="falling-envelope-container" onclick="handleEnvelopeClick()">
+                <img id="img-envelope" class="no-frame-gif" src="" alt="Falling Envelope" />
+                <div id="field-envelopeHint" contenteditable="true" spellcheck="false" data-field="envelopeHint" class="tap-hint-badge"></div>
+            </div>
+        </div>
+
+        <!-- STEP 4: LOVE LETTER PAPER CARD -->
+        <div class="step" id="step-4" style="width: 100%;">
+            <div class="paper-letter-wrapper paper-letter-pop">
+                <div class="paper-sheet">
+                    <div class="paperclip"></div>
+                    <div class="letter-content">
+                        <div id="field-letterTitle" contenteditable="true" spellcheck="false" data-field="letterTitle" class="letter-title"></div>
+                        <div id="field-letterBody" contenteditable="true" spellcheck="false" data-field="letterBody" class="letter-body"></div>
+                        <div id="field-letterSignature" contenteditable="true" spellcheck="false" data-field="letterSignature" class="letter-signature"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-toolbar rounded-3xl p-5 max-w-xs w-full text-center">
+            <h3 class="text-base font-bold">Reset Love Card?</h3>
+            <p class="text-xs opacity-75 mt-1.5 leading-relaxed">
+                ပြင်ဆင်ထားသမျှ စာသားနှင့် ပုံများအားလုံး မူလအတိုင်း ပြန်ဖြစ်သွားပါမည်။
             </p>
-            <button onclick="signInWithGoogle()" class="mt-6 bg-pink-600 hover:bg-pink-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md transition cursor-pointer">
-                Sign in with Google (Gmail)
-            </button>
-            <p id="auth-error" class="hidden mt-4 text-sm text-red-600 font-medium"></p>
+            <div class="grid grid-cols-2 gap-2 mt-4">
+                <button type="button" onclick="closeResetModal()" class="subtle-badge py-2 px-3 rounded-xl text-xs font-semibold cursor-pointer">Cancel</button>
+                <button type="button" onclick="confirmReset()" class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-500 text-white cursor-pointer">Reset</button>
+            </div>
         </div>
+    </div>
 
-        <!-- Dashboard Content -->
-        <div id="dashboard-content" class="hidden space-y-6">
-            <!-- Summary Cards -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
-                    <p class="text-xs text-slate-500 font-medium">စုစုပေါင်း ဝင်ကြည့်မှု</p>
-                    <p id="stat-sessions" class="text-2xl font-bold text-slate-800 mt-1">0</p>
-                </div>
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
-                    <p class="text-xs text-slate-500 font-medium">No နှိပ်/ရှောင်ခဲ့သည့်အကြိမ်</p>
-                    <p id="stat-no" class="text-2xl font-bold text-rose-500 mt-1">0</p>
-                </div>
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
-                    <p class="text-xs text-slate-500 font-medium">Yes နှိပ်ခဲ့သည့်အကြိမ်</p>
-                    <p id="stat-yes" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
-                </div>
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
-                    <p class="text-xs text-slate-500 font-medium">စာဖွင့်ဖတ်ပြီးသူ</p>
-                    <p id="stat-letter" class="text-2xl font-bold text-pink-600 mt-1">0</p>
-                </div>
-            </div>
-
-            <!-- Sessions List -->
-            <div class="flex items-center justify-between">
-                <h2 class="text-lg font-bold text-slate-800">📋 နှိပ်ခဲ့သည့် မှတ်တမ်းအသေးစိတ်</h2>
-                <button onclick="refreshLogs()" class="text-xs font-semibold bg-white hover:bg-pink-50 text-pink-600 border border-pink-200 px-3 py-1.5 rounded-lg cursor-pointer">
-                    🔄 Refresh
-                </button>
-            </div>
-
-            <div id="sessions-list" class="space-y-4"></div>
+    <!-- Toast -->
+    <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300">
+        <div class="px-4 py-2 rounded-full bg-zinc-900/90 text-white text-xs font-semibold shadow-xl">
+            <span id="toast-message">Updated!</span>
         </div>
     </div>
 
     <script>
-        // =========================================================================
-        // ၁။ Crush1.2.html ထဲကအတိုင်း Gmail နဲ့ Firebase Config ကို တူအောင်ထည့်ပါ
-        // =========================================================================
-        const OWNER_GMAIL = "yourname@gmail.com"; // <-- ကိုယ် Login ဝင်မယ့် Gmail ထည့်ပါ
+        const STORAGE_KEY = 'crush_interactive_studio_v1';
+        const ALLOWED_GRID_THEMES = ['orange-grid', 'pink-grid', 'blue-grid', 'green-grid', 'purple-grid'];
 
-        const FIREBASE_CONFIG = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_ID.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
-        };
-        // =========================================================================
+        function getDefaultState() {
+            return {
+                theme: 'orange-grid',
+                gif1: 'https://media.tenor.com/1hePhNN7SesAAAAi/friday.gif',
+                q1: 'ပြန်ချစ်ပါတော့နော် မမ… 💕',
+                gif2: 'https://media.tenor.com/oB0wHCkD6F4AAAAi/danilimz.gif',
+                q2: 'တကယ်ပြန်ချစ်တာလား… 🥺',
+                gif3: 'https://media.tenor.com/fXhEKniUt9wAAAAi/bubu-dudu.gif',
+                q3: 'ဒါဆိုရင် ဖိတ်စာသွားရိုက်လိုက်တော့မယ်နော် 💖',
+                envelopeGif: 'https://i.ibb.co/998CGXMF/64654.png',
+                envelopeHint: '✉️ ePostcard For You ✨',
+                letterTitle: '💌 ချစ်ရပါသော…မမရေ 💌',
+                letterBody: 'မမနဲ့ဆုံတွေ့ခွင့်ရခဲ့တာဟာ ကျတော့အတွက် အလှပဆုံးသော ကံကြမ္မာတစ်ခုပါ\n\nအမြဲတမ်း ပျော်ရွှင်အောင်ထားပေးမယ်လို့ ကတိပေးပါတယ်\nအချိန်တိုင်းမှာ အနားမှာ အမြဲရှိနေခွင့်လေးပေးပါတော့ဗျာ။\n\nပြန်ချစ်ပါတော့နော်… 🌹✨',
+                letterSignature: 'love you MaMA..❤️',
+                warnings: [
+                    'မငြင်းပါနဲ့တော့',
+                    'ပိစိလေးတောင်မချစ်ဘူးလား',
+                    'ပြန်ချစ်လိုက်ပါတော့',
+                    'ပြန်ချစ်ပါတော့'
+                ]
+            };
+        }
 
-        const isFirebaseConfigured = FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY" && typeof firebase !== "undefined";
-        let auth = null;
-        let db = null;
+        let state = loadState();
+        let currentMode = 'edit';
+        let activeStep = '1';
+        let pendingImageTarget = null;
+        let yesScale = 1;
+        let noScale = 1;
+        let isMoving = false;
+        let toastTimeout = null;
 
-        document.getElementById("expected-gmail-label").innerText = OWNER_GMAIL;
-
-        if (isFirebaseConfigured) {
+        function loadState() {
             try {
-                if (!firebase.apps.length) {
-                    firebase.initializeApp(FIREBASE_CONFIG);
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return getDefaultState();
+                const merged = { ...getDefaultState(), ...JSON.parse(raw) };
+                if (!ALLOWED_GRID_THEMES.includes(merged.theme)) {
+                    merged.theme = 'orange-grid';
                 }
-                auth = firebase.auth();
-                db = firebase.firestore();
-
-                auth.onAuthStateChanged(user => {
-                    if (user) {
-                        if (user.email.toLowerCase() === OWNER_GMAIL.toLowerCase().trim()) {
-                            showDashboard(user.email);
-                            loadFirestoreLogs();
-                        } else {
-                            showAuthError(`ခွင့်မပြုပါ: ${user.email} သည် သတ်မှတ်ထားသော Gmail မဟုတ်ပါ။`);
-                            auth.signOut();
-                        }
-                    } else {
-                        showLoginGate();
-                    }
-                });
-            } catch (err) {
-                showAuthError("Firebase ချိတ်ဆက်မှု အဆင်မပြေပါ: " + err.message);
-            }
-        } else {
-            // Demo mode when Firebase is not configured yet
-            document.getElementById("setup-notice").classList.remove("hidden");
-            document.getElementById("login-gate").classList.add("hidden");
-            document.getElementById("btn-login").classList.add("hidden");
-            document.getElementById("dashboard-content").classList.remove("hidden");
-            loadLocalOrSample(false);
-        }
-
-        function signInWithGoogle() {
-            if (!auth) return;
-            const provider = new firebase.auth.GoogleAuthProvider();
-            auth.signInWithPopup(provider).catch(err => {
-                showAuthError("Login Error: " + err.message);
-            });
-        }
-
-        function signOutUser() {
-            if (auth) auth.signOut();
-        }
-
-        function showAuthError(msg) {
-            const el = document.getElementById("auth-error");
-            el.innerText = msg;
-            el.classList.remove("hidden");
-        }
-
-        function showLoginGate() {
-            document.getElementById("login-gate").classList.remove("hidden");
-            document.getElementById("dashboard-content").classList.add("hidden");
-            document.getElementById("btn-login").classList.remove("hidden");
-            document.getElementById("btn-logout").classList.add("hidden");
-            document.getElementById("user-badge").classList.add("hidden");
-        }
-
-        function showDashboard(email) {
-            document.getElementById("login-gate").classList.add("hidden");
-            document.getElementById("dashboard-content").classList.remove("hidden");
-            document.getElementById("btn-login").classList.add("hidden");
-            document.getElementById("btn-logout").classList.remove("hidden");
-            const badge = document.getElementById("user-badge");
-            badge.innerText = email;
-            badge.classList.remove("hidden");
-        }
-
-        function refreshLogs() {
-            if (isFirebaseConfigured && db) {
-                loadFirestoreLogs();
-            } else {
-                loadLocalOrSample(false);
-            }
-        }
-
-        function loadFirestoreLogs() {
-            db.collection("crush_logs")
-                .where("ownerEmail", "==", OWNER_GMAIL.toLowerCase().trim())
-                .orderBy("startedAt", "desc")
-                .limit(50)
-                .get()
-                .then(snapshot => {
-                    const sessions = [];
-                    snapshot.forEach(doc => sessions.push(doc.data()));
-                    renderSessions(sessions);
-                })
-                .catch(err => {
-                    // Fallback without orderBy if composite index not created yet
-                    db.collection("crush_logs")
-                        .where("ownerEmail", "==", OWNER_GMAIL.toLowerCase().trim())
-                        .get()
-                        .then(snapshot => {
-                            const sessions = [];
-                            snapshot.forEach(doc => sessions.push(doc.data()));
-                            sessions.sort((a, b) => new Date(b.startedAt) - new Date(a.startedAt));
-                            renderSessions(sessions);
-                        })
-                        .catch(e => {
-                            document.getElementById("sessions-list").innerHTML = `<div class="bg-red-50 text-red-700 p-4 rounded-xl text-sm">Data ဖတ်၍မရပါ: ${e.message}</div>`;
-                        });
-                });
-        }
-
-        function loadLocalOrSample(forceSample) {
-            let sessions = [];
-            if (!forceSample) {
-                try {
-                    const raw = JSON.parse(localStorage.getItem("crush_tracker_sessions") || "{}");
-                    sessions = Object.values(raw).sort((a, b) => new Date(b.startedAt) - new Date(a.startedAt));
-                } catch (e) {}
-            }
-
-            if (forceSample || sessions.length === 0) {
-                const now = Date.now();
-                sessions = [
-                    {
-                        sessionId: "sample_session_1",
-                        startedAt: new Date(now - 180000).toISOString(),
-                        noClicks: { step1: 1, step2: 4, step3: 2, total: 7 },
-                        yesClicks: { step1: 1, step2: 1, step3: 1, total: 3 },
-                        openedLetter: true,
-                        lastAction: "Step 4: Opened Love Letter",
-                        timeline: [
-                            { step: "Init", action: "Page Opened", time: new Date(now - 180000).toISOString() },
-                            { step: "Step 1", action: "Clicked No (turned into Yes)", time: new Date(now - 170000).toISOString() },
-                            { step: "Step 1", action: "Clicked Yes (after No)", time: new Date(now - 165000).toISOString() },
-                            { step: "Step 2", action: "Tried No (Button Escaped) ×4", time: new Date(now - 150000).toISOString() },
-                            { step: "Step 2", action: "Clicked Yes", time: new Date(now - 135000).toISOString() },
-                            { step: "Step 3", action: "Clicked No (Button Shrank) ×2", time: new Date(now - 120000).toISOString() },
-                            { step: "Step 3", action: "Clicked Yes", time: new Date(now - 110000).toISOString() },
-                            { step: "Step 4", action: "Opened Love Letter", time: new Date(now - 100000).toISOString() }
-                        ]
-                    }
-                ];
-            }
-            renderSessions(sessions);
-        }
-
-        function formatTime(iso) {
-            try {
-                return new Date(iso).toLocaleString();
+                return merged;
             } catch (e) {
-                return iso || "";
+                return getDefaultState();
             }
         }
 
-        function renderSessions(sessions) {
-            let totalNo = 0;
-            let totalYes = 0;
-            let totalLetters = 0;
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                const el = document.getElementById('autosave-indicator');
+                if (el) {
+                    el.textContent = 'Saving...';
+                    clearTimeout(el._t);
+                    el._t = setTimeout(() => { el.textContent = 'Saved ✓'; }, 400);
+                }
+            } catch (e) {
+                showToast('Storage ပြည့်နေပါသည် — ပုံသေးသေးလေး ရွေးပေးပါ');
+            }
+        }
 
-            sessions.forEach(s => {
-                totalNo += (s.noClicks && s.noClicks.total) || 0;
-                totalYes += (s.yesClicks && s.yesClicks.total) || 0;
-                if (s.openedLetter) totalLetters += 1;
+        function renderAll() {
+            applyTheme(state.theme, false);
+            document.getElementById('img-step1').src = state.gif1;
+            document.getElementById('img-step2').src = state.gif2;
+            document.getElementById('img-step3').src = state.gif3;
+            document.getElementById('img-envelope').src = state.envelopeGif;
+
+            document.querySelectorAll('[data-field]').forEach(el => {
+                const key = el.getAttribute('data-field');
+                if (document.activeElement !== el) {
+                    el.innerText = state[key] || '';
+                }
             });
 
-            document.getElementById("stat-sessions").innerText = sessions.length;
-            document.getElementById("stat-no").innerText = totalNo;
-            document.getElementById("stat-yes").innerText = totalYes;
-            document.getElementById("stat-letter").innerText = totalLetters;
+            state.warnings.forEach((w, idx) => {
+                const inp = document.getElementById(`warn-input-${idx}`);
+                if (inp) inp.value = w;
+            });
 
-            const container = document.getElementById("sessions-list");
-            if (sessions.length === 0) {
-                container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 text-sm border border-pink-100">မှတ်တမ်းမရှိသေးပါ။</div>`;
-                return;
+            updateStepNavHighlight();
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.body.classList.remove('mode-edit', 'mode-preview');
+            document.body.classList.add(mode === 'edit' ? 'mode-edit' : 'mode-preview');
+
+            const isEdit = mode === 'edit';
+            document.querySelectorAll('[data-field]').forEach(el => {
+                el.setAttribute('contenteditable', isEdit ? 'true' : 'false');
+            });
+
+            const btnEdit = document.getElementById('btn-mode-edit');
+            const btnPrev = document.getElementById('btn-mode-preview');
+            if (isEdit) {
+                btnEdit.style.backgroundColor = 'var(--accent)';
+                btnEdit.style.color = '#ffffff';
+                btnPrev.style.backgroundColor = 'transparent';
+                btnPrev.style.color = 'inherit';
+                resetInteractiveButtons();
+            } else {
+                btnPrev.style.backgroundColor = 'var(--accent)';
+                btnPrev.style.color = '#ffffff';
+                btnEdit.style.backgroundColor = 'transparent';
+                btnEdit.style.color = 'inherit';
+                restartPreviewFlow();
+            }
+        }
+
+        function setTheme(themeName) {
+            if (!ALLOWED_GRID_THEMES.includes(themeName)) themeName = 'orange-grid';
+            state.theme = themeName;
+            applyTheme(themeName, true);
+        }
+
+        function applyTheme(themeName, shouldSave = true) {
+            if (!ALLOWED_GRID_THEMES.includes(themeName)) themeName = 'orange-grid';
+            document.body.setAttribute('data-theme', themeName);
+            document.querySelectorAll('.theme-swatch').forEach(btn => {
+                const active = btn.getAttribute('data-theme-btn') === themeName;
+                btn.style.borderColor = active ? '#18181b' : 'transparent';
+                btn.style.transform = active ? 'scale(1.15)' : 'scale(1)';
+            });
+            if (shouldSave) saveState();
+        }
+
+        function toggleSettingsDrawer() {
+            document.getElementById('settings-drawer').classList.toggle('hidden');
+        }
+
+        function updateWarning(index, val) {
+            state.warnings[index] = val;
+            saveState();
+        }
+
+        /* Step Navigation */
+        function goToStep(stepTarget) {
+            activeStep = String(stepTarget);
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(`step-${stepTarget}`);
+            if (target) target.classList.add('active');
+
+            if (stepTarget !== '2') {
+                const no2 = document.getElementById('btn-no-2-wrapper');
+                if (no2 && no2.classList.contains('escaped')) {
+                    no2.style.display = 'none';
+                }
+            } else {
+                const no2 = document.getElementById('btn-no-2-wrapper');
+                if (no2) no2.style.display = 'inline-flex';
+            }
+            updateStepNavHighlight();
+        }
+
+        function updateStepNavHighlight() {
+            document.querySelectorAll('.step-nav-btn').forEach(btn => {
+                const isCur = btn.getAttribute('data-step-nav') === activeStep;
+                btn.style.backgroundColor = isCur ? 'var(--accent)' : 'transparent';
+                btn.style.color = isCur ? '#ffffff' : 'inherit';
+            });
+        }
+
+        function resetInteractiveButtons() {
+            const no1 = document.getElementById('btn-no-1');
+            if (no1) {
+                no1.innerText = 'No';
+                no1.className = 'action-btn btn-no';
+                no1.onclick = handleNo1;
             }
 
-            container.innerHTML = sessions.map((s, idx) => {
-                const no = s.noClicks || { step1: 0, step2: 0, step3: 0, total: 0 };
-                const yes = s.yesClicks || { step1: 0, step2: 0, step3: 0, total: 0 };
-                const statusBadge = s.openedLetter
-                    ? `<span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-200">💌 စာဖွင့်ဖတ်ပြီး</span>`
-                    : `<span class="text-xs font-semibold bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full border border-amber-200">⏳ စာမဖွင့်ရသေး</span>`;
+            const no2Wrapper = document.getElementById('btn-no-2-wrapper');
+            const container2 = document.getElementById('btn-container-2');
+            if (no2Wrapper && container2) {
+                no2Wrapper.classList.remove('escaped');
+                no2Wrapper.style.position = 'relative';
+                no2Wrapper.style.left = '';
+                no2Wrapper.style.top = '';
+                no2Wrapper.style.display = 'inline-flex';
+                if (no2Wrapper.parentElement !== container2) {
+                    container2.appendChild(no2Wrapper);
+                }
+            }
 
-                const timelineHtml = (s.timeline || []).map(item => `
-                    <div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-100 last:border-0">
-                        <div>
-                            <span class="font-semibold text-pink-600">${item.step}</span>
-                            <span class="text-slate-700 ml-1">${item.action}</span>
-                        </div>
-                        <span class="text-slate-400">${formatTime(item.time)}</span>
-                    </div>
-                `).join("");
-
-                return `
-                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-pink-100">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <div>
-                                <span class="text-sm font-bold text-slate-800">Session #${sessions.length - idx}</span>
-                                <span class="text-xs text-slate-400 ml-2">${formatTime(s.startedAt)}</span>
-                            </div>
-                            ${statusBadge}
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-3 mb-4 text-center">
-                            <div class="bg-rose-50/70 rounded-xl p-2.5">
-                                <p class="text-[11px] text-slate-500">Step 1 No</p>
-                                <p class="text-lg font-bold text-rose-600">${no.step1} ကြိမ်</p>
-                            </div>
-                            <div class="bg-rose-50/70 rounded-xl p-2.5">
-                                <p class="text-[11px] text-slate-500">Step 2 No (ပြေး)</p>
-                                <p class="text-lg font-bold text-rose-600">${no.step2} ကြိမ်</p>
-                            </div>
-                            <div class="bg-rose-50/70 rounded-xl p-2.5">
-                                <p class="text-[11px] text-slate-500">Step 3 No (သေး)</p>
-                                <p class="text-lg font-bold text-rose-600">${no.step3} ကြိမ်</p>
-                            </div>
-                        </div>
-
-                        <div class="text-xs text-slate-600 mb-3">
-                            စုစုပေါင်း <strong>No ${no.total} ကြိမ်</strong> နှိပ်ပြီး <strong>Yes ${yes.total} ကြိမ်</strong> နှိပ်ခဲ့ပါသည်။
-                        </div>
-
-                        <details class="bg-slate-50 rounded-xl p-3">
-                            <summary class="text-xs font-semibold text-slate-600 cursor-pointer">အချိန်အလိုက် နှိပ်ခဲ့သည့် မှတ်တမ်း (${(s.timeline || []).length})</summary>
-                            <div class="mt-2 max-h-48 overflow-y-auto">${timelineHtml}</div>
-                        </details>
-                    </div>
-                `;
-            }).join("");
+            yesScale = 1;
+            noScale = 1;
+            const yes3 = document.getElementById('btn-yes-3');
+            const no3 = document.getElementById('btn-no-3');
+            if (yes3) yes3.style.transform = 'scale(1)';
+            if (no3) {
+                no3.style.display = 'inline-flex';
+                no3.style.transform = 'scale(1)';
+            }
         }
+
+        function restartPreviewFlow() {
+            resetInteractiveButtons();
+            goToStep('1');
+        }
+
+        /* Inline Text Editing Listeners */
+        document.querySelectorAll('[data-field]').forEach(el => {
+            el.addEventListener('input', () => {
+                const key = el.getAttribute('data-field');
+                state[key] = el.innerText;
+                saveState();
+            });
+            el.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+                document.execCommand('insertText', false, text);
+            });
+        });
+
+        /* Image / GIF Upload & URL Prompt */
+        function triggerImageUpload(targetKey) {
+            pendingImageTarget = targetKey;
+            document.getElementById('image-upload-input').click();
+        }
+
+        function handleImageFileSelected(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file || !pendingImageTarget) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                state[pendingImageTarget] = e.target.result;
+                renderAll();
+                saveState();
+                showToast('ပုံအသစ် ပြောင်းလဲပြီးပါပြီ!');
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function promptImageUrl(targetKey) {
+            const currentUrl = state[targetKey] || '';
+            const newUrl = window.prompt('GIF သို့မဟုတ် Image URL လင့်ခ်ထည့်ပါ:', currentUrl);
+            if (newUrl && newUrl.trim()) {
+                state[targetKey] = newUrl.trim();
+                renderAll();
+                saveState();
+                showToast('GIF Link ပြောင်းလဲပြီးပါပြီ!');
+            }
+        }
+
+        /* Audio & Interactive Crush Logic (Active in Preview Mode) */
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playClickSound(type = 'yes') {
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                if (type === 'yes') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+                    osc.start(audioCtx.currentTime);
+                    osc.stop(audioCtx.currentTime + 0.12);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    osc.start(audioCtx.currentTime);
+                    osc.stop(audioCtx.currentTime + 0.1);
+                }
+            } catch (e) {}
+        }
+
+        let popupTimer;
+        function showPopupWarning(wrapperId) {
+            const wrapper = document.getElementById(wrapperId);
+            if (!wrapper) return;
+            const old = wrapper.querySelector('.popup-warning');
+            if (old) old.remove();
+
+            const list = state.warnings.filter(Boolean);
+            const msg = list.length ? list[Math.floor(Math.random() * list.length)] : 'ပြန်ချစ်ပါတော့';
+
+            const popup = document.createElement('div');
+            popup.className = 'popup-warning';
+            popup.innerText = msg;
+            wrapper.appendChild(popup);
+
+            clearTimeout(popupTimer);
+            popupTimer = setTimeout(() => popup.remove(), 1200);
+        }
+
+        function handleYes1() {
+            if (currentMode === 'edit') return;
+            playClickSound('yes');
+            goToStep('2');
+        }
+
+        function handleNo1() {
+            if (currentMode === 'edit') return;
+            playClickSound('no');
+            showPopupWarning('btn-no-1-wrapper');
+            const noBtn = document.getElementById('btn-no-1');
+            noBtn.innerText = 'Yes';
+            noBtn.className = 'action-btn btn-yes';
+            noBtn.onclick = handleYes1;
+        }
+
+        function handleYes2() {
+            if (currentMode === 'edit') return;
+            playClickSound('yes');
+            goToStep('3');
+        }
+
+        function moveNoButton(e) {
+            if (currentMode === 'edit') return;
+            if (e && e.type === 'touchstart') e.preventDefault();
+
+            playClickSound('no');
+            showPopupWarning('btn-no-2-wrapper');
+
+            if (isMoving) return;
+            isMoving = true;
+
+            const wrapper = document.getElementById('btn-no-2-wrapper');
+            if (!wrapper.classList.contains('escaped')) {
+                document.body.appendChild(wrapper);
+                wrapper.classList.add('escaped');
+            }
+
+            const rect = wrapper.getBoundingClientRect();
+            const padding = 20;
+            const maxX = Math.max(padding, window.innerWidth - rect.width - padding);
+            const maxY = Math.max(padding, window.innerHeight - rect.height - padding);
+
+            const randomX = Math.min(Math.max(padding, Math.floor(Math.random() * maxX)), maxX);
+            const randomY = Math.min(Math.max(padding, Math.floor(Math.random() * maxY)), maxY);
+
+            wrapper.style.left = `${randomX}px`;
+            wrapper.style.top = `${randomY}px`;
+
+            setTimeout(() => { isMoving = false; }, 150);
+        }
+
+        function handleYes3() {
+            if (currentMode === 'edit') return;
+            playClickSound('yes');
+            goToStep('falling');
+        }
+
+        function handleNo3() {
+            if (currentMode === 'edit') return;
+            playClickSound('no');
+            showPopupWarning('btn-no-3-wrapper');
+
+            const yesBtn = document.getElementById('btn-yes-3');
+            const noBtn = document.getElementById('btn-no-3');
+            yesScale += 0.35;
+            noScale -= 0.2;
+
+            yesBtn.style.transform = `scale(${yesScale})`;
+            if (noScale <= 0.1) {
+                noBtn.style.display = 'none';
+            } else {
+                noBtn.style.transform = `scale(${noScale})`;
+            }
+        }
+
+        function handleEnvelopeClick() {
+            if (currentMode === 'edit') return;
+            playClickSound('yes');
+            goToStep('4');
+        }
+
+        /* Reset Modal & Toast */
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            localStorage.removeItem(STORAGE_KEY);
+            state = getDefaultState();
+            closeResetModal();
+            resetInteractiveButtons();
+            renderAll();
+            goToStep('1');
+            showToast('မူလအတိုင်း ပြန်လည်သတ်မှတ်ပြီးပါပြီ!');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2200);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&')
+                .replace(/</g, '<')
+                .replace(/>/g, '>')
+                .replace(/"/g, '"');
+        }
+
+        /* ========================================================================
+           HOSTED LINK HTML GENERATOR (FOR epost.cards)
+           ======================================================================== */
+        function buildHostedCardHTML() {
+            const safeQ1 = escapeHtml(state.q1);
+            const safeQ2 = escapeHtml(state.q2);
+            const safeQ3 = escapeHtml(state.q3);
+            const safeHint = escapeHtml(state.envelopeHint);
+            const safeLetterTitle = escapeHtml(state.letterTitle);
+            const safeLetterBody = escapeHtml(state.letterBody);
+            const safeLetterSig = escapeHtml(state.letterSignature);
+            const safeWarnings = JSON.stringify(state.warnings.filter(Boolean));
+            const selectedTheme = ALLOWED_GRID_THEMES.includes(state.theme) ? state.theme : 'orange-grid';
+
+            return `<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Love Surprise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pyidaungsu', 'Padauk', sans-serif; }
+        body {
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow-x: hidden; padding: 15px;
+        }
+        body[data-theme="orange-grid"] {
+            background-color: #ffffff;
+            background-image: linear-gradient(#ffa500 1.2px, transparent 1.2px), linear-gradient(90deg, #ffa500 1.2px, transparent 1.2px);
+            background-size: 32px 32px;
+        }
+        body[data-theme="pink-grid"] {
+            background-color: #fffbfc;
+            background-image: linear-gradient(#fb7185 1.2px, transparent 1.2px), linear-gradient(90deg, #fb7185 1.2px, transparent 1.2px);
+            background-size: 32px 32px;
+        }
+        body[data-theme="blue-grid"] {
+            background-color: #f8fcff;
+            background-image: linear-gradient(#38bdf8 1.2px, transparent 1.2px), linear-gradient(90deg, #38bdf8 1.2px, transparent 1.2px);
+            background-size: 32px 32px;
+        }
+        body[data-theme="green-grid"] {
+            background-color: #f8fdf9;
+            background-image: linear-gradient(#34d399 1.2px, transparent 1.2px), linear-gradient(90deg, #34d399 1.2px, transparent 1.2px);
+            background-size: 32px 32px;
+        }
+        body[data-theme="purple-grid"] {
+            background-color: #fbf9ff;
+            background-image: linear-gradient(#a78bfa 1.2px, transparent 1.2px), linear-gradient(90deg, #a78bfa 1.2px, transparent 1.2px);
+            background-size: 32px 32px;
+        }
+        .card-container { width: 100%; max-width: 440px; min-height: 520px; display: flex; justify-content: center; align-items: center; position: relative; }
+        .interactive-card {
+            background: rgba(255, 245, 247, 0.92); padding: 35px 22px; border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(244, 63, 94, 0.16); text-align: center; width: 100%;
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        }
+        .step { display: none; flex-direction: column; align-items: center; gap: 20px; animation: fadeIn 0.4s ease-in-out forwards; }
+        .step.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        img.gif-box { width: 170px; height: 170px; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 25px rgba(244, 114, 182, 0.3); }
+        .interactive-card h2 { color: #db2777; font-size: 1.5rem; line-height: 1.5; font-weight: 700; margin: 0; }
+        .btn-group { display: flex; justify-content: center; align-items: center; gap: 20px; width: 100%; min-height: 110px; position: relative; padding: 10px; }
+        button {
+            padding: 18px 40px; min-height: 60px; font-size: 1.25rem; font-weight: 800; border: none;
+            border-radius: 50px; cursor: pointer; transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+            letter-spacing: 1px; user-select: none; touch-action: manipulation; min-width: 130px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); display: inline-flex; justify-content: center; align-items: center;
+        }
+        .btn-yes { background: linear-gradient(135deg, #ff758c, #ff7eb3); color: white; box-shadow: 0 8px 25px rgba(255, 117, 140, 0.5); }
+        .btn-yes:hover { transform: translateY(-3px) scale(1.06); }
+        .btn-no { background: linear-gradient(135deg, #f472b6, #fb7185); color: white; box-shadow: 0 8px 25px rgba(244, 114, 182, 0.4); }
+        .btn-no-wrapper { position: relative; display: inline-flex; justify-content: center; align-items: center; }
+        .popup-warning {
+            position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%);
+            background: rgba(255, 241, 242, 0.95); color: #e11d48; border: 2px solid #fda4af;
+            padding: 8px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 700;
+            white-space: nowrap; box-shadow: 0 6px 18px rgba(225, 29, 72, 0.2); z-index: 10000;
+            pointer-events: none; animation: popupBounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .popup-warning::after {
+            content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+            border-width: 6px; border-style: solid; border-color: #fda4af transparent transparent transparent;
+        }
+        @keyframes popupBounce { 0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); } 100% { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+        #btn-no-2-wrapper { position: relative; transition: top 0.2s ease-out, left 0.2s ease-out; z-index: 9999; }
+        #btn-no-2-wrapper.escaped { position: fixed !important; margin: 0 !important; }
+        .falling-envelope-container {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            cursor: pointer; padding: 20px; user-select: none;
+            animation: fallAndSway 3.2s cubic-bezier(0.25, 1, 0.5, 1) forwards, floatGentle 2.6s ease-in-out infinite 3.2s;
+        }
+        @keyframes fallAndSway {
+            0% { transform: translateY(-280px) rotate(-18deg); opacity: 0; }
+            30% { transform: translateY(-120px) rotate(14deg); opacity: 1; }
+            60% { transform: translateY(20px) rotate(-10deg); }
+            85% { transform: translateY(-8px) rotate(6deg); }
+            100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+        }
+        @keyframes floatGentle { 0%, 100% { transform: translateY(0px) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+        .no-frame-gif { width: 210px; height: auto; filter: drop-shadow(0 12px 20px rgba(244, 114, 182, 0.3)); transition: transform 0.3s ease; }
+        .tap-hint-badge {
+            margin-top: 18px; background: rgba(255, 255, 255, 0.92); color: #db2777;
+            font-weight: 700; font-size: 1.05rem; padding: 8px 20px; border-radius: 30px;
+            box-shadow: 0 8px 20px rgba(244, 114, 182, 0.2); animation: pulseHint 1.6s infinite ease-in-out;
+        }
+        @keyframes pulseHint { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 1; } }
+        .paper-letter-wrapper { position: relative; width: 100%; max-width: 380px; margin: 0 auto; padding: 10px; display: flex; justify-content: center; align-items: center; }
+        .paper-letter-pop { animation: popInLetter 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes popInLetter { 0% { opacity: 0; transform: scale(0.3) rotate(-12deg); } 70% { transform: scale(1.04) rotate(-2deg); } 100% { opacity: 1; transform: scale(1) rotate(-2deg); } }
+        .paper-sheet {
+            position: relative; background: linear-gradient(135deg, rgba(255, 240, 243, 0.98), rgba(255, 250, 251, 0.98));
+            width: 100%; padding: 38px 26px 30px 26px; border-radius: 20px;
+            box-shadow: -10px 20px 40px rgba(244, 114, 182, 0.25), 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+        .paperclip {
+            position: absolute; top: 14px; right: 30px; width: 18px; height: 45px;
+            border: 3px solid #f472b6; border-radius: 12px; transform: rotate(8deg);
+        }
+        .paperclip::after {
+            content: ''; position: absolute; top: 5px; left: 2px; width: 8px; height: 28px;
+            border: 2px solid #fb7185; border-radius: 8px;
+        }
+        .letter-content { color: #4b5563; line-height: 1.85; font-size: 0.98rem; text-align: left; }
+        .letter-title { text-align: center; font-size: 1.4rem; color: #e11d48; font-weight: 700; margin-bottom: 16px; border-bottom: 2px dashed #f472b6; padding-bottom: 10px; }
+        .letter-body { white-space: pre-wrap; }
+        .letter-signature { text-align: right; margin-top: 20px; font-weight: 700; color: #be123c; font-size: 1.05rem; }
+    </style>
+</head>
+<body data-theme="${selectedTheme}">
+    <div class="card-container">
+        <div class="interactive-card step active" id="step-1">
+            <img class="gif-box" src="${state.gif1}" alt="Gif 1">
+            <h2><b>${safeQ1}</b></h2>
+            <div class="btn-group">
+                <button class="btn-yes" onclick="playClickSound('yes'); nextStep(2)">Yes</button>
+                <div class="btn-no-wrapper" id="btn-no-1-wrapper">
+                    <button class="btn-no" id="btn-no-1" onclick="playClickSound('no'); handleNo1()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="interactive-card step" id="step-2">
+            <img class="gif-box" src="${state.gif2}" alt="Gif 2">
+            <h2><b>${safeQ2}</b></h2>
+            <div class="btn-group" id="btn-container-2">
+                <button class="btn-yes" onclick="playClickSound('yes'); nextStep(3)">Yes</button>
+                <div class="btn-no-wrapper" id="btn-no-2-wrapper" onmouseover="moveNoButton(event)" onclick="moveNoButton(event)" ontouchstart="moveNoButton(event)">
+                    <button class="btn-no" id="btn-no-2">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="interactive-card step" id="step-3">
+            <img class="gif-box" src="${state.gif3}" alt="Gif 3">
+            <h2><b>${safeQ3}</b></h2>
+            <div class="btn-group">
+                <button class="btn-yes" id="btn-yes-3" onclick="playClickSound('yes'); nextStep('falling')">Yes</button>
+                <div class="btn-no-wrapper" id="btn-no-3-wrapper">
+                    <button class="btn-no" id="btn-no-3" onclick="playClickSound('no'); handleNo3()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="step" id="step-falling" style="width: 100%;">
+            <div class="falling-envelope-container" onclick="playClickSound('yes'); openLetter()">
+                <img class="no-frame-gif" src="${state.envelopeGif}" alt="Envelope">
+                <div class="tap-hint-badge">${safeHint}</div>
+            </div>
+        </div>
+
+        <div class="step" id="step-4" style="width: 100%;">
+            <div class="paper-letter-wrapper paper-letter-pop">
+                <div class="paper-sheet">
+                    <div class="paperclip"></div>
+                    <div class="letter-content">
+                        <div class="letter-title">${safeLetterTitle}</div>
+                        <div class="letter-body">${safeLetterBody}</div>
+                        <div class="letter-signature">${safeLetterSig}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playClickSound(type = 'yes') {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            if (type === 'yes') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.12);
+            } else {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.1);
+            }
+        }
+        const warnings = ${safeWarnings};
+        function getRandomWarning() {
+            return warnings.length ? warnings[Math.floor(Math.random() * warnings.length)] : 'ပြန်ချစ်ပါတော့';
+        }
+        const visitSessionId = 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        const sessionStats = {
+            sessionId: visitSessionId,
+            step1No: 0, step1Yes: false,
+            step2No: 0, step2Yes: false,
+            step3No: 0, step3Yes: false,
+            step4Opened: false,
+            updatedAtMs: Date.now()
+        };
+        function resolveCardProjectId() {
+            if (window.__EPOSTCARD_CARD_META__ && window.__EPOSTCARD_CARD_META__.projectId) {
+                return window.__EPOSTCARD_CARD_META__.projectId;
+            }
+            const parts = (window.location.pathname || '').split('/').filter(Boolean);
+            return parts.length ? parts[parts.length - 1] : '';
+        }
+        function sendCardResponse(actionType, stepName) {
+            if (stepName === 'Step 1') {
+                if (actionType === 'no') sessionStats.step1No += 1;
+                else if (actionType === 'yes') sessionStats.step1Yes = true;
+            } else if (stepName === 'Step 2') {
+                if (actionType === 'no') sessionStats.step2No += 1;
+                else if (actionType === 'yes') sessionStats.step2Yes = true;
+            } else if (stepName === 'Step 3') {
+                if (actionType === 'no') sessionStats.step3No += 1;
+                else if (actionType === 'yes') sessionStats.step3Yes = true;
+            } else if (stepName === 'Step 4' || actionType === 'open') {
+                sessionStats.step4Opened = true;
+            }
+            sessionStats.updatedAtMs = Date.now();
+            const projectId = resolveCardProjectId();
+            try {
+                const allLocal = JSON.parse(localStorage.getItem('epostcard_my_messages_v2') || '{}');
+                if (projectId) {
+                    if (!allLocal[projectId]) allLocal[projectId] = {};
+                    allLocal[projectId][visitSessionId] = { ...sessionStats };
+                    localStorage.setItem('epostcard_my_messages_v2', JSON.stringify(allLocal));
+                }
+            } catch (e) {}
+            if (!projectId) return;
+            const fieldPath = 'cardMessages.' + visitSessionId;
+            const fsBase = 'https://firestore.googleapis.com/v1/projects/epostcards-f6ee2/databases/(default)/documents/user_projects/' + encodeURIComponent(projectId) + '?updateMask.fieldPaths=' + encodeURIComponent(fieldPath);
+            fetch(fsBase, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fields: {
+                        cardMessages: {
+                            mapValue: {
+                                fields: {
+                                    [visitSessionId]: {
+                                        mapValue: {
+                                            fields: {
+                                                sessionId: { stringValue: visitSessionId },
+                                                step1No: { integerValue: String(sessionStats.step1No) },
+                                                step1Yes: { booleanValue: sessionStats.step1Yes },
+                                                step2No: { integerValue: String(sessionStats.step2No) },
+                                                step2Yes: { booleanValue: sessionStats.step2Yes },
+                                                step3No: { integerValue: String(sessionStats.step3No) },
+                                                step3Yes: { booleanValue: sessionStats.step3Yes },
+                                                step4Opened: { booleanValue: sessionStats.step4Opened },
+                                                updatedAtMs: { integerValue: String(sessionStats.updatedAtMs) }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                })
+            }).catch(() => {});
+        }
+        let popupTimer;
+        function showPopupWarning(wrapperId) {
+            const wrapper = document.getElementById(wrapperId);
+            if (!wrapper) return;
+            const oldPopup = wrapper.querySelector('.popup-warning');
+            if (oldPopup) oldPopup.remove();
+            const popup = document.createElement('div');
+            popup.className = 'popup-warning';
+            popup.innerText = getRandomWarning();
+            wrapper.appendChild(popup);
+            clearTimeout(popupTimer);
+            popupTimer = setTimeout(() => popup.remove(), 1200);
+        }
+        function handleNo1() {
+            sendCardResponse('no', 'Step 1');
+            showPopupWarning('btn-no-1-wrapper');
+            const noBtn = document.getElementById('btn-no-1');
+            noBtn.innerText = 'Yes';
+            noBtn.className = 'btn-yes';
+            noBtn.onclick = function() { playClickSound('yes'); nextStep(2); };
+        }
+        function nextStep(stepTarget) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            const el = document.getElementById('step-' + stepTarget);
+            if (el) el.classList.add('active');
+            if (stepTarget === 2) sendCardResponse('yes', 'Step 1');
+            else if (stepTarget === 3) sendCardResponse('yes', 'Step 2');
+            else if (stepTarget === 'falling') sendCardResponse('yes', 'Step 3');
+            if (stepTarget !== 2) {
+                const no2 = document.getElementById('btn-no-2-wrapper');
+                if (no2) no2.style.display = 'none';
+            }
+        }
+        function openLetter() {
+            sendCardResponse('open', 'Step 4');
+            nextStep(4);
+        }
+        let isMoving = false;
+        function moveNoButton(e) {
+            if (e && e.type === 'touchstart') e.preventDefault();
+            playClickSound('no');
+            showPopupWarning('btn-no-2-wrapper');
+            if (isMoving) return;
+            sendCardResponse('no', 'Step 2');
+            isMoving = true;
+            const wrapper = document.getElementById('btn-no-2-wrapper');
+            if (!wrapper.classList.contains('escaped')) {
+                document.body.appendChild(wrapper);
+                wrapper.classList.add('escaped');
+            }
+            const rect = wrapper.getBoundingClientRect();
+            const padding = 20;
+            const maxX = Math.max(padding, window.innerWidth - rect.width - padding);
+            const maxY = Math.max(padding, window.innerHeight - rect.height - padding);
+            wrapper.style.left = Math.min(Math.max(padding, Math.floor(Math.random() * maxX)), maxX) + 'px';
+            wrapper.style.top = Math.min(Math.max(padding, Math.floor(Math.random() * maxY)), maxY) + 'px';
+            setTimeout(() => { isMoving = false; }, 150);
+        }
+        let yesScale = 1, noScale = 1;
+        function handleNo3() {
+            sendCardResponse('no', 'Step 3');
+            showPopupWarning('btn-no-3-wrapper');
+            const yesBtn = document.getElementById('btn-yes-3');
+            const noBtn = document.getElementById('btn-no-3');
+            yesScale += 0.35;
+            noScale -= 0.2;
+            yesBtn.style.transform = 'scale(' + yesScale + ')';
+            if (noScale <= 0.1) noBtn.style.display = 'none';
+            else noBtn.style.transform = 'scale(' + noScale + ')';
+        }
+    <\/script>
+</body>
+</html>`;
+        }
+
+        window.getSelfEditedHTML = buildHostedCardHTML;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            setMode('edit');
+            goToStep('1');
+        });
     </script>
 </body>
 </html>
