@@ -1,615 +1,1923 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Love Surprise</title>
-    <!-- Google Fonts for Burmese Typography & Handwritten Aesthetics -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Padauk:wght@400;700&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Pyidaungsu', 'Padauk', sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epostcard MM — Template Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
 
-        /* Vibrant Colorful Animated Gradient Background */
-        body {
-            background: linear-gradient(-45deg, #ff758c, #ff7eb3, #fa709a, #fee140, #a1c4fd, #c2e9fb);
-            background-size: 400% 400%;
-            animation: gradientBG 12s ease infinite;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-            padding: 15px;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
 
-        .card-container {
-            width: 100%;
-            max-width: 440px;
-            min-height: 520px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
+    /* Sticky Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        /* Translucent Glassmorphism Card Style */
-        .interactive-card {
-            background: rgba(255, 255, 255, 0.75);
-            padding: 35px 25px;
-            border-radius: 30px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.6);
-            text-align: center;
-            width: 100%;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            transition: all 0.4s ease;
-        }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .step {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            gap: 22px;
-            animation: fadeIn 0.4s ease-in-out forwards;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
 
-        .step.active {
-            display: flex;
-        }
+    .brand-logo-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(2, 132, 199, 0.15);
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        img.gif-box {
-            width: 180px;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 22px;
-            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
-            border: 4px solid rgba(255, 255, 255, 0.9);
-        }
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        h2 {
-            color: #be123c;
-            font-size: 1.3rem;
-            line-height: 1.6;
-            font-weight: 700;
-            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
-        }
+    .badge-admin {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
 
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            width: 100%;
-            min-height: 110px;
-            position: relative;
-            padding: 10px;
-        }
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
 
-        button {
-            padding: 18px 40px;
-            min-height: 60px;
-            font-size: 1.25rem;
-            font-weight: 800;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease, background 0.25s ease;
-            letter-spacing: 1px;
-            user-select: none;
-            touch-action: manipulation;
-            min-width: 130px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-        }
+    .user-email {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: none;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
-        .btn-yes {
-            background: linear-gradient(135deg, #ff416c, #ff4b2b);
-            color: white;
-            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.5);
-        }
+    @media (min-width: 720px) {
+      .user-email { display: inline-block; }
+    }
 
-        .btn-yes:hover {
-            transform: translateY(-3px) scale(1.06);
-            box-shadow: 0 12px 30px rgba(255, 65, 108, 0.7);
-        }
+    /* Clean Buttons */
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: transparent;
+    }
 
-        .btn-yes:active {
-            transform: translateY(1px) scale(0.98);
-        }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .btn-no {
-            background: linear-gradient(135deg, #6a11cb, #2575fc);
-            color: white;
-            box-shadow: 0 8px 25px rgba(106, 17, 203, 0.45);
-        }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
 
-        .btn-no:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 12px 30px rgba(106, 17, 203, 0.65);
-        }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-main);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+    }
+    .btn-outline.active {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border-color: rgba(2, 132, 199, 0.3);
+    }
 
-        /* Popup Container Wrapper */
-        .btn-no-wrapper {
-            position: relative;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-        }
+    .btn-danger {
+      background: var(--surface);
+      color: var(--danger);
+      border-color: var(--border);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.25);
+    }
 
-        /* Popup Warning Window Above Button */
-        .popup-warning {
-            position: absolute;
-            bottom: 110%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255, 228, 230, 0.95);
-            color: #e11d48;
-            border: 2px solid #f43f5e;
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            white-space: nowrap;
-            box-shadow: 0 6px 18px rgba(225, 29, 72, 0.25);
-            z-index: 10000;
-            pointer-events: none;
-            backdrop-filter: blur(4px);
-            animation: popupBounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-danger-solid:hover:not(:disabled) {
+      background: #b91c1c;
+    }
 
-        .popup-warning::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            border-width: 6px;
-            border-style: solid;
-            border-color: #f43f5e transparent transparent transparent;
-        }
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      flex-shrink: 0;
+    }
 
-        @keyframes popupBounce {
-            0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
-            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-        }
+    /* Main Container */
+    main {
+      max-width: 1160px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+    }
 
-        /* Step 2 Full Screen Running No Button */
-        #btn-no-2-wrapper {
-            position: relative;
-            transition: top 0.2s ease-out, left 0.2s ease-out;
-            z-index: 9999;
-        }
+    /* Collapsible Admin Panel */
+    #admin-panel-wrap {
+      display: none;
+      margin-bottom: 24px;
+    }
+    #admin-panel-wrap.open {
+      display: block;
+      animation: fadeDown 0.2s ease;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        #btn-no-2-wrapper.escaped {
-            position: fixed !important;
-            margin: 0 !important;
-        }
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+    }
 
-        /* Falling Swaying GIF Container (Between Step 3 & Step 4) */
-        .falling-envelope-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            padding: 20px;
-            user-select: none;
-            animation: fallAndSway 3.2s cubic-bezier(0.25, 1, 0.5, 1) forwards, floatGentle 2.6s ease-in-out infinite 3.2s;
-        }
+    .admin-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
 
-        @keyframes fallAndSway {
-            0% {
-                transform: translateY(-280px) rotate(-18deg);
-                opacity: 0;
-            }
-            30% {
-                transform: translateY(-120px) rotate(14deg);
-                opacity: 1;
-            }
-            60% {
-                transform: translateY(20px) rotate(-10deg);
-            }
-            85% {
-                transform: translateY(-8px) rotate(6deg);
-            }
-            100% {
-                transform: translateY(0px) rotate(0deg);
-                opacity: 1;
-            }
-        }
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+    }
 
-        @keyframes floatGentle {
-            0%, 100% {
-                transform: translateY(0px) rotate(-4deg);
-            }
-            50% {
-                transform: translateY(-14px) rotate(4deg);
-            }
-        }
+    .admin-tab-btn {
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .admin-tab-btn.active {
+      background: var(--surface);
+      color: var(--accent-hover);
+      box-shadow: var(--shadow-sm);
+    }
 
-        /* Frame-less Transparent GIF */
-        .no-frame-gif {
-            width: 210px;
-            height: auto;
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            border-radius: 0 !important;
-            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.22));
-            transition: transform 0.3s ease;
-        }
+    .admin-tab-pane { display: none; }
+    .admin-tab-pane.active { display: block; }
 
-        .falling-envelope-container:hover .no-frame-gif {
-            transform: scale(1.08);
-        }
+    .pane-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pane-title-row h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
 
-        .tap-hint-badge {
-            margin-top: 18px;
-            background: rgba(255, 255, 255, 0.88);
-            color: #be123c;
-            font-weight: 700;
-            font-size: 1.05rem;
-            padding: 8px 20px;
-            border-radius: 30px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-            backdrop-filter: blur(6px);
-            border: 1.5px solid rgba(255, 255, 255, 0.9);
-            animation: pulseHint 1.6s infinite ease-in-out;
-        }
+    .status-pill {
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .status-ok { background: var(--success-soft); color: var(--success); }
+    .status-warn { background: var(--warn-soft); color: var(--warn); }
 
-        @keyframes pulseHint {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
-            50% { transform: scale(1.06); opacity: 1; }
-        }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
 
-        /* Step 4 Paper Letter Pop-in Animation */
-        .paper-letter-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 360px;
-            margin: 0 auto;
-            padding: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 10;
-        }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
 
-        .paper-letter-pop {
-            animation: popInLetter 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
 
-        @keyframes popInLetter {
-            0% {
-                opacity: 0;
-                transform: scale(0.3) rotate(-12deg);
-            }
-            70% {
-                transform: scale(1.04) rotate(-2deg);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) rotate(-2deg);
-            }
-        }
+    input, textarea, select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
 
-        .paper-sheet {
-            position: relative;
-            background-color: rgba(255, 253, 248, 0.96);
-            backdrop-filter: blur(10px);
-            background-image: 
-                radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0),
-                linear-gradient(to right, rgba(0,0,0,0.01) 1px, transparent 1px);
-            background-size: 12px 12px, 100% 100%;
-            width: 100%;
-            padding: 32px 22px 28px 22px;
-            border-radius: 16px;
-            box-shadow: 
-                -8px 15px 35px rgba(0, 0, 0, 0.2),
-                0 4px 10px rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-        }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
 
-        .paperclip {
-            position: absolute;
-            top: 12px;
-            right: 28px;
-            width: 18px;
-            height: 45px;
-            border: 3px solid #4a4a4a;
-            border-radius: 12px;
-            z-index: 6;
-            transform: rotate(8deg);
-            box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.25);
-            background: transparent;
-        }
+    input[type="file"] {
+      padding: 7px 10px;
+      background: var(--surface-muted);
+      font-size: 0.82rem;
+    }
 
-        .paperclip::after {
-            content: '';
-            position: absolute;
-            top: 5px;
-            left: 2px;
-            width: 8px;
-            height: 28px;
-            border: 2px solid #5a5a5a;
-            border-radius: 8px;
-        }
+    .logo-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--surface-muted);
+      border-radius: 12px;
+    }
 
-        .letter-content {
-            font-family: 'Pyidaungsu', sans-serif;
-            color: #2b2b2b;
-            line-height: 1.8;
-            font-size: 0.95rem;
-            text-align: left;
-        }
+    .logo-preview-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .logo-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        .letter-title {
-            text-align: center;
-            font-size: 1.3rem;
-            color: #b91c1c;
-            font-weight: 700;
-            margin-bottom: 14px;
-            border-bottom: 2px dashed #fca5a5;
-            padding-bottom: 8px;
-        }
+    /* Catalog Toolbar */
+    .catalog-controls {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-        .letter-signature {
-            text-align: right;
-            margin-top: 18px;
-            font-weight: 700;
-            color: #9f1239;
-            font-size: 1rem;
-        }
-    </style>
+    .catalog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+    }
+    @media (max-width: 600px) {
+      .search-wrap { max-width: 100%; }
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-wrap input {
+      padding-left: 36px;
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    .category-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .category-bar::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cat-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+    .cat-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .cat-count {
+      opacity: 0.78;
+      font-size: 0.74rem;
+      margin-left: 2px;
+    }
+
+    /* Template Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    /* Clean Template Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    @media (max-width: 640px) {
+      .card { padding: 8px; border-radius: 14px; }
+    }
+
+    .card-preview-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 245px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      .card-preview-wrap { max-height: 180px; }
+    }
+
+    .card-preview-wrap iframe {
+      width: 300%;
+      height: 300%;
+      transform: scale(0.3333);
+      transform-origin: top left;
+      border: none;
+      pointer-events: none;
+      background: #fff;
+    }
+
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.32), transparent 55%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .card-preview-wrap:hover .preview-overlay { opacity: 1; }
+
+    .preview-pill {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-cat-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      color: var(--text-main);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      max-width: calc(100% - 16px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      padding: 10px 2px 2px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .card h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-tag {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .desc {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .card-actions .btn-grow {
+      flex: 1;
+      padding: 7px 8px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .card h4 { font-size: 0.82rem; }
+      .price-tag { font-size: 0.68rem; padding: 2px 6px; }
+      .desc { font-size: 0.72rem; }
+      .card-actions .btn-grow { padding: 6px; font-size: 0.72rem; }
+      .card-actions .btn-icon { width: 30px; height: 30px; }
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+    .empty-state p { margin-bottom: 12px; font-size: 0.92rem; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .preview-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 900px;
+      height: 88vh;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .preview-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+    }
+    .preview-header strong {
+      font-size: 0.96rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .preview-box iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .modal-head h3 { font-size: 1.05rem; font-weight: 700; }
+
+    /* Crush Answers */
+    .answers-btn {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+    .answers-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .answers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .answer-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .answer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .answer-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent-hover);
+    }
+    .answer-time {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .answer-body {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .answer-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 70px;
+      right: 16px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+    }
+    .toast {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-main);
+      animation: fadeToast 0.2s ease;
+    }
+    .toast.error { border-left-color: var(--danger); color: var(--danger); }
+    .toast.success { border-left-color: var(--success); }
+    @keyframes fadeToast {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
 
-    <div class="card-container">
-        
-        <!-- STEP 1 -->
-        <div class="interactive-card step active" id="step-1">
-            <img class="gif-box" src="https://media.tenor.com/2Jl1X7xa6UYAAAAi/bubu-dudu-eyes.gif" alt="Cute Gif 1">
-            <h2><b>ပြန်ချစ်ပါတော့လား နွေးထွေးပေးချင်ပြီ… 💕</b></h2>
-            <div class="btn-group">
-                <button class="btn-yes" onclick="nextStep(2)">Yes</button>
-                <div class="btn-no-wrapper" id="btn-no-1-wrapper">
-                    <button class="btn-no" id="btn-no-1" onclick="handleNo1()">No</button>
-                </div>
-            </div>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo-wrap" id="header-logo-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <span class="brand-name" id="header-site-name">Epostcard MM</span>
+        <span id="admin-badge" class="badge-admin hidden">Admin</span>
+      </div>
+
+      <div class="user-area">
+        <span id="user-email" class="user-email"></span>
+        <button type="button" id="btn-admin-toggle" class="btn-outline hidden" title="Admin Control Panel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>စီမံရန်</span>
+        </button>
+        <button type="button" id="btn-answers" class="btn-outline answers-btn hidden" title="Crush အဖြေများကြည့်ရန်">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>အဖြေများ</span>
+          <span id="answers-count" class="answers-badge">0</span>
+        </button>
+        <button type="button" id="btn-login" class="btn-primary">Gmail Login</button>
+        <button type="button" id="btn-logout" class="btn-outline hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-content">
+
+    <!-- Collapsible Admin Control Panel -->
+    <section id="admin-panel-wrap">
+      <div class="panel-card">
+        <div class="admin-panel-header">
+          <div class="admin-tabs" role="tablist">
+            <button type="button" class="admin-tab-btn active" data-tab="tab-upload">Template တင်ရန်</button>
+            <button type="button" class="admin-tab-btn" data-tab="tab-branding">Logo &amp; Name</button>
+            <button type="button" class="admin-tab-btn" data-tab="tab-telegram">Telegram Info</button>
+          </div>
+          <button type="button" id="btn-hide-admin" class="btn-outline btn-icon" title="ပိတ်မည်">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
 
-        <!-- STEP 2 -->
-        <div class="interactive-card step" id="step-2">
-            <img class="gif-box" src="https://media.tenor.com/D6HDHJLAqb4AAAAi/dudu-bubu-dudu.gif" alt="Cute Gif 2">
-            <h2><b>တကယ် အမြဲတမ်း ချစ်ပေးမှာလား… 🥺</b></h2>
-            <div class="btn-group" id="btn-container-2">
-                <button class="btn-yes" onclick="nextStep(3)">Yes</button>
-                <div class="btn-no-wrapper" id="btn-no-2-wrapper" onmouseover="moveNoButton(event)" onclick="moveNoButton(event)" ontouchstart="moveNoButton(event)">
-                    <button class="btn-no" id="btn-no-2">No</button>
-                </div>
+        <!-- Tab 1: Upload Template -->
+        <div id="tab-upload" class="admin-tab-pane active">
+          <div class="pane-title-row">
+            <h3>HTML Template အသစ်တင်ရန်</h3>
+          </div>
+          <form id="upload-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="tpl-title">Template အမည်</label>
+                <input type="text" id="tpl-title" placeholder="ဥပမာ - Anniversary Card" required />
+              </div>
+              <div class="field">
+                <label for="tpl-category-select">Category</label>
+                <select id="tpl-category-select">
+                  <option value="Love & Romantic">Love &amp; Romantic</option>
+                  <option value="Anniversary">Anniversary</option>
+                  <option value="Birthday">Birthday</option>
+                  <option value="Wedding">Wedding</option>
+                  <option value="Invitation">Invitation</option>
+                  <option value="Gift & Greeting">Gift &amp; Greeting</option>
+                  <option value="Other">Other</option>
+                  <option value="__custom__">+ Custom Category...</option>
+                </select>
+              </div>
+              <div class="field hidden" id="tpl-category-custom-wrap">
+                <label for="tpl-category-custom">Custom Category အမည်</label>
+                <input type="text" id="tpl-category-custom" placeholder="Category အသစ်ရိုက်ထည့်ပါ" />
+              </div>
+              <div class="field">
+                <label for="tpl-price">ဈေးနှုန်း (MMK)</label>
+                <input type="text" id="tpl-price" placeholder="ဥပမာ - 5,000 MMK" required />
+              </div>
+              <div class="field">
+                <label for="tpl-file">HTML File ရွေးရန် (.html)</label>
+                <input type="file" id="tpl-file" accept=".html" required />
+              </div>
             </div>
+            <div class="field">
+              <label for="tpl-desc">အကြောင်းအရာ အကျဉ်း</label>
+              <input type="text" id="tpl-desc" placeholder="Template အကြောင်း အတိုချုပ်ရေးပါ" />
+            </div>
+            <button type="submit" id="btn-upload" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Upload တင်မည်
+            </button>
+          </form>
         </div>
 
-        <!-- STEP 3 -->
-        <div class="interactive-card step" id="step-3">
-            <img class="gif-box" src="https://media.tenor.com/Lgr_6-nkvnUAAAAi/casal-dudu.gif" alt="Cute Gif 3">
-            <h2><b>တကယ်ကြီး အဖြေပြန်ပေးလိုက်တာလား? 💖</b></h2>
-            <div class="btn-group">
-                <button class="btn-yes" id="btn-yes-3" onclick="nextStep('falling')">Yes</button>
-                <div class="btn-no-wrapper" id="btn-no-3-wrapper">
-                    <button class="btn-no" id="btn-no-3" onclick="handleNo3()">No</button>
-                </div>
+        <!-- Tab 2: Website Logo & Name Settings -->
+        <div id="tab-branding" class="admin-tab-pane">
+          <div class="pane-title-row">
+            <h3>Website Logo နှင့် Name ပြောင်းလဲရန်</h3>
+            <span id="branding-status" class="status-pill status-ok">Default</span>
+          </div>
+          <form id="branding-form">
+            <div class="logo-edit-row">
+              <div class="logo-preview-box" id="branding-logo-preview">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+              </div>
+              <div style="flex:1; min-width: 200px;">
+                <label for="brand-logo-file">Website Logo ပုံတင်ရန် (PNG / JPG / SVG)</label>
+                <input type="file" id="brand-logo-file" accept="image/*" style="margin-top:6px;" />
+              </div>
+              <button type="button" id="btn-clear-logo" class="btn-outline">Logo ဖျက်မည်</button>
             </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="brand-name-input">Website Name</label>
+                <input type="text" id="brand-name-input" placeholder="ဥပမာ - Epostcard MM" required />
+              </div>
+              <div class="field">
+                <label for="brand-logo-url">သို့မဟုတ် Logo Image URL (Optional)</label>
+                <input type="text" id="brand-logo-url" placeholder="https://..." />
+              </div>
+            </div>
+            <button type="submit" id="btn-save-branding" class="btn-primary">Website Info သိမ်းမည်</button>
+          </form>
         </div>
 
-        <!-- STEP 3.5: FALLING GIF STEP -->
-        <div class="step" id="step-falling" style="width: 100%;">
-            <div class="falling-envelope-container" onclick="openLetter()">
-                <!-- Frame-less Transparent Envelope GIF -->
-                <img class="no-frame-gif" src="https://i.ibb.co/JWycnnh9/pngegg.png" alt="Falling Envelope GIF">
-                <div class="tap-hint-badge">✉️ ePostcard For You ✨</div>
+        <!-- Tab 3: Telegram Info Settings -->
+        <div id="tab-telegram" class="admin-tab-pane">
+          <div class="pane-title-row">
+            <h3>Admin Telegram Info သတ်မှတ်ရန်</h3>
+            <span id="tg-status" class="status-pill status-warn">မထည့်ရသေးပါ</span>
+          </div>
+          <form id="telegram-form">
+            <div class="field">
+              <label for="tg-link">Admin Telegram Username သို့မဟုတ် Link (ဥပမာ - @epostcardmm သို့မဟုတ် https://t.me/epostcardmm)</label>
+              <input type="text" id="tg-link" placeholder="@username သို့မဟုတ် https://t.me/username" required />
             </div>
+            <button type="submit" id="btn-save-tg" class="btn-primary">Telegram Info သိမ်းမည်</button>
+          </form>
         </div>
+      </div>
+    </section>
 
-        <!-- STEP 4 (Love Letter Paper Card) -->
-        <div class="step" id="step-4" style="width: 100%;">
-            <div class="paper-letter-wrapper paper-letter-pop">
-                <div class="paper-sheet">
-                    <div class="paperclip"></div>
-
-                    <div class="letter-content">
-                        <div class="letter-title">💌 ချစ်ရပါသော… 💌</div>
-                        <p>ဒီကမ္ဘာပေါ်မှာ လူတွေအများကြီးရှိတဲ့ထဲကမှ မင်းနဲ့ဆုံတွေ့ခွင့်ရခဲ့တာဟာ ငါ့အတွက်တော့ အလှပဆုံးသော ကံကြမ္မာတစ်ခုပါပဲ။</p>
-                        <br>
-                        <p>အမြဲတမ်း ပျော်ရွှင်အောင်ထားပေးမယ်လို့ ကတိမပေးနိုင်ရင်တောင်မှ မင်းဝမ်းနည်းတဲ့အခါတိုင်း သို့မဟုတ် ခက်ခဲတဲ့အချိန်တိုင်းမှာ အနားမှာ အမြဲရှိနေပေးမယ့်သူတစ်ယောက် ဖြစ်ပါရစေ။</p>
-                        <br>
-                        <p>အမြဲတမ်း ချစ်နေမှာပါ… 🌹✨</p>
-                        
-                        <div class="letter-signature">
-                            love you so much❤️
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Catalog Header, Search & Category Filter -->
+    <div class="catalog-controls">
+      <div class="catalog-top">
+        <div class="catalog-title-group">
+          <h2 class="section-title">Template များ</h2>
+          <button type="button" id="btn-quick-upload" class="btn-primary hidden" style="padding:6px 12px; font-size:0.78rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            အသစ်တင်မည်
+          </button>
         </div>
-
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="search-input" placeholder="Template ရှာရန်..." />
+        </div>
+      </div>
+      <div id="category-bar" class="category-bar"></div>
     </div>
 
-    <script>
-        // ဤနေရာတွင် သင့် Gmail လိပ်စာကို အစားထိုးထည့်ပါ
-        const TARGET_EMAIL = "giftweb6@gmail.com";
+    <!-- Templates Grid -->
+    <div id="template-list" class="grid">
+      <p style="color:var(--text-muted); font-size:0.9rem;">Template များ ဖွင့်နေပါသည်...</p>
+    </div>
+  </main>
 
-        const warnings = [
-            "⚠️ No နှိပ်လို့ မရပါဘူးနော်!",
-            "⚠️ Yes ပဲ နှိပ်ပါ! 🥺",
-            "⚠️ No ကို နှိပ်ခွင့် မရှိပါဘူး! 💖",
-            "⚠️ တကယ်ကြီး No နှိပ်မှာလား? 😭"
-        ];
+  <!-- Full Screen Live Preview Modal -->
+  <div id="preview-modal" class="modal-backdrop">
+    <div class="preview-box">
+      <div class="preview-header">
+        <strong id="preview-title">Live Preview</strong>
+        <div style="display:flex; gap:8px; flex-shrink:0;">
+          <button type="button" id="preview-order-btn" class="btn-primary">Order တင်မည်</button>
+          <button type="button" id="close-preview" class="btn-outline">ပိတ်မည်</button>
+        </div>
+      </div>
+      <iframe id="preview-frame" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+    </div>
+  </div>
 
-        function getRandomWarning() {
-            return warnings[Math.floor(Math.random() * warnings.length)];
+  <!-- Order Confirmation Modal -->
+  <div id="order-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Telegram မှတစ်ဆင့် Order တင်မည်</h3>
+        <button type="button" id="close-order-x" class="btn-outline btn-icon" title="ပိတ်မည်">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="order-tpl-name" style="color:var(--accent-hover); font-weight:700; margin-bottom:14px; font-size:0.9rem;"></p>
+      <form id="order-form">
+        <div class="field">
+          <label for="order-note">ထည့်သွင်းလိုသည့် နာမည် / ရက်စွဲ / မှတ်ချက်</label>
+          <textarea id="order-note" rows="3" placeholder="ဥပမာ - မောင်မောင် နဲ့ မမ အတွက် 2-4-2023 ရက်စွဲနဲ့ လုပ်ချင်ပါတယ်..." required></textarea>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" id="close-order" class="btn-outline">မလုပ်တော့ပါ</button>
+          <button type="submit" class="btn-primary">Admin Telegram ဆီသွားမည်</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Existing Template Modal (Admin Only) -->
+  <div id="edit-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Template ပြန်လည်ပြင်ဆင်ရန်</h3>
+        <button type="button" id="close-edit-x" class="btn-outline btn-icon" title="ပိတ်မည်">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="edit-form">
+        <input type="hidden" id="edit-tpl-id" />
+        <div class="field">
+          <label for="edit-tpl-title">Template အမည်</label>
+          <input type="text" id="edit-tpl-title" required />
+        </div>
+        <div class="field">
+          <label for="edit-tpl-category-select">Category</label>
+          <select id="edit-tpl-category-select">
+            <option value="Love & Romantic">Love &amp; Romantic</option>
+            <option value="Anniversary">Anniversary</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Wedding">Wedding</option>
+            <option value="Invitation">Invitation</option>
+            <option value="Gift & Greeting">Gift &amp; Greeting</option>
+            <option value="Other">Other</option>
+            <option value="__custom__">+ Custom Category...</option>
+          </select>
+        </div>
+        <div class="field hidden" id="edit-tpl-category-custom-wrap">
+          <label for="edit-tpl-category-custom">Custom Category အမည်</label>
+          <input type="text" id="edit-tpl-category-custom" placeholder="Category အသစ်ရိုက်ထည့်ပါ" />
+        </div>
+        <div class="field">
+          <label for="edit-tpl-price">ဈေးနှုန်း (MMK)</label>
+          <input type="text" id="edit-tpl-price" required />
+        </div>
+        <div class="field">
+          <label for="edit-tpl-desc">အကြောင်းအရာ အကျဉ်း</label>
+          <textarea id="edit-tpl-desc" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="edit-tpl-file">HTML File အသစ်လဲလိုပါက ရွေးပါ (မရွေးပါက ယခင်ဖိုင်အတိုင်း ရှိနေမည်)</label>
+          <input type="file" id="edit-tpl-file" accept=".html" />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" id="close-edit" class="btn-outline">မလုပ်တော့ပါ</button>
+          <button type="submit" id="btn-save-edit" class="btn-primary">ပြင်ဆင်မှု သိမ်းမည်</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- In-page Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-head">
+        <h3>အတည်ပြုပါ</h3>
+      </div>
+      <p id="confirm-message" style="color:var(--text-muted); font-size:0.9rem; line-height:1.5; margin-bottom:18px;"></p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" id="confirm-cancel" class="btn-outline">မလုပ်တော့ပါ</button>
+        <button type="button" id="confirm-ok" class="btn-danger-solid" style="padding:8px 16px;">ဖျက်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Crush Answers Modal (Matched by Logged-in Gmail) -->
+  <div id="answers-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-head">
+        <div>
+          <h3>ဝင်ရောက်ထားသော အဖြေများ</h3>
+          <p id="answers-owner-email" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btn-refresh-answers" class="btn-outline btn-icon" title="ပြန်စစ်မည်">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </button>
+          <button type="button" id="close-answers-x" class="btn-outline btn-icon" title="ပိတ်မည်">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="answers-list" class="answers-list">
+        <p style="color:var(--text-muted); font-size:0.86rem;">Loading...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyABLyugUYZYqMD_oKzIfOb96I_1XCAxcac",
+      authDomain: "epostcard-order.firebaseapp.com",
+      projectId: "epostcard-order",
+      storageBucket: "epostcard-order.firebasestorage.app",
+      messagingSenderId: "1022837822401",
+      appId: "1:1022837822401:web:6a7f40cf77cc9e3fc7d540",
+      measurementId: "G-RBZKELP0ZZ"
+    };
+
+    const ADMIN_EMAIL = "kyikhantkyaw167298@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let isAdminUser = false;
+    let allTemplates = [];
+    let activeCategory = "All";
+    let searchQuery = "";
+    let selectedTemplate = null;
+    let pendingOrderAfterLogin = null;
+    let adminTelegramUrl = "";
+    let currentSiteLogo = "";
+    let currentSiteName = "Epostcard MM";
+
+    // Elements
+    const adminPanelWrap = document.getElementById("admin-panel-wrap");
+    const btnAdminToggle = document.getElementById("btn-admin-toggle");
+    const btnQuickUpload = document.getElementById("btn-quick-upload");
+    const adminBadge = document.getElementById("admin-badge");
+    const userEmailEl = document.getElementById("user-email");
+    const btnLogin = document.getElementById("btn-login");
+    const btnLogout = document.getElementById("btn-logout");
+    const btnAnswers = document.getElementById("btn-answers");
+    const answersCountEl = document.getElementById("answers-count");
+    const templateListEl = document.getElementById("template-list");
+    const categoryBarEl = document.getElementById("category-bar");
+    const searchInputEl = document.getElementById("search-input");
+    const tgStatusEl = document.getElementById("tg-status");
+    const brandingStatusEl = document.getElementById("branding-status");
+
+    // Toast Helper
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(14px)";
+        setTimeout(() => toast.remove(), 200);
+      }, 3200);
+    }
+
+    // Confirm Modal Helper
+    function askConfirm(message) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById("confirm-modal");
+        document.getElementById("confirm-message").textContent = message;
+        modal.classList.add("open");
+
+        const onOk = () => { cleanup(); resolve(true); };
+        const onCancel = () => { cleanup(); resolve(false); };
+        const cleanup = () => {
+          modal.classList.remove("open");
+          document.getElementById("confirm-ok").removeEventListener("click", onOk);
+          document.getElementById("confirm-cancel").removeEventListener("click", onCancel);
+        };
+
+        document.getElementById("confirm-ok").addEventListener("click", onOk);
+        document.getElementById("confirm-cancel").addEventListener("click", onCancel);
+      });
+    }
+
+    // Admin Panel Toggle & Tabs
+    function setAdminPanelOpen(open, tabId = null) {
+      adminPanelWrap.classList.toggle("open", open);
+      btnAdminToggle.classList.toggle("active", open);
+      if (tabId) {
+        switchAdminTab(tabId);
+        if (open) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function switchAdminTab(tabId) {
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".admin-tab-pane").forEach((pane) => {
+        pane.classList.toggle("active", pane.id === tabId);
+      });
+    }
+
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchAdminTab(btn.dataset.tab));
+    });
+
+    btnAdminToggle.addEventListener("click", () => {
+      const willOpen = !adminPanelWrap.classList.contains("open");
+      setAdminPanelOpen(willOpen);
+    });
+    btnQuickUpload.addEventListener("click", () => setAdminPanelOpen(true, "tab-upload"));
+    document.getElementById("btn-hide-admin").addEventListener("click", () => setAdminPanelOpen(false));
+
+    // Custom Category Toggle (Upload & Edit)
+    function bindCategorySelect(selectId, wrapId) {
+      const sel = document.getElementById(selectId);
+      const wrap = document.getElementById(wrapId);
+      sel.addEventListener("change", () => {
+        wrap.classList.toggle("hidden", sel.value !== "__custom__");
+      });
+    }
+    bindCategorySelect("tpl-category-select", "tpl-category-custom-wrap");
+    bindCategorySelect("edit-tpl-category-select", "edit-tpl-category-custom-wrap");
+
+    function resolveCategoryValue(selectId, customInputId) {
+      const sel = document.getElementById(selectId).value;
+      if (sel === "__custom__") {
+        const customVal = document.getElementById(customInputId).value.trim();
+        return customVal || "Other";
+      }
+      return sel || "Other";
+    }
+
+    // Login / Logout
+    const handleLogin = async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        showToast("Login Error: " + err.message, "error");
+      }
+    };
+    btnLogin.addEventListener("click", handleLogin);
+    btnLogout.addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      isAdminUser = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+
+      if (user) {
+        btnLogin.classList.add("hidden");
+        btnLogout.classList.remove("hidden");
+        btnAnswers.classList.remove("hidden");
+        userEmailEl.textContent = user.email;
+        btnAdminToggle.classList.toggle("hidden", !isAdminUser);
+        btnQuickUpload.classList.toggle("hidden", !isAdminUser);
+        adminBadge.classList.toggle("hidden", !isAdminUser);
+        if (!isAdminUser) setAdminPanelOpen(false);
+
+        if (pendingOrderAfterLogin) {
+          const tpl = pendingOrderAfterLogin;
+          pendingOrderAfterLogin = null;
+          openOrderModal(tpl);
         }
+      } else {
+        btnLogin.classList.remove("hidden");
+        btnLogout.classList.add("hidden");
+        btnAnswers.classList.add("hidden");
+        answersCountEl.textContent = "0";
+        btnAdminToggle.classList.add("hidden");
+        btnQuickUpload.classList.add("hidden");
+        setAdminPanelOpen(false);
+        adminBadge.classList.add("hidden");
+        userEmailEl.textContent = "";
+      }
 
-        // FormSubmit မှတစ်ဆင့် Gmail ထဲသို့ Data တိုက်ရိုက်ပို့ပေးမည့် API Function
-        function sendNotification(userResponse, stepName) {
-            fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    _subject: `💌 Crush Surprise: ${stepName}`,
-                    Step: stepName,
-                    Answer: userResponse,
-                    Timestamp: new Date().toLocaleString()
-                })
-            }).catch(error => console.log("Error sending notification:", error));
+      await Promise.all([
+        loadBranding(isAdminUser),
+        loadTelegramLink(isAdminUser),
+        loadTemplates(),
+        user ? loadCrushAnswers() : Promise.resolve()
+      ]);
+    });
+
+    // Website Branding (Logo & Name)
+    function applyBrandingToUI(name, logo) {
+      const finalName = (name || "Epostcard MM").trim();
+      currentSiteName = finalName;
+      currentSiteLogo = logo || "";
+
+      document.title = `${finalName} — Template Store`;
+      document.getElementById("header-site-name").textContent = finalName;
+
+      const defaultSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>`;
+      const headerLogoWrap = document.getElementById("header-logo-wrap");
+      const previewLogoBox = document.getElementById("branding-logo-preview");
+
+      if (currentSiteLogo) {
+        headerLogoWrap.innerHTML = `<img src="${escapeAttr(currentSiteLogo)}" alt="Logo" />`;
+        previewLogoBox.innerHTML = `<img src="${escapeAttr(currentSiteLogo)}" alt="Logo" />`;
+      } else {
+        headerLogoWrap.innerHTML = defaultSvg;
+        previewLogoBox.innerHTML = defaultSvg;
+      }
+    }
+
+    async function loadBranding(isAdmin) {
+      try {
+        const snap = await getDoc(doc(db, "settings", "branding"));
+        if (snap.exists()) {
+          const d = snap.data();
+          applyBrandingToUI(d.siteName, d.siteLogo);
+          if (isAdmin) {
+            document.getElementById("brand-name-input").value = d.siteName || "Epostcard MM";
+            document.getElementById("brand-logo-url").value = d.siteLogo && !d.siteLogo.startsWith("data:") ? d.siteLogo : "";
+            brandingStatusEl.textContent = "Updated";
+            brandingStatusEl.className = "status-pill status-ok";
+          }
+        } else {
+          applyBrandingToUI("Epostcard MM", "");
+          if (isAdmin) {
+            document.getElementById("brand-name-input").value = "Epostcard MM";
+          }
         }
+      } catch (err) {
+        console.error("Load branding error:", err);
+      }
+    }
 
-        // Display Popup above the wrapper element
-        let popupTimer;
-        function showPopupWarning(wrapperId) {
-            const wrapper = document.getElementById(wrapperId);
-            if (!wrapper) return;
-            
-            const oldPopup = wrapper.querySelector('.popup-warning');
-            if (oldPopup) oldPopup.remove();
+    function compressLogoFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (file.type === "image/svg+xml") {
+            resolve(reader.result);
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const size = 160;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const scale = Math.max(size / img.width, size / img.height);
+            const x = (size - img.width * scale) / 2;
+            const y = (size - img.height * scale) / 2;
+            ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+            resolve(canvas.toDataURL("image/png", 0.9));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
-            const popup = document.createElement('div');
-            popup.className = 'popup-warning';
-            popup.innerText = getRandomWarning();
-            wrapper.appendChild(popup);
+    document.getElementById("brand-logo-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressLogoFile(file);
+        currentSiteLogo = dataUrl;
+        document.getElementById("brand-logo-url").value = "";
+        applyBrandingToUI(document.getElementById("brand-name-input").value || currentSiteName, currentSiteLogo);
+      } catch (err) {
+        showToast("Logo ပုံဖတ်မရပါ: " + err.message, "error");
+      }
+    });
 
-            clearTimeout(popupTimer);
-            popupTimer = setTimeout(() => {
-                popup.remove();
-            }, 1200);
-        }
+    document.getElementById("btn-clear-logo").addEventListener("click", () => {
+      currentSiteLogo = "";
+      document.getElementById("brand-logo-file").value = "";
+      document.getElementById("brand-logo-url").value = "";
+      applyBrandingToUI(document.getElementById("brand-name-input").value || currentSiteName, "");
+    });
 
-        // Step 1: Show Popup Warning then transform No to Yes
-        function handleNo1() {
-            showPopupWarning('btn-no-1-wrapper');
-            const noBtn = document.getElementById('btn-no-1');
-            noBtn.innerText = 'Yes';
-            noBtn.className = 'btn-yes';
-            noBtn.onclick = function() {
-                nextStep(2);
-            };
-        }
+    document.getElementById("branding-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser) return;
 
-        // Navigate between Steps & Send Gmail Notifications
-        function nextStep(stepTarget) {
-            document.querySelectorAll('.step').forEach(step => {
-                step.classList.remove('active');
-            });
-            
-            const targetElement = document.getElementById(`step-${stepTarget}`);
-            if (targetElement) {
-                targetElement.classList.add('active');
+      const nameVal = document.getElementById("brand-name-input").value.trim() || "Epostcard MM";
+      const urlInput = document.getElementById("brand-logo-url").value.trim();
+      const logoToSave = urlInput ? urlInput : currentSiteLogo;
+
+      const btn = document.getElementById("btn-save-branding");
+      btn.disabled = true;
+      btn.textContent = "သိမ်းနေပါသည်...";
+
+      try {
+        await setDoc(doc(db, "settings", "branding"), {
+          siteName: nameVal,
+          siteLogo: logoToSave,
+          updatedAt: serverTimestamp()
+        });
+        applyBrandingToUI(nameVal, logoToSave);
+        brandingStatusEl.textContent = "Saved";
+        brandingStatusEl.className = "status-pill status-ok";
+        showToast("Website Logo & Name သိမ်းဆည်းပြီးပါပြီ!", "success");
+      } catch (err) {
+        showToast("Save Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Website Info သိမ်းမည်";
+      }
+    });
+
+    // Normalize Telegram Link
+    function formatTelegramUrl(raw) {
+      const val = raw.trim();
+      if (!val) return "";
+      if (val.startsWith("@")) return "https://t.me/" + val.slice(1);
+      if (!val.startsWith("http://") && !val.startsWith("https://")) {
+        return "https://t.me/" + val.replace(/^t\.me\//i, "");
+      }
+      return val;
+    }
+
+    async function loadTelegramLink(isAdmin) {
+      try {
+        const snap = await getDoc(doc(db, "settings", "telegram"));
+        if (snap.exists()) {
+          const rawLink = snap.data().teleLink || "";
+          adminTelegramUrl = formatTelegramUrl(rawLink);
+          if (isAdmin) {
+            document.getElementById("tg-link").value = rawLink;
+            if (adminTelegramUrl) {
+              tgStatusEl.textContent = "ချိတ်ဆက်ပြီးပါပြီ";
+              tgStatusEl.className = "status-pill status-ok";
             }
+          }
+        }
+      } catch (err) {
+        console.error("Load Telegram link error:", err);
+      }
+    }
 
-            if (stepTarget === 2) {
-                sendNotification("Yes", "Step 1 (ပြန်ချစ်ပါတော့လား)");
-            } else if (stepTarget === 3) {
-                sendNotification("Yes", "Step 2 (တကယ် အမြဲတမ်း ချစ်ပေးမှာလား)");
-            } else if (stepTarget === 'falling') {
-                sendNotification("Yes", "Step 3 (တကယ်ကြီး အဖြေပြန်ပေးလိုက်တာလား)");
-            }
+    document.getElementById("telegram-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser) return;
 
-            // Step 2 မဟုတ်တော့ပါက ပြေးနေသည့် No ခလုတ်အား ဖျောက်ပေးပါမည်
-            if (stepTarget !== 2) {
-                const no2Wrapper = document.getElementById('btn-no-2-wrapper');
-                if (no2Wrapper) {
-                    no2Wrapper.style.display = 'none';
-                }
+      const rawLink = document.getElementById("tg-link").value.trim();
+      const btnSave = document.getElementById("btn-save-tg");
+      btnSave.disabled = true;
+      btnSave.textContent = "သိမ်းနေပါသည်...";
+
+      try {
+        await setDoc(doc(db, "settings", "telegram"), {
+          teleLink: rawLink,
+          updatedAt: serverTimestamp()
+        });
+        adminTelegramUrl = formatTelegramUrl(rawLink);
+        tgStatusEl.textContent = "ချိတ်ဆက်ပြီးပါပြီ";
+        tgStatusEl.className = "status-pill status-ok";
+        showToast("Admin Telegram Info သိမ်းဆည်းပြီးပါပြီ!", "success");
+      } catch (err) {
+        showToast("Save Error: " + err.message, "error");
+      } finally {
+        btnSave.disabled = false;
+        btnSave.textContent = "Telegram Info သိမ်းမည်";
+      }
+    });
+
+    // Upload New HTML Template
+    document.getElementById("upload-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser) return;
+
+      const title = document.getElementById("tpl-title").value.trim();
+      const category = resolveCategoryValue("tpl-category-select", "tpl-category-custom");
+      const price = document.getElementById("tpl-price").value.trim();
+      const desc = document.getElementById("tpl-desc").value.trim();
+      const file = document.getElementById("tpl-file").files[0];
+
+      if (!file) return;
+      if (file.size > 900 * 1024) {
+        showToast("HTML ဖိုင်အရွယ်အစား 900KB ထက် ကျော်နေပါသည်။ ဖိုင်ဆိုဒ်လျှော့ပြီး ပြန်တင်ပါ။", "error");
+        return;
+      }
+
+      const btnUpload = document.getElementById("btn-upload");
+      btnUpload.disabled = true;
+      btnUpload.textContent = "တင်နေပါသည်...";
+
+      try {
+        const htmlContent = await file.text();
+        await addDoc(collection(db, "templates"), {
+          title,
+          category,
+          price,
+          desc,
+          htmlContent,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        document.getElementById("tpl-category-custom-wrap").classList.add("hidden");
+        showToast("Template အသစ်တင်ပြီးပါပြီ!", "success");
+        await loadTemplates();
+      } catch (err) {
+        showToast("Upload Error: " + err.message, "error");
+      } finally {
+        btnUpload.disabled = false;
+        btnUpload.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Upload တင်မည်`;
+      }
+    });
+
+    // Load Templates from Firestore
+    async function loadTemplates() {
+      templateListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Template များ ဖွင့်နေပါသည်...</p>`;
+      try {
+        const q = query(collection(db, "templates"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+
+        allTemplates = [];
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          allTemplates.push({
+            id: docSnap.id,
+            title: data.title || "Untitled",
+            category: data.category || "Other",
+            price: data.price || "",
+            desc: data.desc || "",
+            htmlContent: data.htmlContent || ""
+          });
+        });
+
+        renderCategoryBar();
+        renderTemplateGrid();
+      } catch (err) {
+        templateListEl.innerHTML = `<p style="color:var(--danger); font-size:0.9rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    // Category Filter Bar
+    function renderCategoryBar() {
+      const counts = { All: allTemplates.length };
+      allTemplates.forEach((tpl) => {
+        const cat = tpl.category || "Other";
+        counts[cat] = (counts[cat] || 0) + 1;
+      });
+
+      const categories = ["All", ...Object.keys(counts).filter((c) => c !== "All")];
+      if (!categories.includes(activeCategory)) activeCategory = "All";
+
+      categoryBarEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-pill ${activeCategory === cat ? "active" : ""}`;
+        btn.innerHTML = `${escapeHtml(cat)} <span class="cat-count">(${counts[cat] || 0})</span>`;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderCategoryBar();
+          renderTemplateGrid();
+        });
+        categoryBarEl.appendChild(btn);
+      });
+    }
+
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderTemplateGrid();
+    });
+
+    function renderTemplateGrid() {
+      const filtered = allTemplates.filter((tpl) => {
+        const matchCat = activeCategory === "All" || tpl.category === activeCategory;
+        const matchSearch =
+          !searchQuery ||
+          tpl.title.toLowerCase().includes(searchQuery) ||
+          tpl.desc.toLowerCase().includes(searchQuery) ||
+          tpl.category.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        templateListEl.innerHTML = `
+          <div class="empty-state">
+            <p>Template များ မတွေ့ရှိပါ။</p>
+            ${(activeCategory !== "All" || searchQuery) ? `<button type="button" id="btn-reset-filter" class="btn-outline">အားလုံးပြန်ကြည့်မည်</button>` : ""}
+          </div>
+        `;
+        const resetBtn = document.getElementById("btn-reset-filter");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            activeCategory = "All";
+            searchQuery = "";
+            searchInputEl.value = "";
+            renderCategoryBar();
+            renderTemplateGrid();
+          });
+        }
+        return;
+      }
+
+      templateListEl.innerHTML = "";
+      filtered.forEach((tpl) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-preview-wrap" title="အပြည့်အစုံ အစမ်းကြည့်ရန် နှိပ်ပါ">
+            <iframe sandbox="allow-scripts" loading="lazy"></iframe>
+            <span class="card-cat-badge">${escapeHtml(tpl.category)}</span>
+            <div class="preview-overlay">
+              <span class="preview-pill">အစမ်းကြည့်မည်</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-top">
+                <h4>${escapeHtml(tpl.title)}</h4>
+                <span class="price-tag">${escapeHtml(tpl.price)}</span>
+              </div>
+              <p class="desc">${escapeHtml(tpl.desc || "Interactive HTML Template")}</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-outline btn-grow btn-preview">ကြည့်မည်</button>
+              <button type="button" class="btn-primary btn-grow btn-order-act">Order</button>
+              ${isAdminUser ? `
+                <button type="button" class="btn-outline btn-icon btn-edit" title="Template ပြင်ဆင်မည်">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </button>
+                <button type="button" class="btn-danger btn-icon btn-delete" title="Template ဖျက်မည်">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+
+        card.querySelector("iframe").srcdoc = tpl.htmlContent;
+        card.querySelector(".card-preview-wrap").addEventListener("click", () => openPreview(tpl));
+        card.querySelector(".btn-preview").addEventListener("click", () => openPreview(tpl));
+        card.querySelector(".btn-order-act").addEventListener("click", () => initiateOrder(tpl));
+
+        if (isAdminUser) {
+          card.querySelector(".btn-edit").addEventListener("click", () => openEditModal(tpl));
+          card.querySelector(".btn-delete").addEventListener("click", async () => {
+            const ok = await askConfirm(`"${tpl.title}" ကို ဖျက်မှာ သေချာပါသလား?`);
+            if (ok) {
+              try {
+                await deleteDoc(doc(db, "templates", tpl.id));
+                showToast("Template ကို ဖျက်ပြီးပါပြီ", "success");
+                await loadTemplates();
+              } catch (err) {
+                showToast("Delete Error: " + err.message, "error");
+              }
             }
+          });
         }
 
-        // Step 3.5 -> Step 4 Transition (Opens Letter with Pop-in animation)
-        function openLetter() {
-            sendNotification("Opened Letter", "Step 4 (စာလွှာဖွင့်ကြည့်လိုက်သည်)");
-            nextStep(4);
+        templateListEl.appendChild(card);
+      });
+    }
+
+    // Edit Existing Template Modal
+    const editModal = document.getElementById("edit-modal");
+
+    function openEditModal(tpl) {
+      document.getElementById("edit-tpl-id").value = tpl.id;
+      document.getElementById("edit-tpl-title").value = tpl.title;
+      document.getElementById("edit-tpl-price").value = tpl.price;
+      document.getElementById("edit-tpl-desc").value = tpl.desc || "";
+      document.getElementById("edit-tpl-file").value = "";
+
+      const sel = document.getElementById("edit-tpl-category-select");
+      const customWrap = document.getElementById("edit-tpl-category-custom-wrap");
+      const customInput = document.getElementById("edit-tpl-category-custom");
+      const options = Array.from(sel.options).map((o) => o.value);
+
+      if (options.includes(tpl.category)) {
+        sel.value = tpl.category;
+        customWrap.classList.add("hidden");
+        customInput.value = "";
+      } else {
+        sel.value = "__custom__";
+        customWrap.classList.remove("hidden");
+        customInput.value = tpl.category;
+      }
+
+      editModal.classList.add("open");
+    }
+
+    function closeEditModal() {
+      editModal.classList.remove("open");
+    }
+    document.getElementById("close-edit").addEventListener("click", closeEditModal);
+    document.getElementById("close-edit-x").addEventListener("click", closeEditModal);
+
+    document.getElementById("edit-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser) return;
+
+      const id = document.getElementById("edit-tpl-id").value;
+      const title = document.getElementById("edit-tpl-title").value.trim();
+      const category = resolveCategoryValue("edit-tpl-category-select", "edit-tpl-category-custom");
+      const price = document.getElementById("edit-tpl-price").value.trim();
+      const desc = document.getElementById("edit-tpl-desc").value.trim();
+      const file = document.getElementById("edit-tpl-file").files[0];
+
+      if (file && file.size > 900 * 1024) {
+        showToast("HTML ဖိုင်အရွယ်အစား 900KB ထက် ကျော်နေပါသည်။", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btn-save-edit");
+      btn.disabled = true;
+      btn.textContent = "သိမ်းနေပါသည်...";
+
+      try {
+        const payload = {
+          title,
+          category,
+          price,
+          desc,
+          updatedAt: serverTimestamp()
+        };
+        if (file) {
+          payload.htmlContent = await file.text();
+        }
+        await updateDoc(doc(db, "templates", id), payload);
+        closeEditModal();
+        showToast("Template ပြင်ဆင်ပြီးပါပြီ!", "success");
+        await loadTemplates();
+      } catch (err) {
+        showToast("Update Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ပြင်ဆင်မှု သိမ်းမည်";
+      }
+    });
+
+    // Full Screen Preview Modal
+    const previewModal = document.getElementById("preview-modal");
+    const previewFrame = document.getElementById("preview-frame");
+
+    function openPreview(tpl) {
+      selectedTemplate = tpl;
+      document.getElementById("preview-title").textContent = tpl.title;
+      previewFrame.srcdoc = tpl.htmlContent;
+      previewModal.classList.add("open");
+    }
+
+    function closePreviewModal() {
+      previewModal.classList.remove("open");
+      previewFrame.srcdoc = "";
+    }
+
+    document.getElementById("close-preview").addEventListener("click", closePreviewModal);
+
+    document.getElementById("preview-order-btn").addEventListener("click", () => {
+      closePreviewModal();
+      if (selectedTemplate) initiateOrder(selectedTemplate);
+    });
+
+    // Order Flow
+    function initiateOrder(tpl) {
+      if (!currentUser) {
+        pendingOrderAfterLogin = tpl;
+        handleLogin();
+        return;
+      }
+      openOrderModal(tpl);
+    }
+
+    const orderModal = document.getElementById("order-modal");
+
+    function openOrderModal(tpl) {
+      selectedTemplate = tpl;
+      document.getElementById("order-tpl-name").textContent = `${tpl.title} (${tpl.category}) — ${tpl.price}`;
+      orderModal.classList.add("open");
+    }
+
+    document.getElementById("close-order").addEventListener("click", () => orderModal.classList.remove("open"));
+    document.getElementById("close-order-x").addEventListener("click", () => orderModal.classList.remove("open"));
+
+    document.getElementById("order-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!selectedTemplate || !currentUser) return;
+
+      if (!adminTelegramUrl) {
+        showToast("Admin မှ Telegram Link မထည့်ရသေးပါ။", "error");
+        return;
+      }
+
+      const note = document.getElementById("order-note").value.trim();
+      const orderText =
+        `မင်္ဂလာပါ Admin ခင်ဗျာ၊ Template Order တင်ချင်လို့ပါ။\n\n` +
+        `📌 Template: ${selectedTemplate.title}\n` +
+        `🏷️ Category: ${selectedTemplate.category}\n` +
+        `💰 Price: ${selectedTemplate.price}\n` +
+        `📧 Gmail: ${currentUser.email}\n` +
+        `📝 Note: ${note}`;
+
+      const targetUrl = `${adminTelegramUrl}?text=${encodeURIComponent(orderText)}`;
+      orderModal.classList.remove("open");
+      e.target.reset();
+      window.open(targetUrl, "_blank");
+    });
+
+    // Crush Answers (Matched by Logged-in Gmail)
+    const answersModal = document.getElementById("answers-modal");
+    const answersListEl = document.getElementById("answers-list");
+
+    btnAnswers.addEventListener("click", async () => {
+      if (!currentUser) return;
+      document.getElementById("answers-owner-email").textContent = `Gmail: ${currentUser.email}`;
+      answersModal.classList.add("open");
+      await loadCrushAnswers();
+    });
+
+    document.getElementById("close-answers-x").addEventListener("click", () => {
+      answersModal.classList.remove("open");
+    });
+
+    document.getElementById("btn-refresh-answers").addEventListener("click", async () => {
+      await loadCrushAnswers();
+      showToast("အဖြေများကို ပြန်လည်စစ်ဆေးပြီးပါပြီ", "success");
+    });
+
+    async function loadCrushAnswers() {
+      if (!currentUser || !currentUser.email) return;
+      const myEmail = currentUser.email.trim().toLowerCase();
+      answersListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">အဖြေများ ရှာဖွေနေပါသည်...</p>`;
+
+      try {
+        const q = query(collection(db, "crush_answers"), where("ownerEmail", "==", myEmail));
+        const snap = await getDocs(q);
+
+        const items = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          items.push({ id: d.id, ...data });
+        });
+
+        items.sort((a, b) => {
+          const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        answersCountEl.textContent = String(items.length);
+
+        if (items.length === 0) {
+          answersListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">ဤ Gmail (${escapeHtml(currentUser.email)}) အတွက် ဝင်ရောက်ထားသော အဖြေများ မရှိသေးပါ။</p>`;
+          return;
         }
 
-        // Step 2: Escape FULL SCREEN Strictly within Viewport
-        let isMoving = false;
-        function moveNoButton(e) {
-            if (e && e.type === 'touchstart') {
-                e.preventDefault();
+        answersListEl.innerHTML = "";
+        items.forEach((item) => {
+          const timeStr = item.createdAt && item.createdAt.toDate
+            ? item.createdAt.toDate().toLocaleString()
+            : (item.timeText || "Just now");
+          const cardTitle = item.cardTitle || "Crush Card";
+          const answerBody = item.answer || item.message || "အဖြေပေးပြီးပါပြီ";
+          const senderInfo = item.senderName ? `From: ${item.senderName}` : "Visitor Response";
+
+          const el = document.createElement("div");
+          el.className = "answer-item";
+          el.innerHTML = `
+            <div class="answer-top">
+              <span class="answer-title">${escapeHtml(cardTitle)}</span>
+              <span class="answer-time">${escapeHtml(timeStr)}</span>
+            </div>
+            <div class="answer-body">${escapeHtml(answerBody)}</div>
+            <div class="answer-foot">
+              <span>${escapeHtml(senderInfo)}</span>
+              <button type="button" class="btn-danger btn-icon btn-del-ans" title="ဖျက်မည်">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+            </div>
+          `;
+
+          el.querySelector(".btn-del-ans").addEventListener("click", async () => {
+            const ok = await askConfirm("ဤအဖြေကို ဖျက်မှာ သေချာပါသလား?");
+            if (!ok) return;
+            try {
+              await deleteDoc(doc(db, "crush_answers", item.id));
+              showToast("အဖြေကို ဖျက်ပြီးပါပြီ", "success");
+              await loadCrushAnswers();
+            } catch (err) {
+              showToast("Delete Error: " + err.message, "error");
             }
+          });
 
-            showPopupWarning('btn-no-2-wrapper');
-            
-            if (isMoving) return;
-            isMoving = true;
+          answersListEl.appendChild(el);
+        });
+      } catch (err) {
+        answersListEl.innerHTML = `<p style="color:var(--danger); font-size:0.85rem;">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
 
-            const wrapper = document.getElementById('btn-no-2-wrapper');
-            
-            if (!wrapper.classList.contains('escaped')) {
-                document.body.appendChild(wrapper);
-                wrapper.classList.add('escaped');
-            }
+    // Close modals on backdrop click or Escape key
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target !== backdrop) return;
+        if (backdrop === previewModal) closePreviewModal();
+        else if (backdrop.id !== "confirm-modal") backdrop.classList.remove("open");
+      });
+    });
 
-            const rect = wrapper.getBoundingClientRect();
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (previewModal.classList.contains("open")) closePreviewModal();
+      else if (orderModal.classList.contains("open")) orderModal.classList.remove("open");
+      else if (editModal.classList.contains("open")) closeEditModal();
+      else if (answersModal.classList.contains("open")) answersModal.classList.remove("open");
+    });
 
-            const padding = 20;
-            const maxX = Math.max(padding, window.innerWidth - rect.width - padding);
-            const maxY = Math.max(padding, window.innerHeight - rect.height - padding);
-
-            const randomX = Math.min(Math.max(padding, Math.floor(Math.random() * maxX)), maxX);
-            const randomY = Math.min(Math.max(padding, Math.floor(Math.random() * maxY)), maxY);
-
-            wrapper.style.left = `${randomX}px`;
-            wrapper.style.top = `${randomY}px`;
-
-            setTimeout(() => { isMoving = false; }, 150);
-        }
-
-        // Step 3: Shrink No, Enlarge Yes + Show Popup Window
-        let yesScale = 1;
-        let noScale = 1;
-
-        function handleNo3() {
-            showPopupWarning('btn-no-3-wrapper');
-            
-            const yesBtn = document.getElementById('btn-yes-3');
-            const noBtn = document.getElementById('btn-no-3');
-
-            yesScale += 0.35;
-            noScale -= 0.2;
-
-            yesBtn.style.transform = `scale(${yesScale})`;
-
-            if (noScale <= 0.1) {
-                noBtn.style.display = 'none';
-            } else {
-                noBtn.style.transform = `scale(${noScale})`;
-            }
-        }
-    </script>
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;");
+    }
+  </script>
 </body>
 </html>
